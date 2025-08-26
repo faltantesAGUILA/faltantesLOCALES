@@ -997,8 +997,7 @@
         const ganEl = document.getElementById(`rasp-gan-${sid}`); if (ganEl) ganEl.textContent = gan>0?gan.toFixed(2):'—'; impG += imp; ganG += gan; });
       const impGE = document.getElementById('rasp-imp-G'); if (impGE) impGE.textContent = impG>0?impG.toFixed(2):'—';
       const ganGE = document.getElementById('rasp-gan-G'); if (ganGE) ganGE.textContent = ganG>0?ganG.toFixed(2):'—';
-      const costGE = document.getElementById('rasp-cost-G'); if (costGE) text = (impG-ganG)>0 and costGE.textContent = (impG-ganG).toFixed(2) or '—';
-      if (costGE) costGE.textContent = (impG-ganG)>0 ? (impG-ganG).toFixed(2) : '—';
+      const costGE = document.getElementById('rasp-cost-G'); if (costGE) costGE.textContent = (impG-ganG)>0 ? (impG-ganG).toFixed(2) : '—';
     }
     function computeRaspTotalsWithBreakdown(){
       const storeIds = ['store1','store2','store3']; let impG = 0; const byStore = {};
@@ -1006,8 +1005,7 @@
         const gan = imp * RASP_GAIN_PCT; byStore[sid] = Number(gan.toFixed(2)); impG += imp; });
       const ganG = impG * RASP_GAIN_PCT; const costo = Math.max(0, impG - ganG); return { importeGeneral: impG, gananciaGeneral: ganG, costoTotal: costo, byStore };
     }
-    async function saveRaspDay(){
-      if (!isAdmin) return; const { y, m, day, hm, key, dkey, ts } = todayParts();
+    async function saveRaspDay(){ if (!isAdmin) return; const { y, m, day, hm, key, dkey, ts } = todayParts();
       const t = computeRaspTotalsWithBreakdown();
       await db.ref(`ganancias/raspaditas/${key}/${dkey}`).set({
         importe: Number(t.importeGeneral.toFixed(2)),
@@ -1086,7 +1084,7 @@
     async function loadDailyLocalGains(dateISO){
       const [y, m, d] = dateISO.split('-');
       const key = `${y}-${m}`;
-      const body = document.getElementById('ganDayBody'); const foot = document.getElementById('ganDayFoot'];
+      const body = document.getElementById('ganDayBody'); const foot = document.getElementById('ganDayFoot');
       const mtdLine = document.getElementById('ganMTDLine');
       body.innerHTML=''; foot.innerHTML='';
       const [snapCDay, snapRDay] = await Promise.all([ db.ref(`ganancias/cigarros/${key}/${d}`).once('value'), db.ref(`ganancias/raspaditas/${key}/${d}`).once('value') ]);
