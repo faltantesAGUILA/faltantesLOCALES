@@ -54,7 +54,29 @@
     .add-product-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:10px;background:#26272b;border-radius:8px;border:1px solid var(--border)}
     .add-product-form input,.add-product-form select{flex:1;min-width:100px}
     .add-product-form .btn{white-space:nowrap}
-  </style>
+  
+    #raspModelModal .dialog{max-width:620px;max-height:94dvh;overflow:auto}
+    #raspModelBody{max-height:48dvh;overflow:auto}
+    #raspModelBody section{padding:10px;border-bottom:1px solid var(--border)}
+    #raspModelBody header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+    #raspModelBody textarea{box-sizing:border-box;width:100%;background:#26272b;color:inherit;border:1px solid var(--border);border-radius:6px;padding:8px;font:inherit}
+      #history{max-width:1280px;margin:auto;font-variant-numeric:tabular-nums;color-scheme:dark}
+    #history h2{margin:0 auto 0 0;font-size:1.25rem}
+    .hbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .hbar label{display:grid;gap:5px;font-size:.85rem;color:#cdd3df}
+    .hbar select,.hbar input{background:var(--row);min-width:0}
+    #charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+    #charts article,#daily details{border:1px solid #46494d;background:#242629;border-radius:12px;padding:14px}
+    #charts strong{display:block;font-size:1.4rem;margin:5px 0}
+    #charts svg{width:100%;max-height:190px;display:block;margin:10px auto}
+    #daily details{margin-top:8px;overflow:auto}
+    #daily summary{cursor:pointer;font-weight:600;line-height:1.6}
+    #daily table{font-size:.9rem;white-space:nowrap}
+    #hStatus{font-size:1.05rem;color:#99e9ce}
+    #history .note{color:#bdc4ce;line-height:1.5}
+    button:disabled{opacity:.55;cursor:wait}
+    @media(max-width:600px){#history{padding:12px}.hbar>*{flex:1 1 100%}}
+</style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
@@ -65,8 +87,25 @@
     <div class="tabs">
       <button id="tabCigarros" class="tab-btn active">Pedido Cigarros</button>
       <button id="tabRasp" class="tab-btn">Pedido Raspaditas</button>
+      <button id="tabHistory" class="tab-btn">Historial de ganancias</button>
     </div>
 
+    <section id="history" class="card hidden">
+      <div class="hbar">
+        <h2>Historial de ganancias</h2>
+        <button id="saveC" class="btn btn-primary">Guardar cigarros de hoy</button>
+        <button id="saveR" class="btn btn-primary">Guardar raspaditas de hoy</button>
+      </div>
+      <p class="note">Cada botón guarda el pedido actual de todos los locales del rubro. Los filtros solo cambian la consulta. Ganancias estimadas según el pedido, en pesos uruguayos.</p>
+      <div class="hbar">
+        <label>Mes <input type="month" id="period"></label>
+        <label>Local <select id="locationFilter"><option value="">Todos los locales</option></select></label>
+        <label>Rubro <select id="category"><option value="">Ambos rubros</option><option value="cigarros">Cigarros</option><option value="raspaditas">Raspaditas</option></select></label>
+      </div>
+      <p id="hStatus" role="status"></p>
+      <div id="charts"></div>
+      <div id="daily"></div>
+    </section>
     <!-- Pedido Cigarros -->
     <div id="cigarrosSection" class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
@@ -122,7 +161,7 @@
         <button id="raspUniBtn" class="btn btn-ghost">Pedido unificado</button>
         <button id="raspCopyBtn" class="btn btn-ghost">Copiar resumen</button>
         <button id="raspClearBtn" class="btn btn-danger">Limpiar todo</button>
-        <button id="raspModelBtn" class="btn btn-ghost">Editar modelos</button>
+        <button id="raspModelBtn" disabled class="btn btn-ghost">Editar clases y modelos</button>
         <button id="raspSaveDay" class="btn btn-primary">Guardar ganancias del día</button>
       </div>
     </div>
@@ -170,15 +209,15 @@
   <div id="raspModelModal" class="modal">
     <div class="dialog">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <h3 style="margin:0">Editar modelos de Raspaditas</h3>
-        <span class="pill">Un modelo por línea</span>
+        <h3 style="margin:0">Clases y modelos</h3>
       </div>
-      <div class="scroll" style="margin-top:10px">
-        <table>
-          <thead><tr><th>Clase</th><th>Modelos (uno por línea)</th></tr></thead>
-          <tbody id="raspModelBody"></tbody>
-        </table>
-      </div>
+      <p class="note">Un modelo por línea. Al guardar, los cambios se aplican a Águila, 66 y Parque.</p>
+      <form id="classForm" class="add-product-form">
+        <label for="newClass">Precio ($)</label>
+        <input id="newClass" type="number" min="1" step="1" required placeholder="Ej. 75">
+        <button class="btn btn-primary">Agregar clase</button>
+      </form>
+      <div id="raspModelBody" class="scroll"></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
         <button id="raspModelSave" class="btn btn-primary">Guardar</button>
         <button id="raspModelClose" class="btn btn-warn">Cerrar</button>
@@ -224,8 +263,10 @@
     function pad(n){ return String(n).padStart(2,'0'); }
     function todayParts(){
       const d = new Date();
-      const y = d.getFullYear(), m = pad(d.getMonth()+1), day = pad(d.getDate());
-      const hm = pad(d.getHours())+':'+pad(d.getMinutes());
+      const {year:y,month:m,day,hour,minute}=Object.fromEntries(new Intl.DateTimeFormat('es-UY',{
+        timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+      }).formatToParts(d).map(p=>[p.type,p.value]));
+      const hm=hour+':'+minute;
       return { y, m, day, hm, key: `${y}-${m}`, dkey: day, ts: d.getTime() };
     }
     function keyFromName(name){ return (name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''); }
@@ -283,6 +324,9 @@
 
     // ===== Tabs =====
     function activateTab(id){
+      elById('tabHistory').classList.toggle('active',id==='history');
+      elById('history').classList.toggle('hidden',id!=='history');
+      if(id==='history')loadHistory();else stopHistory();
       document.getElementById('tabCigarros').classList.toggle('active', id==='cigarros');
       document.getElementById('tabRasp').classList.toggle('active', id==='rasp');
       document.getElementById('cigarrosSection').classList.toggle('hidden', id!=='cigarros');
@@ -478,21 +522,7 @@
       if(cm){ const v=Math.max(0,importeGeneral-gananciaGeneral); cm.textContent=v>0?v.toFixed(2):'—'; }
     }
 
-    function computeCigTotalsWithBreakdown(){
-      const sids=Object.keys(storeLabels); let impG=0,ganG=0; const byStore={};
-      sids.forEach(sid=>{let gan=0;
-        cigProducts.forEach(p=>{const qty=parseInt(cigData?.[sid]?.[p.key]||0,10)||0;const pr=cigPrices?.[p.key]||{};const c=parseFloat(pr.costo||0)||0;const px=parseFloat(pr.precio||0)||0;
-          gan+=Math.max(0,px-c)*qty;impG+=px*qty;ganG+=Math.max(0,px-c)*qty;});
-        byStore[sid]=Number(gan.toFixed(2));});
-      return{importeGeneral:impG,gananciaGeneral:ganG,costoMauri:Math.max(0,impG-ganG),byStore};
-    }
-
-    async function saveCigDay(){
-      const{y,m,day,hm,key,dkey,ts}=todayParts();const t=computeCigTotalsWithBreakdown();
-      await db.ref(`ganancias/cigarros/${key}/${dkey}`).set({importe:Number(t.importeGeneral.toFixed(2)),ganancia:Number(t.gananciaGeneral.toFixed(2)),costoMauri:Number(t.costoMauri.toFixed(2)),byStore:t.byStore,savedAt:ts,savedBy:'Admin'});
-      alert(`Ganancias de Cigarros guardadas para ${y}-${m}-${day} (${hm}).`);
-    }
-
+    function saveCigDay(){return saveDay("cigarros");}
     function copyCigResumen(){
       const lines=[],imp={},gan={};
       cigStoreIds.forEach(sid=>{imp[sid]=0;gan[sid]=0;});
@@ -611,12 +641,10 @@
     document.getElementById('cigSaveDay').onclick=saveCigDay;
 
     // ===== Raspaditas =====
-    const RASP_CLASSES=[25,30,40,50,100];const RASP_GAIN_PCT=0.1395;const RASP_STORE_IDS=['store1','store2','store3'];
+    let RASP_CLASSES=[];const RASP_GAIN_PCT=0.1395;const RASP_STORE_IDS=['store1','store2','store3'];
     let raspModels={},raspData={},raspInputGrid=[],raspStoreIds=RASP_STORE_IDS.slice();
 
-    const DEFAULT_RASP_MODELS={
-      25:{[keyFromName('Numeros')]:'Numeros'},
-      30:(['Horoscopo','Arbol','Alquimista','Tateti','Emoticon','Yapa']).reduce((o,n)=>(o[keyFromName(n)]=n,o),{}),
+    const DEFAULT_RASP_MODELS={_config:true,
       40:(['Fruta','J.Rapida','Domino','Mandala','Bingo','Bingo Magico']).reduce((o,n)=>(o[keyFromName(n)]=n,o),{}),
       50:(['Fuego Hielo','7 de Fuego','Banco','Cincuenta','3de3','Legionarios']).reduce((o,n)=>(o[keyFromName(n)]=n,o),{}),
       100:{[keyFromName('Bingo')]:'Bingo'}
@@ -624,8 +652,18 @@
 
     async function ensureRaspModelsSeed(){
       const snap=await db.ref('raspaditasModelos').once('value');
-      if(!snap.val()){await db.ref('raspaditasModelos').set(DEFAULT_RASP_MODELS);raspModels=DEFAULT_RASP_MODELS;}
-      else raspModels=snap.val();
+      if(!snap.exists()) await db.ref('raspaditasModelos').transaction(old=>old || DEFAULT_RASP_MODELS);
+    }
+
+    function refreshClasses(){
+      const prices=Object.keys(raspModels).filter(k=>/^[1-9]\d*$/.test(k)).map(Number).sort((a,b)=>a-b);
+      const active=prices.filter(c=>raspModels._config || ![25,30].includes(c) ||
+        RASP_STORE_IDS.some(id=>Object.values(raspData[id]?.[c]||{}).some(q=>Number(q))));
+      if(active.join()!==RASP_CLASSES.join()){
+        RASP_CLASSES=active;
+        return true;
+      }
+      return false;
     }
 
     function buildRaspUI(){
@@ -635,13 +673,18 @@
       ['Clase/Modelo',...raspStoreIds.map(sid=>storeLabels[sid]),'Total'].forEach(h=>{const th=document.createElement('th');th.textContent=h;head.appendChild(th);});
       thead.appendChild(head);
       raspInputGrid=[];let rowIdx=0;
+      if(!RASP_CLASSES.length){
+        const cell=tbody.insertRow().insertCell();
+        cell.colSpan=raspStoreIds.length+2;
+        cell.textContent='Agregá una clase en “Editar clases y modelos”.';
+      }
       RASP_CLASSES.forEach(cls=>{
         const trh=document.createElement('tr');trh.className='grp';
         const th=document.createElement('td');th.textContent=`Clase ${cls} UYU`;trh.appendChild(th);
         for(let i=0;i<raspStoreIds.length+1;i++){const td=document.createElement('td');td.textContent='—';trh.appendChild(td);}
         tbody.appendChild(trh);
         const models=raspModels[cls]||{};const entries=Object.entries(models);
-        if(!entries.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=raspStoreIds.length+2;td.innerHTML='<span class="muted">No hay modelos (usá "Editar modelos")</span>';tr.appendChild(td);tbody.appendChild(tr);rowIdx++;}
+        if(!entries.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=raspStoreIds.length+2;td.innerHTML='<span class="muted">No hay modelos (usá "Editar clases y modelos")</span>';tr.appendChild(td);tbody.appendChild(tr);rowIdx++;}
         else{entries.forEach(([mkey,mname])=>{
           const tr=document.createElement('tr');const first=document.createElement('td');first.textContent=mname;tr.appendChild(first);
           const rowInputs=[];
@@ -677,19 +720,7 @@
       const cGE=document.getElementById('rasp-cost-G');if(cGE)cGE.textContent=(impG-ganG)>0?(impG-ganG).toFixed(2):'—';
     }
 
-    function computeRaspTotalsWithBreakdown(){
-      const sids=['store1','store2','store3'];let impG=0;const byStore={};
-      sids.forEach(sid=>{let imp=0;RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.keys(models).forEach(mkey=>{imp+=(parseInt(raspData?.[sid]?.[cls]?.[mkey]||0,10)||0)*cls;});});
-        byStore[sid]=Number((imp*RASP_GAIN_PCT).toFixed(2));impG+=imp;});
-      return{importeGeneral:impG,gananciaGeneral:impG*RASP_GAIN_PCT,costoTotal:Math.max(0,impG-impG*RASP_GAIN_PCT),byStore};
-    }
-
-    async function saveRaspDay(){
-      const{y,m,day,hm,key,dkey,ts}=todayParts();const t=computeRaspTotalsWithBreakdown();
-      await db.ref(`ganancias/raspaditas/${key}/${dkey}`).set({importe:Number(t.importeGeneral.toFixed(2)),ganancia:Number(t.gananciaGeneral.toFixed(2)),costoTotal:Number(t.costoTotal.toFixed(2)),byStore:t.byStore,savedAt:ts,savedBy:'Admin'});
-      alert(`Ganancias de Raspaditas guardadas para ${y}-${m}-${day} (${hm}).`);
-    }
-
+    function saveRaspDay(){return saveDay("raspaditas");}
     function copyRasp(){
       const sids=raspStoreIds;const lines=[];
       RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};const keys=Object.keys(models);if(keys.length){lines.push(`Clase ${cls}`);
@@ -705,24 +736,86 @@
       await db.ref().update(u);alert('Pedido de raspaditas limpiado.');
     }
 
-    function openRaspModelEditor(){
-      const body=document.getElementById('raspModelBody');body.innerHTML='';
-      RASP_CLASSES.forEach(cls=>{const tr=document.createElement('tr');const td1=document.createElement('td');td1.textContent=`Clase ${cls}`;tr.appendChild(td1);
-        const td2=document.createElement('td');const ta=document.createElement('textarea');ta.style.width='100%';ta.style.minHeight='80px';ta.id=`rasp-models-${cls}`;
-        ta.value=Object.values(raspModels[cls]||{}).join('\n');td2.appendChild(ta);tr.appendChild(td2);body.appendChild(tr);});
-      document.getElementById('raspModelModal').style.display='flex';
+    const editor=document.getElementById('raspModelModal');
+    const list=document.getElementById('raspModelBody');
+    const price=document.getElementById('newClass');
+    const saveModels=document.getElementById('raspModelSave');
+    let baseline;
+    function enableEditor(){
+      document.getElementById('raspModelBtn').disabled=!RASP_STORE_IDS.every(id=>raspData[id]) || !Object.keys(raspModels).length;
     }
-    document.getElementById('raspModelClose').onclick=()=>document.getElementById('raspModelModal').style.display='none';
-    document.getElementById('raspModelSave').onclick=async()=>{
-      const u={};RASP_CLASSES.forEach(cls=>{const raw=(document.getElementById(`rasp-models-${cls}`).value||'').split('\n').map(s=>s.trim()).filter(Boolean);
-        const obj={};raw.forEach(name=>{obj[keyFromName(name)]=name;});u[cls]=obj;});
-      await db.ref('raspaditasModelos').set(u);document.getElementById('raspModelModal').style.display='none';};
+    function addClassRow(c,names){
+      const row=document.createElement('section');
+      row.dataset.price=c;
+      row.innerHTML='<header><strong></strong><button class="btn btn-danger">Eliminar</button></header><textarea rows="3" placeholder="Un modelo por línea"></textarea>';
+      row.querySelector('strong').textContent='Clase $'+c;
+      const area=row.querySelector('textarea');
+      area.setAttribute('aria-label','Modelos de $'+c);
+      area.value=names.join('\n');
+      row.querySelector('button').onclick=()=>{
+        if(confirm('¿Quitar la clase $'+c+' y sus modelos de los tres locales al guardar?')) row.remove();
+      };
+      list.insertBefore(row,Array.from(list.children).find(el=>Number(el.dataset.price)>c)||null);
+      return area;
+    }
+    function openRaspModelEditor(){
+      baseline=JSON.stringify(raspModels);
+      list.replaceChildren();
+      price.value='';
+      RASP_CLASSES.forEach(c=>addClassRow(c,Object.values(raspModels[c]||{})));
+      editor.style.display='flex';
+      list.scrollTop=0;
+    }
+    document.getElementById('classForm').onsubmit=e=>{
+      e.preventDefault();
+      const c=price.valueAsNumber;
+      if(!Number.isSafeInteger(c)||c<1)return alert('Ingresá un precio entero positivo.');
+      if(list.querySelector('[data-price="'+c+'"]'))return alert('Ya existe la clase $'+c+'.');
+      price.value='';
+      addClassRow(c,[]).focus();
+    };
+    document.getElementById('raspModelClose').onclick=()=>editor.style.display='none';
+    saveModels.onclick=async()=>{
+      const next={_config:true};
+      const ref=db.ref('raspaditasModelos');
+      for(const row of list.children){
+        const c=row.dataset.price, area=row.querySelector('textarea');
+        const names=area.value.split('\n').map(n=>n.trim()).filter(Boolean);
+        if(!names.length){area.focus();return alert('Agregá un modelo a $'+c+' o eliminá la clase.');}
+        const seen=new Set();
+        next[c]={};
+        for(const name of names){
+          const normalized=keyFromName(name);
+          if(!normalized||seen.has(normalized)){area.focus();return alert('Modelo inválido o repetido en $'+c+' ('+name+').');}
+          seen.add(normalized);
+          const existing=Object.entries(raspModels[c]||{}).find(([,old])=>keyFromName(old)===normalized);
+          next[c][existing ? existing[0] : ref.push().key]=name;
+        }
+      }
+      for(const id of RASP_STORE_IDS){
+        for(const [c,models] of Object.entries(raspModels)){
+          if(!/^\d+$/.test(c))continue;
+          for(const [key,name] of Object.entries(models)){
+            if(!next[c]?.[key] && Number(raspData[id]?.[c]?.[key])){
+              return alert('Hay cantidades en '+storeLabels[id]+' para $'+c+' ('+name+'). Revisá el pedido y dejalas en cero antes de quitar o cambiar el modelo.');
+            }
+          }
+        }
+      }
+      editor.querySelectorAll('button,input,textarea').forEach(el=>el.disabled=true);
+      try{
+        const result=await ref.transaction(old=>JSON.stringify(old)===baseline ? next : undefined,undefined,false);
+        if(!result.committed)return alert('Otro usuario modificó las clases. Cerrá y volvé a abrir el editor.');
+        editor.style.display='none';
+      }catch(err){console.error(err);alert('No se pudieron guardar las clases. Revisá la conexión y los permisos.');}
+      finally{editor.querySelectorAll('button,input,textarea').forEach(el=>el.disabled=false);}
+    };
 
     function openRaspUni(){
       const sids=raspStoreIds;const tbody=document.getElementById('raspUniBody');tbody.innerHTML='';const lines=[];
       RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.entries(models).forEach(([mkey,mname])=>{
         const total=sids.reduce((s,sid)=>s+(parseInt(raspData?.[sid]?.[cls]?.[mkey]||0,10)||0),0);
-        if(total>0){const tr=document.createElement('tr');tr.innerHTML=`<td>${cls}</td><td>${mname}</td><td>${total}</td>`;tbody.appendChild(tr);lines.push(`${cls} - ${mname}: ${total}`);}});});
+        if(total>0){const tr=document.createElement('tr');[cls,mname,total].forEach(v=>tr.insertCell().textContent=v);tbody.appendChild(tr);lines.push(`${cls} - ${mname}: ${total}`);}});});
       document.getElementById('raspUniModal').style.display='flex';
       document.getElementById('raspUniCopy').onclick=async()=>{try{await navigator.clipboard.writeText(lines.join('\n'));alert('Copiado');}catch{alert('No se pudo copiar');}};
     }
@@ -734,6 +827,167 @@
     document.getElementById('raspModelBtn').onclick=openRaspModelEditor;
     document.getElementById('raspSaveDay').onclick=saveRaspDay;
 
+    const elById=id=>document.getElementById(id);
+    const types={cigarros:'Cigarros',raspaditas:'Raspaditas'};
+    const period=elById('period'), place=elById('locationFilter'), category=elById('category');
+    const money=n=>'$ '+n.toLocaleString('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const roundMoney=n=>Number(n.toFixed(2));
+    const totalOf=(rows,key)=>roundMoney(rows.reduce((sum,row)=>sum+row[key],0));
+    function node(parent,tag,text,cls){
+      const element=document.createElement(tag);
+      if(text!=null)element.textContent=text;
+      if(cls)element.className=cls;
+      parent.append(element);
+      return element;
+    }
+    function snapshotOrder(type,ts){
+      const cig=type==='cigarros', ids=cig?cigStoreIds:raspStoreIds;
+      const data=cig?cigData:raspData;
+      if(!ids.every(id=>data[id]) || (cig?!cigProducts.length:!Object.keys(raspModels).length))
+        throw Error('Esperá a que se carguen los pedidos de todos los locales.');
+      const details={},byStore={};
+      for(const id of ids){
+        const items=[];
+        function add(name,value,price,margin){
+          const qty=Number(value||0);
+          if(!qty)return;
+          if(!Number.isSafeInteger(qty)||qty<0||!Number.isFinite(price+margin))throw Error('Revisá cantidades y precios en '+storeLabels[id]);
+          items.push({name,qty,price,importe:qty*price,ganancia:qty*margin});
+        }
+        if(cig){
+          for(const p of cigProducts){
+            const pr=cigPrices[p.key], price=Number(pr.precio||0);
+            add(p.label,data[id][p.key],price,Math.max(0,price-Number(pr.costo||0)));
+          }
+        }else{
+          for(const c of RASP_CLASSES)for(const [k,name] of Object.entries(raspModels[c]||{}))
+            add('$'+c+' · '+name,data[id][c]?.[k],c,c*RASP_GAIN_PCT);
+        }
+        const importe=totalOf(items,'importe'),ganancia=totalOf(items,'ganancia');
+        byStore[id]=ganancia;
+        details[id]={importe,ganancia,costo:roundMoney(importe-ganancia),items};
+      }
+      const stores=Object.values(details);
+      if(!stores.some(s=>s.items.length))throw Error('El pedido de '+types[type]+' está vacío.');
+      return {savedAt:ts,byStore,details,importe:totalOf(stores,'importe'),ganancia:totalOf(stores,'ganancia'),
+        [cig?'costoMauri':'costoTotal']:totalOf(stores,'costo')};
+    }
+    async function saveDay(type){
+      const buttons=(type==='cigarros'?['saveC','cigSaveDay']:['saveR','raspSaveDay']).map(elById);
+      if(buttons[0].disabled)return;
+      buttons.forEach(b=>b.disabled=true);
+      let detach=()=>{};
+      try{
+        const {key,dkey,ts}=todayParts(), ref=db.ref('ganancias/'+type+'/'+key+'/'+dkey);
+        const record=snapshotOrder(type,ts);
+        // Keep the current value cached through the conditional transaction.
+        const before=await new Promise((resolve,reject)=>{
+          const watch=snap=>resolve(snap.val());
+          detach=()=>ref.off('value',watch);
+          ref.on('value',watch,reject);
+        });
+        if(before&&!confirm(types[type]+' ya se guardó hoy. ¿Reemplazar el registro de todos los locales?\nGanancia anterior '+money(Number(before.ganancia||0))+' · Nueva '+money(record.ganancia)))return;
+        const result=await ref.transaction(old=>JSON.stringify(old)===JSON.stringify(before)?record:undefined,undefined,false);
+        if(!result.committed)return alert('El registro cambió desde otro dispositivo. Revisá el historial antes de volver a guardar.');
+        if(!elById('history').classList.contains('hidden')){
+          period.value=key;category.value=type;place.value='';loadHistory();
+        }
+        alert(types[type]+' · Ganancias guardadas por local para el '+dkey+'/'+key.slice(-2)+' · '+money(record.ganancia));
+      }catch(e){console.error(e);alert('No se guardó el pedido. '+e.message);}
+      finally{detach();buttons.forEach(b=>b.disabled=false);}
+    }
+    elById('saveC').onclick=()=>saveDay('cigarros');
+    elById('saveR').onclick=()=>saveDay('raspaditas');
+    period.value=todayParts().key;
+    for(const [id,label] of Object.entries(storeLabels))place.add(new Option(label,id));
+    elById('tabHistory').onclick=()=>activateTab('history');
+    period.onchange=category.onchange=place.onchange=loadHistory;
+    let stopHistory=()=>{};
+    function loadHistory(){
+      stopHistory();
+      const status=elById('hStatus'), charts=elById('charts'), daily=elById('daily');
+      charts.replaceChildren();daily.replaceChildren();
+      if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(period.value)){status.textContent='Elegí un mes.';return;}
+      status.textContent='Cargando ganancias…';
+      const selected=category.value?[category.value]:Object.keys(types);
+      const cache={}, subscriptions=[];
+      let failed=false;
+      stopHistory=()=>{failed=true;subscriptions.forEach(([r,f])=>r.off('value',f));};
+      for(const type of selected){
+        const ref=db.ref('ganancias/'+type+'/'+period.value);
+        const receive=snap=>{
+          if(failed)return;
+          cache[type]=snap.val()||{};
+          if(!selected.every(t=>cache[t]))return;
+          const rows=[];
+          for(const t of selected)for(const [day,entry] of Object.entries(cache[t])){
+            for(const [id,gain] of Object.entries(entry?.byStore||{})){
+              if(!storeLabels[id] || (place.value&&place.value!==id) || !Number.isFinite(gain))continue;
+              rows.push({day:pad(Number(day)),id,t,gain,detail:entry.details?.[id],time:entry.savedAt});
+            }
+          }
+          rows.sort((a,b)=>b.day.localeCompare(a.day));
+          charts.replaceChildren();daily.replaceChildren();
+          if(!rows.length){status.textContent='Sin registros para este mes y estos filtros.';return;}
+          status.textContent='Ganancia del mes · '+money(totalOf(rows,'gain'));
+          const sets=cigStoreIds.map(id=>{
+            const days={};
+            for(const r of rows.filter(r=>r.id===id))days[r.day]=(days[r.day]||0)+r.gain;
+            return {id,points:Object.entries(days).sort(([a],[b])=>a.localeCompare(b))};
+          });
+          const max=Math.max(1,...sets.flatMap(s=>s.points.map(p=>p[1])));
+          sets.forEach(({id,points},i)=>{if(points.length)drawStore(charts,id,points,max,i);});
+          node(daily,'p','Ganancia diaria por local, con la misma escala. Solo se incluyen los rubros guardados. Tocá un registro para ver los productos.','note');
+          for(const r of rows)showRecord(daily,r);
+        };
+        subscriptions.push([ref,receive]);
+        ref.on('value',receive,()=>{failed=true;charts.replaceChildren();daily.replaceChildren();status.textContent='No se pudo leer el historial. Revisá los permisos de Firebase para ganancias.';});
+      }
+    }
+    function drawStore(parent,id,points,max,i){
+      const card=node(parent,'article'), color=['#5ee0b7','#84baff','#ffbf76','#c9a1ff','#ff92ae'][i];
+      node(card,'b',storeLabels[id]).style.color=color;
+      node(card,'strong',money(points.reduce((n,p)=>n+p[1],0)));
+      const [year,month]=period.value.split('-').map(Number), end=new Date(year,month,0).getDate();
+      const x=d=>12+276*(d-1)/(end-1), y=v=>95-84*v/max;
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 300 120');svg.setAttribute('role','img');
+      svg.setAttribute('aria-label',points.map(([d,v])=>'Día '+d+' '+money(v)).join(', '));
+      card.append(svg);
+      function shape(tag,attrs,label){
+        const s=document.createElementNS(svg.namespaceURI,tag);
+        for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);
+        if(label)s.textContent=label;
+        svg.append(s);return s;
+      }
+      for(const h of [11,53,95])shape('line',{x1:12,x2:288,y1:h,y2:h,stroke:'#41484f'});
+      for(const d of [1,8,15,22,end])shape('text',{x:x(d),y:114,'text-anchor':'middle',fill:'#bdc4ce','font-size':11},d);
+      shape('polyline',{points:points.map(([d,v])=>x(d)+','+y(v)).join(' '),fill:'none',stroke:color,'stroke-width':2});
+      for(const [d,v] of points){
+        const dot=shape('circle',{cx:x(d),cy:y(v),r:3.6,fill:color});
+        const title=document.createElementNS(svg.namespaceURI,'title');title.textContent=d+'/'+pad(month)+' · '+money(v);dot.append(title);
+      }
+      const last=points.at(-1), prev=points.at(-2);
+      node(card,'div','Día '+last[0]+' · '+money(last[1]));
+      const delta=prev?roundMoney(last[1]-prev[1]):0;
+      node(card,'div',prev?(delta>0?'+':'')+money(delta)+' frente al día '+prev[0]:'Un día registrado','note');
+    }
+    function showRecord(parent,r){
+      const box=node(parent,'details'), d=r.detail;
+      node(box,'summary',r.day+'/'+period.value.slice(-2)+' · '+storeLabels[r.id]+' · '+types[r.t]+' · '+money(r.gain));
+      if(!d){node(box,'p','Registro anterior sin detalle de productos.','note');return;}
+      const hour=new Date(r.time).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',timeZone:'America/Montevideo'});
+      node(box,'p','Guardado a las '+hour+' · Importe '+money(d.importe)+' · Costo '+money(d.costo)+' · Ganancia '+money(r.gain),'note');
+      if(!d.items?.length){node(box,'p','Sin unidades pedidas.');return;}
+      const table=node(box,'table'), head=table.createTHead().insertRow();
+      for(const label of ['Producto','Cant.','Precio unit.','Importe','Costo','Ganancia'])node(head,'th',label);
+      const body=table.createTBody();
+      for(const item of d.items){
+        const tr=body.insertRow();
+        for(const v of [item.name,item.qty,money(item.price),money(item.importe),money(item.importe-item.ganancia),money(item.ganancia)])node(tr,'td',v);
+      }
+    }
+
     // ===== INIT =====
     async function init(){
       try{
@@ -743,9 +997,9 @@
         db.ref('cigarrosPrecios').on('value',snap=>{cigPrices=snap.val()||{};rebuildCigProductList();buildCigarrosUI();});
         Object.keys(storeLabels).forEach(sid=>{db.ref(`pedidoCigarros/${sid}`).on('value',snap=>{
           cigData[sid]=snap.val()||{};cigProducts.forEach(p=>{const el=document.getElementById(`cig-${sid}-${p.key}`);if(el){const v=cigData[sid]?.[p.key]??'';el.value=v===0?'':v;}});recalcCigarros();});});
-        db.ref('raspaditasModelos').on('value',snap=>{raspModels=snap.val()||{};buildRaspUI();});
+        db.ref('raspaditasModelos').on('value',snap=>{raspModels=snap.val()||{};refreshClasses();buildRaspUI();enableEditor();});
         RASP_STORE_IDS.forEach(sid=>{db.ref(`pedidoRasp/${sid}`).on('value',snap=>{
-          raspData[sid]=snap.val()||{};RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.keys(models).forEach(mkey=>{
+          raspData[sid]=snap.val()||{};enableEditor();if(refreshClasses())buildRaspUI();RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.keys(models).forEach(mkey=>{
             const el=document.getElementById(`rasp-${sid}-${cls}-${mkey}`);if(!el)return;const v=raspData?.[sid]?.[cls]?.[mkey]??'';el.value=v===0?'':v;});});recalcRasp();});});
       }catch(err){console.error('Init error',err);alert('Error inicializando. Probá recargar.');}
     }
