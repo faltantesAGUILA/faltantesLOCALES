@@ -276,7 +276,13 @@
       .gridWrap tfoot td{overflow-wrap:anywhere}
     }
     @media(max-width:370px){.bar button:not(.jump){padding:7px 4px}.bar .jump{padding:5px}}
-</style>
+    .dialog>div:has([id$="UniCopy"]){flex-wrap:wrap}
+    .dialog [id$="ClearBtn"]{margin-right:auto}
+    @media(max-width:720px){
+      .bar label{grid-column:1/-1}
+      .dialog [id$="ClearBtn"]{flex-basis:100%;order:2}
+    }
+  </style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
@@ -343,7 +349,7 @@
 
       <div class="metrics"><div><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6m-6 5h4"/></svg></span><div>Importe total<strong id="cigMetric0">—</strong></div></div><div><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg></span><div>Costo Mauri<strong id="cigMetric1">—</strong></div></div><div><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9m-7 0h7v7"/></svg></span><div>Ganancia<strong id="cigMetric2">—</strong></div></div></div><div class="bar"><label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6"/></svg><input type="search" id="cigSearch" aria-label="Buscar en el pedido" placeholder="Buscar producto…"></label>
  <select id="cigGroup" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option></select>
- <button class="btn btn-ghost" id="cigUniBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Pedido unificado</button></div>
+ <button class="btn btn-primary" id="cigUniBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Pedido unificado</button></div>
  <div id="cigEmpty" class="hidden noMatches">Sin coincidencias. Probá con otro filtro.</div>
  <div class="gridWrap">
         <table id="cigTable">
@@ -352,14 +358,14 @@
           <tfoot id="cigTfoot"></tfoot>
         </table>
       </div>
-      <div class="actions"><button class="btn btn-danger" id="cigClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button><button class="btn btn-ghost" id="cigCopyBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M5 15H3V3h12v2"/></svg>Copiar resumen</button><button class="btn btn-primary" id="cigSaveDay"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h13l4 4v13H4z M9 4v6h7V4 M9 21v-7h7v7"/></svg>Guardar ganancias del día</button></div>
+      
     </div>
 
     <!-- Pedido Raspaditas -->
     <div id="raspSection" class="card hidden">
       <div class="orderHead"><div><h2>Pedido de raspaditas</h2><span class="note">3 locales · Ganancia del 13,95 %</span></div><div class="tools"><button class="btn btn-ghost" disabled id="raspModelBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z"/></svg>Editar clases y modelos</button></div></div><div class="metrics"><div><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6m-6 5h4"/></svg></span><div>Importe total<strong id="raspMetric0">—</strong></div></div><div><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg></span><div>Costo de compra<strong id="raspMetric1">—</strong></div></div><div><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9m-7 0h7v7"/></svg></span><div>Ganancia<strong id="raspMetric2">—</strong></div></div></div><div class="bar"><label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6"/></svg><input type="search" id="raspSearch" aria-label="Buscar en el pedido" placeholder="Buscar modelo…"></label>
  <select id="raspGroup" aria-label="Filtrar por grupo"><option value="">Todas las clases</option></select>
- <button class="btn btn-ghost" id="raspUniBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Pedido unificado</button></div>
+ <button class="btn btn-primary" id="raspUniBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Pedido unificado</button></div>
  <div id="raspEmpty" class="hidden noMatches">Sin coincidencias. Probá con otro filtro.</div>
  <div class="gridWrap">
         <table id="raspTable">
@@ -368,7 +374,7 @@
           <tfoot id="raspTfoot"></tfoot>
         </table>
       </div>
-      <div class="actions"><button class="btn btn-danger" id="raspClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button><button class="btn btn-ghost" id="raspCopyBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M5 15H3V3h12v2"/></svg>Copiar resumen</button><button class="btn btn-primary" id="raspSaveDay"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h13l4 4v13H4z M9 4v6h7V4 M9 21v-7h7v7"/></svg>Guardar ganancias del día</button></div>
+      
     </div>
   </div>
 
@@ -405,6 +411,7 @@
         </table>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-danger" id="cigClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button>
         <button id="cigUniCopy" class="btn btn-ghost">Copiar</button>
         <button id="cigUniClose" class="btn btn-warn">Cerrar</button>
       </div>
@@ -443,6 +450,7 @@
         </table>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-danger" id="raspClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button>
         <button id="raspUniCopy" class="btn btn-ghost">Copiar</button>
         <button id="raspUniClose" class="btn btn-warn">Cerrar</button>
       </div>
@@ -734,29 +742,10 @@
       if(cm){ const v=Math.max(0,importeGeneral-gananciaGeneral); cm.textContent=v>0?v.toFixed(2):'—'; }
     }
 
-    function saveCigDay(){return saveDay("cigarros");}
-    function copyCigResumen(){
-      const lines=[],imp={},gan={};
-      cigStoreIds.forEach(sid=>{imp[sid]=0;gan[sid]=0;});
-      CIG_GROUPS.forEach(group=>{
-        const prodsInGroup=cigProducts.filter(p=>p.group===group.id);
-        let groupHasData=false;
-        const groupLines=[];
-        prodsInGroup.forEach(p=>{const tot=cigStoreIds.reduce((s,sid)=>s+(parseInt(cigData?.[sid]?.[p.key]||0,10)||0),0);if(tot>0){groupHasData=true;groupLines.push(`  ${p.label}: ${tot}`);}});
-        if(groupHasData){lines.push(group.label+':');groupLines.forEach(l=>lines.push(l));}
-      });
-      cigStoreIds.forEach(sid=>{cigProducts.forEach(p=>{const qty=parseInt(cigData?.[sid]?.[p.key]||0,10)||0;const pr=cigPrices?.[p.key]||{};const c=parseFloat(pr.costo||0)||0;const px=parseFloat(pr.precio||0)||0;imp[sid]+=px*qty;gan[sid]+=Math.max(0,px-c)*qty;});});
-      const iG=Object.values(imp).reduce((a,b)=>a+b,0),gG=Object.values(gan).reduce((a,b)=>a+b,0),costoM=Math.max(0,iG-gG);
-      lines.push('---','TOTAL IMPORTE (UYU) por local:');cigStoreIds.forEach(sid=>lines.push(`${storeLabels[sid]}: ${imp[sid].toFixed(2)}`));
-      lines.push(`GENERAL: ${iG.toFixed(2)}`,'GANANCIA (UYU) por local:');cigStoreIds.forEach(sid=>lines.push(`${storeLabels[sid]}: ${gan[sid].toFixed(2)}`));
-      lines.push(`GENERAL: ${gG.toFixed(2)}`,`COSTO MAURI: ${costoM.toFixed(2)}`);
-      navigator.clipboard.writeText(lines.join('\n')).then(()=>alert('Copiado al portapapeles')).catch(()=>alert('No se pudo copiar'));
-    }
-
     async function clearCigAll(){
       if(!confirm('¿Seguro querés poner todo en 0 para todos los locales?'))return;
       const u={};Object.keys(storeLabels).forEach(sid=>{cigProducts.forEach(p=>{u[`pedidoCigarros/${sid}/${p.key}`]=0;});});
-      await db.ref().update(u);alert('Pedido de cigarros limpiado.');
+      await db.ref().update(u);elById('cigUniClose').click();alert('Pedido limpiado.');
     }
 
     // Add product to specific group
@@ -846,11 +835,9 @@
     }
     document.getElementById('cigUniClose').onclick=()=>document.getElementById('cigUniModal').style.display='none';
 
-    document.getElementById('cigCopyBtn').onclick=copyCigResumen;
     document.getElementById('cigPreciosBtn').onclick=openCigPrecios;
     document.getElementById('cigUniBtn').onclick=openCigUnificado;
     document.getElementById('cigClearBtn').onclick=clearCigAll;
-    document.getElementById('cigSaveDay').onclick=saveCigDay;
 
     // ===== Raspaditas =====
     let RASP_CLASSES=[];const RASP_GAIN_PCT=0.1395;const RASP_STORE_IDS=['store1','store2','store3'];
@@ -933,20 +920,10 @@
       const cGE=document.getElementById('rasp-cost-G');if(cGE)cGE.textContent=(impG-ganG)>0?(impG-ganG).toFixed(2):'—';
     }
 
-    function saveRaspDay(){return saveDay("raspaditas");}
-    function copyRasp(){
-      const sids=raspStoreIds;const lines=[];
-      RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};const keys=Object.keys(models);if(keys.length){lines.push(`Clase ${cls}`);
-        keys.forEach(mkey=>{const total=sids.reduce((s,sid)=>s+(parseInt(raspData?.[sid]?.[cls]?.[mkey]||0,10)||0),0);if(total>0)lines.push(`- ${models[mkey]}: ${total}`);});}});
-      let iG=0,gG=0;sids.forEach(sid=>{let imp=0;RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.keys(models).forEach(mkey=>{imp+=(parseInt(raspData?.[sid]?.[cls]?.[mkey]||0,10)||0)*cls;});});iG+=imp;gG+=imp*RASP_GAIN_PCT;});
-      lines.push('---',`TOTAL IMPORTE (UYU): ${iG.toFixed(2)}`,`GANANCIA 13.95% (UYU): ${gG.toFixed(2)}`,`COSTO TOTAL COMPRA (UYU): ${(iG-gG).toFixed(2)}`);
-      navigator.clipboard.writeText(lines.join('\n')).then(()=>alert('Copiado')).catch(()=>alert('No se pudo copiar'));
-    }
-
     async function clearRaspAll(){
       if(!confirm('¿Seguro querés poner todo en 0 para Raspaditas (Águila/66/Parque)?'))return;
       const u={};['store1','store2','store3'].forEach(sid=>{RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.keys(models).forEach(mkey=>{u[`pedidoRasp/${sid}/${cls}/${mkey}`]=0;});});});
-      await db.ref().update(u);alert('Pedido de raspaditas limpiado.');
+      await db.ref().update(u);elById('raspUniClose').click();alert('Pedido limpiado.');
     }
 
     const editor=document.getElementById('raspModelModal');
@@ -1034,11 +1011,9 @@
     }
     document.getElementById('raspUniClose').onclick=()=>document.getElementById('raspUniModal').style.display='none';
 
-    document.getElementById('raspCopyBtn').onclick=copyRasp;
     document.getElementById('raspUniBtn').onclick=openRaspUni;
     document.getElementById('raspClearBtn').onclick=clearRaspAll;
     document.getElementById('raspModelBtn').onclick=openRaspModelEditor;
-    document.getElementById('raspSaveDay').onclick=saveRaspDay;
 
     const elById=id=>document.getElementById(id);
     const types={cigarros:'Cigarros',raspaditas:'Raspaditas'};
@@ -1086,7 +1061,7 @@
         [cig?'costoMauri':'costoTotal']:totalOf(stores,'costo')};
     }
     async function saveDay(type){
-      const buttons=(type==='cigarros'?['saveC','cigSaveDay']:['saveR','raspSaveDay']).map(elById);
+      const buttons=(type==='cigarros'?['saveC']:['saveR']).map(elById);
       if(buttons[0].disabled)return;
       buttons.forEach(b=>b.disabled=true);
       let detach=()=>{};
@@ -1373,13 +1348,6 @@
         if(modal)modal.querySelector('button[id$="Close"]').click();
       }
     });
-    for(const section of document.querySelectorAll('#cigarrosSection,#raspSection')){
-      const actions=section.querySelector('.actions'),bar=section.querySelector('.bar');
-      const jump=node(bar,'button','Ver acciones ↓','btn jump');
-      const back=node(actions,'button','Volver al buscador ↑','btn jump');
-      jump.onclick=()=>{actions.scrollIntoView({block:'center'});back.focus({preventScroll:true});};
-      back.onclick=()=>{bar.scrollIntoView({block:'start'});jump.focus({preventScroll:true});};
-    }
     const compactSearch=matchMedia('(max-width:720px)');
     function searchLabels(){
       elById('cigSearch').placeholder=compactSearch.matches?'Buscar…':'Buscar producto…';
