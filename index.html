@@ -76,6 +76,30 @@
     #history .note{color:#bdc4ce;line-height:1.5}
     button:disabled{opacity:.55;cursor:wait}
     @media(max-width:600px){#history{padding:12px}.hbar>*{flex:1 1 100%}}
+    #cash{max-width:1140px;margin:auto;color-scheme:dark;font-variant-numeric:tabular-nums}
+    #cash h2,#cash h3{margin:0 auto 12px 0}
+    #cash .note{color:#bdc4ce;line-height:1.5}
+    #cashFields,#cashTotals{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+    #cashFields,#cashTotals article{background:#232629;border:1px solid #474d52;border-radius:12px;padding:16px;min-width:0;margin:0}
+    #cashFields{align-items:end}
+    #cashFields legend{font-weight:600;padding:0 8px}
+    #cashFields label{display:grid;gap:6px;font-size:.9rem;color:#d1d7de;min-width:0}
+    #cashFields :is(select,input){width:100%;min-width:0;font-size:16px;height:44px}
+    #cashFields .concept{grid-column:span 3}
+    #cashFields button{height:44px;font-weight:600}
+    #cashTotals{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:16px}
+    #cashTotals article{overflow-wrap:anywhere}
+    #cashTotals article:last-child{border-color:#5494bc}
+    #cashTotals p,.cashEntry{display:flex;gap:10px;align-items:center;justify-content:space-between}
+    #cashTotals p:last-child{border-top:1px solid #464c50;padding-top:12px;margin-bottom:0;font-weight:700;font-size:1.1rem}
+    #cash .positive{color:#73e3bd}
+    #cash .negative{color:#ff9990}
+    .cashEntry{border-top:1px solid #474d52;padding:12px 0;flex-wrap:wrap}
+    .cashEntry div{flex:1 1 240px;overflow-wrap:anywhere}
+    .cashEntry small{display:block;color:#bdc4ce;margin-bottom:4px}
+    .cashEntry s{color:#bdc4ce}
+    @media(max-width:820px){#cashFields{grid-template-columns:repeat(2,minmax(0,1fr))}#cashFields .concept,#cashFields button{grid-column:1/-1}}
+    @media(max-width:520px){#cash{padding:12px}#cashFields{grid-template-columns:1fr;padding:12px}}
 </style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -88,8 +112,35 @@
       <button id="tabCigarros" class="tab-btn active">Pedido Cigarros</button>
       <button id="tabRasp" class="tab-btn">Pedido Raspaditas</button>
       <button id="tabHistory" class="tab-btn">Historial de ganancias</button>
+      <button id="tabCash" class="tab-btn">Gastos/Ganancias</button>
     </div>
 
+    <section class="card hidden" id="cash">
+      <h2>Gastos/Ganancias</h2>
+      <p class="note">Caja de Parque y 66 en pesos uruguayos. Registrá solo la plata que entró o salió. Los pedidos no se suman automáticamente.</p>
+      <form id="cashForm">
+        <fieldset id="cashFields">
+          <legend>Nuevo movimiento</legend>
+          <label>Local<select id="cashStore" required><option value="">Elegí un local</option><option value="store3">Parque</option><option value="store2">66</option></select></label>
+          <label>Fecha<input id="cashDate" type="date" required min="1900-01-01" max="9999-12-31"></label>
+          <label>Movimiento<select id="cashType" required><option value="">Elegí el tipo</option><option value="in">Entrada (+)</option><option value="out">Salida (−)</option></select></label>
+          <label>Monto ($)<input id="cashAmount" type="text" inputmode="decimal" placeholder="Ej. 1250,50" maxlength="18" required></label>
+          <label class="concept">Concepto<input type="text" id="cashNote" placeholder="Ej. Ventas del día, luz, proveedor" maxlength="150"></label>
+          <button class="btn btn-primary">Guardar movimiento</button>
+        </fieldset>
+      </form>
+      <p role="status" id="cashResult"></p>
+      <div class="hbar">
+        <h3>Resumen mensual</h3>
+        <label>Mes<input id="cashMonth" type="month" min="1900-01" max="9999-12" required></label>
+        <label>Ver<select id="cashFilter"><option value="">Ambos locales</option><option value="store3">Parque</option><option value="store2">66</option></select></label>
+      </div>
+      <div id="cashTotals"></div>
+      <p class="note">El saldo es la diferencia entre entradas y salidas del mes. No incluye saldos anteriores.</p>
+      <h3>Movimientos</h3>
+      <div id="cashList"></div>
+      <p class="note">Caja compartida sin clave. Evitá ingresar datos personales o bancarios.</p>
+    </section>
     <section id="history" class="card hidden">
       <div class="hbar">
         <h2>Historial de ganancias</h2>
@@ -324,6 +375,9 @@
 
     // ===== Tabs =====
     function activateTab(id){
+      elById('tabCash').classList.toggle('active',id==='cash');
+      elById('cash').classList.toggle('hidden',id!=='cash');
+      if(id==='cash')loadCash();else stopCash();
       elById('tabHistory').classList.toggle('active',id==='history');
       elById('history').classList.toggle('hidden',id!=='history');
       if(id==='history')loadHistory();else stopHistory();
@@ -986,6 +1040,112 @@
         const tr=body.insertRow();
         for(const v of [item.name,item.qty,money(item.price),money(item.importe),money(item.importe-item.ganancia),money(item.ganancia)])node(tr,'td',v);
       }
+    }
+
+    // La caja se guarda por mes en una rama independiente de los pedidos.
+    const cashStores=['store3','store2'];
+    const cashMonth=elById('cashMonth'), cashFilter=elById('cashFilter');
+    const cashDate=elById('cashDate'), cashResult=elById('cashResult');
+    const cashTotals=elById('cashTotals'), cashList=elById('cashList');
+    const cashToday=todayParts();
+    cashDate.value=cashToday.key+'-'+cashToday.dkey;
+    cashMonth.value=cashToday.key;
+    let stopCash=()=>{};
+    elById('tabCash').onclick=()=>activateTab('cash');
+    cashMonth.onchange=cashFilter.onchange=loadCash;
+    function cashMessage(message,error=false){
+      cashResult.className=error?'negative':'positive';
+      cashResult.textContent=message;
+    }
+    function parseCents(value){
+      const raw=value.trim();
+      if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(raw)&&!/^\d+\.\d{1,2}$/.test(raw))return 0;
+      const clean=/^\d+\.\d{1,2}$/.test(raw)?raw:raw.replaceAll('.','').replace(',','.');
+      const [whole,dec='']=clean.split('.');
+      const cents=Number(whole+dec.padEnd(2,'0'));
+      return Number.isSafeInteger(cents)?cents:0;
+    }
+    elById('cashForm').onsubmit=async e=>{
+      e.preventDefault();
+      const fields=elById('cashFields');
+      if(fields.disabled)return;
+      const amount=elById('cashAmount'), note=elById('cashNote'), type=elById('cashType');
+      const cents=parseCents(amount.value);
+      if(!cents){cashMessage('Ingresá un monto positivo, por ejemplo 1250,50.',true);amount.focus();return;}
+      const date=cashDate.value, month=date.slice(0,7), store=elById('cashStore').value;
+      const entry={store,date,cents,type:type.value,note:note.value.trim(),createdAt:Date.now()};
+      fields.disabled=true;
+      cashMessage('Guardando… Esperá la confirmación antes de cerrar.');
+      try{
+        await db.ref('cajaMensual/'+month).push().set(entry);
+        amount.value='';note.value='';type.value='';
+        cashMonth.value=month;
+        if(cashFilter.value && cashFilter.value!==store)cashFilter.value=store;
+        if(!elById('cash').classList.contains('hidden'))loadCash();
+        cashMessage((entry.type==='in'?'Entrada':'Salida')+' de '+money(cents/100)+' guardada en '+storeLabels[store]+' · '+date.split('-').reverse().join('/'));
+      }catch(err){
+        console.error(err);
+        cashMessage('No se guardó el movimiento. Revisá la conexión y los permisos de Firebase para cajaMensual.',true);
+      }finally{fields.disabled=false;}
+    };
+    function loadCash(){
+      stopCash();
+      cashTotals.replaceChildren();
+      const month=cashMonth.value;
+      if(!cashMonth.checkValidity()||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)){
+        cashList.textContent='Elegí un mes válido.';return;
+      }
+      cashList.textContent='Cargando movimientos…';
+      const ref=db.ref('cajaMensual/'+month);
+      let active=true;
+      const receive=snap=>{
+        if(!active)return;
+        const rows=Object.entries(snap.val()||{}).filter(([,r])=>
+          cashStores.includes(r?.store)&&(!cashFilter.value||r.store===cashFilter.value)&&
+          typeof r.date==='string'&&r.date.slice(0,7)===month&&Number.isSafeInteger(r.cents)&&r.cents>0&&
+          ['in','out'].includes(r.type)
+        ).sort(([,a],[,b])=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+        cashTotals.replaceChildren();cashList.replaceChildren();
+        const ids=cashFilter.value?[cashFilter.value]:[...cashStores,''];
+        for(const id of ids){
+          let income=0,expense=0;
+          for(const [,r] of rows){
+            if(r.voidedAt||(id&&r.store!==id))continue;
+            if(r.type==='in')income+=r.cents;else expense+=r.cents;
+          }
+          const card=node(cashTotals,'article');
+          node(card,'h3',storeLabels[id]||'Total de ambos locales');
+          for(const [label,value,cls] of [['Entradas',income,'positive'],['Salidas',expense,'negative'],['Saldo',income-expense,income>=expense?'positive':'negative']]){
+            const line=node(card,'p');
+            node(line,'span',label);node(line,'b',money(value/100),cls);
+          }
+        }
+        if(!rows.length)cashList.textContent='Sin movimientos para este mes y selección.';
+        for(const [key,r] of rows){
+          const line=node(cashList,'div',null,'cashEntry'), info=node(line,'div');
+          const label=storeLabels[r.store]+' · '+r.date.split('-').reverse().join('/')+' · '+(r.type==='in'?'Entrada':'Salida');
+          node(info,'small',label);
+          node(info,'span',r.note||'Sin concepto');
+          const value=(r.type==='in'?'+ ':'− ')+money(r.cents/100);
+          if(r.voidedAt){
+            node(line,'s',value);node(line,'span','Anulado','pill');continue;
+          }
+          node(line,'strong',value,r.type==='in'?'positive':'negative');
+          const button=node(line,'button','Anular','btn btn-ghost');
+          button.onclick=async()=>{
+            if(!confirm('¿Anular este movimiento?\n'+label+' · '+value+'\n'+r.note+'\nSe excluirá del saldo y quedará en el historial.'))return;
+            button.disabled=true;
+            try{
+              await db.ref('cajaMensual/'+month+'/'+key+'/voidedAt').set(Date.now());
+              cashMessage('Movimiento anulado. Se excluyó del saldo.');
+            }catch(err){console.error(err);button.disabled=false;cashMessage('No se pudo anular el movimiento.',true);}
+          };
+        }
+      };
+      stopCash=()=>{active=false;ref.off('value',receive);};
+      ref.on('value',receive,()=>{
+        if(active){cashTotals.replaceChildren();cashList.textContent='No se pudo leer la caja. Revisá los permisos de Firebase para cajaMensual.';}
+      });
     }
 
     // ===== INIT =====
