@@ -277,10 +277,9 @@
     }
     @media(max-width:370px){.bar button:not(.jump){padding:7px 4px}.bar .jump{padding:5px}}
     .dialog>div:has([id$="UniCopy"]){flex-wrap:wrap}
-    .dialog [id$="ClearBtn"]{margin-right:auto}
     @media(max-width:720px){
       .bar label{grid-column:1/-1}
-      .dialog [id$="ClearBtn"]{flex-basis:100%;order:2}
+      .actions .btn-danger{grid-column:1/-1}
     }
   </style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -358,6 +357,9 @@
           <tfoot id="cigTfoot"></tfoot>
         </table>
       </div>
+      <div class="actions">
+        <button class="btn btn-danger" id="cigClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button>
+      </div>
       
     </div>
 
@@ -373,6 +375,9 @@
           <tbody id="raspTbody"></tbody>
           <tfoot id="raspTfoot"></tfoot>
         </table>
+      </div>
+      <div class="actions">
+        <button class="btn btn-danger" id="raspClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button>
       </div>
       
     </div>
@@ -411,7 +416,6 @@
         </table>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
-        <button class="btn btn-danger" id="cigClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button>
         <button id="cigUniCopy" class="btn btn-ghost">Copiar</button>
         <button id="cigUniClose" class="btn btn-warn">Cerrar</button>
       </div>
@@ -450,7 +454,6 @@
         </table>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
-        <button class="btn btn-danger" id="raspClearBtn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3 M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Limpiar todo</button>
         <button id="raspUniCopy" class="btn btn-ghost">Copiar</button>
         <button id="raspUniClose" class="btn btn-warn">Cerrar</button>
       </div>
@@ -745,7 +748,7 @@
     async function clearCigAll(){
       if(!confirm('¿Seguro querés poner todo en 0 para todos los locales?'))return;
       const u={};Object.keys(storeLabels).forEach(sid=>{cigProducts.forEach(p=>{u[`pedidoCigarros/${sid}/${p.key}`]=0;});});
-      await db.ref().update(u);elById('cigUniClose').click();alert('Pedido limpiado.');
+      await db.ref().update(u);alert('Pedido limpiado.');
     }
 
     // Add product to specific group
@@ -923,7 +926,7 @@
     async function clearRaspAll(){
       if(!confirm('¿Seguro querés poner todo en 0 para Raspaditas (Águila/66/Parque)?'))return;
       const u={};['store1','store2','store3'].forEach(sid=>{RASP_CLASSES.forEach(cls=>{const models=raspModels[cls]||{};Object.keys(models).forEach(mkey=>{u[`pedidoRasp/${sid}/${cls}/${mkey}`]=0;});});});
-      await db.ref().update(u);elById('raspUniClose').click();alert('Pedido limpiado.');
+      await db.ref().update(u);alert('Pedido limpiado.');
     }
 
     const editor=document.getElementById('raspModelModal');
