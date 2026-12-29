@@ -192,7 +192,7 @@
     }
     @media(max-width:940px){
       .rail{min-height:60px;justify-content:space-between}.rail .today{display:flex}
-      .tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#151822;border-top:1px solid #353a4e;z-index:15}
+      .tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#151822;border-top:1px solid #353a4e;z-index:15}
       .tab-btn{flex-direction:column;padding:6px 0;gap:3px;min-height:54px}.tab-btn svg{width:20px;height:20px}.tab-btn span{display:none}.tab-btn small{display:block;font-size:12px}
       .container{padding:22px 3vw calc(100px + env(safe-area-inset-bottom))}
       .metrics{gap:10px}.metrics span{width:34px;height:34px}.metrics>div{gap:10px}
@@ -281,12 +281,99 @@
       .bar label{grid-column:1/-1}
       .actions .btn-danger{grid-column:1/-1}
     }
+      /* ===== Inventario ===== */
+    #inv h1{margin:0;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.8px}
+    .invTop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .invTop p{margin:6px 0 0;max-width:62ch}
+    .invChips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+    .invChip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-weight:600}
+    .invChip b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+    .invChip:hover{border-color:#4d447d}
+    .invChip[aria-pressed=true]{color:#c3baff;background:#302b50;border-color:#4d447d}
+    .invChip.warn[aria-pressed=false]{color:#f3c777;border-color:#5b4a2a}
+    .invBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 0 0}
+    .invBar input[type=search]{flex:1 1 260px;min-width:0;background:#10121a}
+    .invBar label{width:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
+    .invBar label input{width:20px;height:20px;padding:0;margin:0;accent-color:#a698ff}
+    .invMove{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .invList{border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;background:var(--card);overflow:hidden}
+    .invRow{display:grid;grid-template-columns:34px minmax(0,1fr) 190px 120px 90px 180px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--border)}
+    .invRow:first-child{border-top:none}
+    .invRow.on{background:#25233d}
+    .invHead{background:#222635;color:#c5cbe0;font-size:13px;font-weight:600}
+    .invRow input[type=checkbox]{width:20px;height:20px;padding:0;margin:0;accent-color:#a698ff}
+    .invName{font-weight:600;overflow-wrap:anywhere}
+    .invName small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+    .invCode{font-variant-numeric:tabular-nums;color:#c5cbe0;font-size:14px}
+    .invCode input{width:100%;min-height:36px;padding:6px 9px;background:#10121a;border-style:dashed}
+    .invNum{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+    .invNum small{display:block;color:var(--muted)}
+    .invRow select{width:100%;min-width:0;min-height:38px;padding:6px 8px;background:#202432}
+    .invMsg{margin:12px 0;padding:12px 14px;border-radius:10px;background:#1e2131;border:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .invMsg.err{border-color:#643644;background:#331f2c;color:#ffc2cb}
+    .invEmpty,.invMore{padding:20px;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+    .invTabs{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+    .invTabs button{min-height:40px;padding:8px 18px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:600;cursor:pointer}
+    .invTabs button[aria-pressed=true]{background:#302b50;color:#c3baff}
+    #invVen>.note{margin:16px 0 14px}.venWarn{color:#f3c777;font-weight:600}
+    .venBar{border-radius:16px}.venBar select{width:auto;min-height:44px;background:#202432}
+    .venCols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+    .venCol{border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+    .venCol h2{margin:16px 16px 0;font-size:19px}.venCol>.note{margin:4px 16px 12px}
+    .venCol ol{list-style:none;margin:0;padding:0}
+    .venCol li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--border)}
+    .venPos{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+    .venName{font-weight:600;overflow-wrap:anywhere}.venName small{display:block;color:var(--muted);font-weight:400}
+    .venName i{display:block;height:4px;margin-top:6px;border-radius:2px;background:#8b7cf0}
+    @media(max-width:900px){
+      .invHead{display:none}
+      .invRow{grid-template-columns:30px minmax(0,1fr) auto;padding:12px;gap:6px 10px}
+      .invRow .invCode{grid-column:2/-1;grid-row:2}
+      .invRow .invCost{grid-column:2;grid-row:3;text-align:left}
+      .invRow .invCost:before{content:'Costo ';color:var(--muted)}
+      .invRow .invPvp{grid-column:3;grid-row:1}
+      .invRow .invSel{grid-column:2/-1;grid-row:4}
+      .invRow select,.invCode input{min-height:44px;font-size:16px}
+      .invTop .btn{width:100%}
+      .invMove{width:100%}.invMove select{flex:1}
+      .venCols{grid-template-columns:1fr}.venBar input[type=search]{flex:1 1 100%}.venBar select{flex:1 1 0;min-width:0}
+    }
   </style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
 <body>
-<header class="rail"><div class="brand"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Locales</div><nav class="tabs" aria-label="Secciones"><button id="tabCigarros" aria-current="page" class="tab-btn active" aria-label="Cigarros"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 6V3h3v3 M14 6V2h3v4 M10 15h4"/></svg><span>Cigarros</span><small>Cigarros</small></button><button id="tabRasp" class="tab-btn " aria-label="Raspaditas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v2m0 4v2m0 4v2"/></svg><span>Raspaditas</span><small>Raspaditas</small></button><button id="tabHistory" class="tab-btn " aria-label="Historial de ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18 M8 16v-5m5 5V5m5 11V8"/></svg><span>Historial de ganancias</span><small>Historial</small></button><button id="tabCash" class="tab-btn " aria-label="Gastos/Ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg><span>Gastos/Ganancias</span><small>Caja</small></button></nav><div class="today"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4 M8 15h2m4 0h2"/></svg><span id="today"></span></div></header><div class="container">
+<header class="rail"><div class="brand"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Locales</div><nav class="tabs" aria-label="Secciones"><button id="tabCigarros" aria-current="page" class="tab-btn active" aria-label="Cigarros"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 6V3h3v3 M14 6V2h3v4 M10 15h4"/></svg><span>Cigarros</span><small>Cigarros</small></button><button id="tabRasp" class="tab-btn " aria-label="Raspaditas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v2m0 4v2m0 4v2"/></svg><span>Raspaditas</span><small>Raspaditas</small></button><button id="tabHistory" class="tab-btn " aria-label="Historial de ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18 M8 16v-5m5 5V5m5 11V8"/></svg><span>Historial de ganancias</span><small>Historial</small></button><button id="tabCash" class="tab-btn " aria-label="Gastos/Ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg><span>Gastos/Ganancias</span><small>Caja</small></button><button id="tabInv" class="tab-btn " aria-label="Inventario"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>Inventario</span><small>Inventario</small></button></nav><div class="today"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4 M8 15h2m4 0h2"/></svg><span id="today"></span></div></header><div class="container">
+    <section class="card hidden" id="inv">
+      <div class="invTop">
+        <div><h1>Inventario</h1><p class="note">Artículos por proveedor. Lo que todavía no tiene proveedor queda en “Por asignar”: elegí a dónde va y se mueve solo. Primero aparece lo que más se vende.</p></div>
+        <button id="venImport" class="btn btn-ghost" hidden>Actualizar ventas (Excel)</button>
+        <input id="venFile" type="file" accept=".xls,.xlsx" hidden>
+        <button id="invImport" class="btn btn-ghost">Traer artículos de Scanntech (Excel)</button>
+        <input id="invFile" type="file" accept=".xls,.xlsx,.csv" hidden>
+      </div>
+      <div class="invTabs" role="group" aria-label="Vista"><button id="invVArt" aria-pressed="true">Artículos</button><button id="invVVen" aria-pressed="false">Más vendidos</button></div>
+      <div id="invMsg" role="status" aria-live="polite"></div>
+      <div id="invArt">
+      <div id="invChips" class="invChips" role="group" aria-label="Proveedores"></div>
+      <div id="invNew" class="invMsg" hidden><label for="invNewName">Nombre del proveedor</label><input id="invNewName" maxlength="40"><button id="invNewOk" class="btn btn-primary">Crear</button><button id="invNewNo" class="btn btn-ghost">Cancelar</button></div>
+      <div class="invBar">
+        <input id="invSearch" type="search" placeholder="Buscar por nombre o código de barras…" aria-label="Buscar artículo">
+        <label class="note"><input id="invAll" type="checkbox"> Marcar todos</label>
+        <div id="invMove" class="invMove" hidden><span id="invCount"></span><select id="invTo" aria-label="Mover los marcados a"></select></div>
+      </div>
+      <div id="invList" class="invList"></div>
+      </div>
+      <div id="invVen" hidden>
+        <p id="venInfo" class="note"></p>
+        <div class="invBar venBar">
+          <input id="venSearch" type="search" placeholder="Buscar artículo…" aria-label="Buscar en más vendidos">
+          <select id="venProv" aria-label="Proveedor"></select>
+          <select id="venOrd" aria-label="Ordenar por"><option value="u">Por unidades</option><option value="v">Por plata</option></select>
+        </div>
+        <div id="venCols" class="venCols"></div>
+      </div>
+    </section>
     <section class="card hidden" id="cash">
       <h2>Gastos/Ganancias</h2>
       <p class="note">Caja de Parque y 66 en pesos uruguayos. Registrá solo la plata que entró o salió. Los pedidos no se suman automáticamente.</p>
@@ -540,6 +627,9 @@
 
     // ===== Tabs =====
     function activateTab(id){
+      elById('tabInv').classList.toggle('active',id==='inv');
+      elById('inv').classList.toggle('hidden',id!=='inv');
+      if(id==='inv')loadInv();
       elById('tabCash').classList.toggle('active',id==='cash');
       elById('cash').classList.toggle('hidden',id!=='cash');
       if(id==='cash')loadCash();else stopCash();
@@ -1358,6 +1448,1524 @@
     }
     searchLabels();
     compactSearch.addEventListener('change',searchLabels);
+
+    // ===== Inventario =====
+    // [proveedor, nombre, código de barras, código del proveedor, unidades por caja, costo, precio público, unidades que incluye el costo, código del display]
+    const INV_BASE_PROV=[['sin','Por asignar'],['arcor','Arcor'],['dumi','Dumi'],['trigal','El Trigal'],['salus','Salus'],['sebamar','Sebamar']];
+    const INV_BASE=[
+[1,"TOPLINE 7 MENTA 14.7g","78024465","7915254",16,0,0,1,"7790580361204"],
+[1,"TOPLINE 7 STRONG 14.7g","78024472","7915252",16,0,0,1,"7802225152464"],
+[1,"CH.TL7 ATM.STRONG 14g","77939753","1003612",16,410.3,33,16,"7790580511104"],
+[1,"TOPLINE 7 FRUTILLA 14.7g","78024458","7915253",16,0,0,1,"7802225152471"],
+[1,"CH. TL7 V.STRAWBERRY 14g","77951113","1005111",16,410.3,33,16,"7802225152471"],
+[1,"TOPLINE 7 MENTHOL 14g","77964137","1012334",16,410.3,33,16,"7790580123345"],
+[1,"TOPLINE 7 BUBBLE FUN - 14G","78030497","7915251",16,410.3,33,16,"7802225152518"],
+[1,"CH. TL7 SANDÍA 14g","77948588","1010918",16,410.3,33,16,"7790580109189"],
+[1,"TL 7 MANDARINA 14.7g","78031487","7915271",16,410.3,33,16,"7802225152730"],
+[1,"TOPLINE SEVEN ULTRA RED BERRY 24g","7790580121013","1012101",12,0,0,1,"7790580120115"],
+[1,"TOPLINE SEVEN ULTRA CLEAN MINT 24g","7790580120573","1012102",12,643.3,69,12,"7790580121020"],
+[1,"CH CONF TL TURBO MINT x6 25g","7790580146818","1014727",6,0,0,1,"7790580147273"],
+[1,"TOPLINE 7 TURBO MINT 50g","7790580138547","1013854",12,123.5,159,1,0],
+[1,"MENTHOPLUS CHERRY 29.4g","77958631","5041634",12,0,0,1,"7790580101299"],
+[1,"MENTHOPLUS MENTHOL 29.4g","77958624","5041632",12,0,0,1,"7790580101282"],
+[1,"MENTHOPLUS STRONG 29.4g","77958648","5041631",12,0,0,1,"7790580116934"],
+[1,"MENTHOPLUS MIEL 29.4g","77958655","5041630",12,0,0,1,"7790580101312"],
+[1,"MENTHOPLUS MENTA 29,4g","77958662","5041629",12,0,0,1,"7790580101329"],
+[1,"MENTHOPLUS VITAMIN LIMÓN 29,4g","77958532","5041635",12,0,0,1,"7790580108809"],
+[1,"COMPRIMIDOS MP COOL MINT 30g","7790580137069","1013711",30,0,0,1,"7790580137113"],
+[1,"COMP M.PLUS BERRIES x6 25g","7790580146870","1014728",6,0,0,1,"7790580147280"],
+[1,"MENTHOPLUS 2 NARANJA 27,2g","77944412","5041861",12,0,0,1,"7790580128333"],
+[1,"MENTHOPLUS 2 CEREZA 27,2g","77944405","5041862",12,0,0,1,"7790580128340"],
+[1,"MENTHOPLUS 2 MANZANA 28g","77952455","5041860",12,0,0,1,"7790580110901"],
+[1,"MENTHOPLUS ZERO CHERRY 26.6g","77946805","1004680",12,0,0,1,"7790580468002"],
+[1,"MENTHOPLUS ZERO DURAZNO 26.6g","77946812","1004681",12,0,0,1,"7790580468101"],
+[1,"MENTHOPLUS ZERO STRONG 26.6g","77901095","1010057",12,0,0,1,"7790580100575"],
+[1,"MENTHOPLUS ZERO MENTOL 26.6g","77946829","1004682",12,0,0,1,"7790580468200"],
+[1,"ROLLO MOGUL FRUTALES 35g","7790580602000","5041685",12,279.7,30,12,"7790580603809"],
+[1,"ROLLO MOGUL ACIDO EXTREME 35g","7790580116965","5041679",12,279.7,30,12,"7790580116460"],
+[1,"MOGUL OSO EXTREME 50g","7790580129330","5042679/1013023",10,372.9,48,10,"7790580130237"],
+[1,"MOGUL SANDIA EXTREME 50g","7790580129347","5042980/5042769",10,372.9,48,10,"7790580130244"],
+[1,"MOGUL FRUTALES 50g","7790580129422","5042678",10,372.9,48,10,"7790580130121"],
+[1,"MOGUL EUCALIPTUS 50g","7790580129415","5042677",10,372.9,48,10,"7790580130114"],
+[1,"MOGUL RODAJAS ACIDAS 50g","7790580129507","5042687",10,0,0,1,"7790580129514"],
+[1,"MOGUL JELLY BEANS 50g","7790580141844","1014184",10,372.9,48,10,"7790580141172"],
+[1,"MOGUL EXTREME ROCKS 72g","7790580431396","5043142",1,0,0,1,0],
+[1,"MOGUL OSO EXTREME 80g","7790580424565","5043143",1,0,0,1,0],
+[1,"MOGUL OSO EXTREME 80g","7790580151690","1015169",1,53.6,69,1,0],
+[1,"MOGUL FRUTALES 80g","7790580405625","5041694",1,53.6,69,1,0],
+[1,"MOGUL BANANITAS 80g","7790580431440","5043145",1,53.6,69,1,0],
+[1,"MOGUL SANDÍA EXTR 80g","7790580424602","5043148",1,53.6,69,1,0],
+[1,"MOGUL ANILLOS 80g","7790580152215","1015221",1,53.6,69,1,0],
+[1,"MOGUL MORAS 80g","7790580118617","1015170",1,53.6,69,1,0],
+[1,"MOGUL CEREBRITOS 30g","7790580169312","5041678",12,0,0,1,"7790580169305"],
+[1,"MOGUL TIBURON 30g","7790580200114","5041675",12,279.7,30,12,"7790580200107"],
+[1,"MOGUL OSITOS 30g","7790580199913","5041676",12,279.7,30,12,"7790580199906"],
+[1,"MOGUL VIBORITAS 30g","7790580230111","5041673",12,279.7,30,12,"7790580230104"],
+[1,"MOGUL BANANITAS 30g","7790580146214","1014677",12,279.7,30,12,"7790580146771"],
+[1,"MORAS MOGUL 50g","7790580131272","1013121",10,372.9,48,10,"7790580131210"],
+[1,"MOGUL DIENTES 50g","7790580137571","1013751",10,372.9,48,10,"7790580137519"],
+[1,"MOGUL PIECITOS 80g","7790580323714","5032371",1,0,0,1,0],
+[1,"MOGUL DIENTES 80g","7790580151713","1015171",1,53.6,69,1,0],
+[1,"MOGUL TIBURONCITOS 80g","7790580405618","5041671",1,0,0,1,0],
+[1,"MOGUL OSITOS 80g","7790580323721","5041672",1,53.6,69,1,0],
+[1,"MOGUL MORAS 150g","7790580259402","5041692",1,89.4,115,1,0],
+[1,"MOGUL DIENTES 150g","7790580259600","5041698",1,89.4,115,1,0],
+[1,"MOGUL FRUTILLAS ACIDAS 150g","7790580128425","5042676",1,89.4,115,1,0],
+[1,"MOGUL OSITOS 150g","7790580132873","5042680",1,89.4,115,1,0],
+[1,"MOGUL JELLY BEANS 150g","7790580141868","1014186",1,0,0,1,0],
+[1,"MOGUL OSO EXTREME 200g","7790580117849","5042765",1,97.2,125,1,0],
+[1,"MOGUL JELLY BUTTONS 220g","7790580128821","5042979",1,97.2,125,1,0],
+[1,"MOGUL EUCALIPTUS 220g","7790580128913","1012891",1,0,0,1,0],
+[1,"MOGUL CONITOS 220g","7790580130992","5042981",1,97.2,125,1,0],
+[1,"MOGUL FRUTILLAS ACIDAS 500g","7790580123925","1012392",83,0,0,1,0],
+[1,"MOGUL GUSANITOS 500g","7790580617103","5042766",74,0,0,1,0],
+[1,"MOGUL DIENTES 500g","7790580263102","5042764",91,0,0,1,0],
+[1,"MOGUL MORAS 500g","7790580262402","5042767",91,0,0,1,0],
+[1,"MOGUL FRUTILLA Y CREMA 500g","7790580107475","1010747",119,0,0,1,0],
+[1,"MOGUL OSITOS 500g","7790580123932","1012393",192,0,0,1,0],
+[1,"BOMBON FRUTA MOGUL 500g","7790580106935","5041695",1,0,0,1,0],
+[1,"MOGUL OSO EXTREME 500g","7790580147990","1014799",192,0,0,1,0],
+[1,"MOGUL SANDIA EXTREME 500g","7790580147792","1014800",83,0,0,1,0],
+[1,"MOGUL JELLY BEANS 500g","7790580141851","1014185",83,0,0,1,0],
+[1,"MINI TUB MOG EXT TUTTI 500g","7790580147433","1014750",1,0,0,1,0],
+[1,"MOGUL EUCALIPTUS 1kg","7790580309206","1003092",185,0,0,1,0],
+[1,"MOGUL JELLY BUTTONS 1kg","7790580308100","1003081",212,0,0,1,0],
+[1,"MOGUL CONITOS 1kg","7790580311315","1003113",454,0,0,1,0],
+[1,"MOGUL ANILLOS 1kg","7790580309602","1003096",156,0,0,1,0],
+[1,"TUBITOS MAX TUTTI FRUTTI 25g","7790580139759","1014049",24,559.3,30,24,"7790580140496"],
+[1,"LENGUAS MAX TUTTI FRUTTI 15g","7790580141677","1014167",24,559.3,30,24,"7790580140939"],
+[1,"TUBITOS FRUTILLA 70g","7790580140434","1014043",1,53.6,69,1,0],
+[1,"TUBITOS TUTTI FRUTTI 70g","7790580141660","1014166",1,53.6,69,1,0],
+[1,"LADRILLOS FRUTILLA 100g","7790580152734","1015273",1,66.1,85,1,0],
+[1,"LADRILLOS FRUTILLA 500g","7790580141646","1014164",1,0,0,1,0],
+[1,"TUBITOS FRUTILLA 620g","7790580140441","1014044",1,0,0,1,0],
+[1,"CAR. B.TOFFEES CHOC 80g","7790580152109","1015210",1,53.6,69,1,0],
+[1,"CAR. B.TOFFEES LECHE 80g","7790580152093","1015209",1,53.6,69,1,0],
+[1,"BUTTER TOFFEES CHOCOLATE 822g","7790580118785","5041666",137,410.3,3.9,137,0],
+[1,"BUTTER TOFFEES DULCE DE LECHE 822g","7790580118877","5041663",137,410.3,3.9,137,0],
+[1,"BUTTER TOFFEES LECHE 825g","7790580118570","5041335",1,410.3,3.5,150,0],
+[1,"BUTTER TOFFEES CAFE 822g","7790580118587","5041667",137,410.3,3.9,137,0],
+[1,"BUTTER TOFFEES CHOKKO MINT 822g","7790580118860","5041664",137,410.3,3.9,137,0],
+[1,"BALA BUT TOF 53% CACAU 90g","7891118026319","8309255",1,0,0,1,0],
+[1,"BALA BUT TOF 53% TRUFA 90g","7891118026326","8309256",1,0,0,1,0],
+[1,"BALA BUT TOF 53% MENTA 90g","7891118026302","8309459",1,0,0,1,0],
+[1,"GAJITOS 485g","7790580470906","5042849",68,145.2,2.8,68,0],
+[1,"BUTTER’N CREAM 810g","7790580118426","5042723",180,384.6,2.8,180,0],
+[1,"MENTA CRISTAL 140g","7790580134259","5042633",1,0,0,1,0],
+[1,"MENTA CRISTAL ARCOR 810g","7790580118341","5042725",180,384.6,2.8,180,0],
+[1,"RELLENOS MIEL 140g","7790580134211","5042726",1,0,0,1,0],
+[1,"RELLENOS FRUTALES 140g","7790580134235","5042638",1,0,0,1,0],
+[1,"MASTICABLES FRUTA ARCOR 800g","7790580178208","5041626",242,277.8,1.5,242,0],
+[1,"CAR.BAST.VIENA 470g","7790580344207","5042750",1,139.9,2.7,66,0],
+[1,"RELLENOS MENTA 405g","7790580343804","5030191",66,139.9,2.7,66,0],
+[1,"RELLENOS MIEL 675g","7790580118280","5041655",1,287.5,2.7,136,0],
+[1,"MENTA CHOCOLATE 715g","7790580118273","5042762",135,287.5,2.7,135,0],
+[1,"RELLENOS FRUTALES 810g","7790580471309","5041657",135,287.5,2.7,135,0],
+[1,"MR.POPS FTAL 125g","7790580252908","5041641",10,0,0,1,0],
+[1,"MISTER POPS FRUTAL 50un","7790580252809","5041642",50,310.8,8,50,0],
+[1,"CHUPETIN EXTREME DUO 18g","7790580123857","5042639",24,0,0,1,0],
+[1,"MR POPS EVOLUTION FEST 18g","7790580118112","5043027",24,0,0,1,0],
+[1,"MR.P.EVO.BLUEBER. 18g","7790580118099","5043029",24,0,0,1,0],
+[1,"MR.P.EVOL.CHERRY 18g","7790580118037","5043028",24,0,0,1,0],
+[1,"MISTER POP S CHICLE 50un","7790580253301","5032748",50,310.8,8,50,0],
+[1,"CHICLE POOSH TUTTI FRUTTI 200g","78927988","8307673",40,136.8,4.4,40,"7891118013586"],
+[1,"CHICLE POOSH FRUTILLA 200g","78928008","8307675",40,136.8,4.4,40,"7891118013609"],
+[1,"TURRON 25g","77940131","5041653",50,0,0,1,0],
+[1,"TURRON MANI CHOCOLATE 25G","77975737","5042284",50,0,0,1,0],
+[1,"TURROCKLETS 25g","77993540","1015004",50,0,0,1,"7790580150044"],
+[1,"SIMPLE CALCIO + VITAMINA D","7790580119614","5042206",1,0,0,1,0],
+[1,"SIMPLE FIBRA","7790580118075","5042207",1,0,0,1,0],
+[1,"SIMPLE VITALIDAD","7790580118082","5042208",1,0,0,1,0],
+[1,"SIMPLE BARRA MANI 45G","7790580110758","5042009",16,0,0,1,"7790580126759"],
+[1,"BOB MIX ORIG BCO 15g","7730128005009","59001441",9,0,0,1,0],
+[1,"BOMBONERA BON O BON SURTIDA 255g","7790580119126","1011912",1,0,0,1,0],
+[1,"BOM BOB LECH 15g","7898142863675","8316720",1,0,0,1,0],
+[1,"BOMBONERA BON O BON BLANCO 15g","77961815","5042722/5042716",1,0,0,1,"7790580119065"],
+[1,"BOMBONERA BON O BON AGUILA 15g","77953537","5042724",1,0,0,1,"7790580102517"],
+[1,"BOMBONERA BON O BON CHOCOLINAS 15g","77956712","5042721",1,0,0,1,"7790580117771"],
+[1,"BOMBONERA BON O BON DULCE DE LECHE 16g","77975270","5042159/5042155",1,0,0,1,"7790580421663"],
+[1,"BOM BONOBON COCO 15g","7790580146368","1014670",18,0,0,1,0],
+[1,"BOMBONERA BON O BON ORIGINAL 15g","75027971","8316719",30,0,0,1,"7790580119133"],
+[1,"CHOCOLATE COFLER BLOCK 16g","77971944","5042704",16,0,0,1,"7790580130565"],
+[1,"TABLETA ARCOR LECHE 80g","7898142863798","8317577",12,0,0,1,"7898142863804"],
+[1,"TABLETA ARCOR ROCKLETS 80g","7898142863972","8317581",12,0,0,1,"7898142863989"],
+[1,"TABLETA ARCOR MANI 80g","7898142863835","8317579",12,0,0,1,"7898142863842"],
+[1,"TABLET BOB 2 ALVEOLOS 48g","7790580117979","1015127",16,0,0,1,"7790580151270"],
+[1,"TABLETA BON O BON 160g","7790580146047","1014610",10,185.6,239,1,"7790580146108"],
+[1,"TAB GALLETA BOB 270g","7802225590365","7959073",10,0,0,1,0],
+[1,"TABLETA COFLER BLOCK C/MANI 38g","77953124","1005312",20,0,0,1,"7790580531201"],
+[1,"TABLETA COFLER BLOCK BLANCO C/MANI 38g","77981912","1013709",20,0,0,1,"7790580137090"],
+[1,"TABLETA COFLER BLOCK C/MANI 110g","77922120","1011283",12,0,0,1,"7790580110031"],
+[1,"TABLETA COFLER BLOCK C/MANÍ 170g","7790580105013","1013017",1,0,0,1,"7790580130176"],
+[1,"COFL BLOCK MITIMITI 170g","7790580132750","1013311",1,0,0,1,0],
+[1,"TABLETA COFLER BLOCK C/MANI 300g","7790580103743","1010374",1,0,0,1,0],
+[1,"TABLETA COFLER BLOCK 1kg","7790580115579","1011587",1,0,0,1,0],
+[1,"TABLETA COFLER C/ALMENDRAS 55g","7790580033507","1010350",1,0,0,1,"7790580043506"],
+[1,"TABLETA COFLER BLANCO C/CHOCOLINAS 55g","7790580103538","1010353",1,0,0,1,"7790580003531"],
+[1,"TABLETA COFLER LECHE 55g","7790580103484","1010348",1,0,0,1,"7790580003487"],
+[1,"TABLETA COFLER C/CONFITES 55g","7790580103521","1010352",1,0,0,1,"7790580003524"],
+[1,"COFLER LECHE 140g","7790580127947","1015467",36,0,0,1,"7790580154677"],
+[1,"COFLER CHOCOLINAS 140g","7790580127336","1015468",36,0,0,1,"7790580154684"],
+[1,"COFLER ALMEND ENTERA 140g","7790580128234","1015469",36,0,0,1,"7790580154691"],
+[1,"COFLER ROCKLETS 140g","7790580146092","1015470",36,0,0,1,"7790580154707"],
+[1,"COFLER AVELLANAS 140g","7790580144005","1015471",36,0,0,1,"7790580154714"],
+[1,"COFLER 60% CACAO 100g","7790580141752","1014175",16,0,0,1,"7790580140977"],
+[1,"COFLER 60% NARANJA 100g","7790580141776","1014177",16,0,0,1,"7790580141134"],
+[1,"COFLER 60% ALMENDRAS 100g","7790580143862","1014402",16,0,0,1,"7790580144029"],
+[1,"OBLEA BON O BON LECHE 30g","7790580346515","5041725",20,0,0,1,"7790580346508"],
+[1,"OBLEA BON O BON BLANCO 30g","7790580346614","5041724",20,0,0,1,"7790580346607"],
+[1,"OBLEA BON O BON LECHE XL 45g","7790580109646","5041723",16,0,0,1,"7790580110130"],
+[1,"OBLEA COFLER BLOC MAX 60g","7790580151430","1015143",16,0,0,1,"7790580150389"],
+[1,"CONF.ROCKLETS MINI 10g","77942432","5042712",44,0,0,1,"7790580426606"],
+[1,"CHOC.CONFIT.ROCKLETS 20g","7790580421007","5041738",24,540.8,29,24,"7790580423414"],
+[1,"ROCKLETS EXTREME 20g","7790580120085","1015207",24,0,0,1,"7790580152079"],
+[1,"ROCKLETS PICANTE 20g","7790580152086","1015208",24,0,0,1,"7790580120078"],
+[1,"CHOC. ROCKLETS 40g","7790580327415","5041737",18,727.2,52,18,"7790580327408"],
+[1,"MANI C/CHOC ROCKLETS 40g","7790580327613","5042708",16,646.4,52,16,"7790580121457"],
+[1,"ROCKLETS COOKIE 35g","7790580116897","1015074",8,0,0,1,"7790580150747"],
+[1,"CHOC ROCKLETS BOLSA 150g","7790580107635","5042710",1,0,0,1,0],
+[1,"ROCKLETS MINI BOLSA 150g","7790580116583","1011658",1,0,0,1,0],
+[1,"CHOCOLATE ROCKLETS 500g","7790580132583","5042728",1,349.7,450,1,0],
+[1,"MANI C/CHOCOLATE BLOCK 40g","7790580110284","1011028",1,0,0,1,0],
+[1,"BARRA ROCKLETS 44g","7790580128548","1012907",20,46.7,60,1,"7790580129071"],
+[1,"BARRA COFLER BLOCK 45g","7790580143800","1014450",20,46.7,60,1,"7790580144500"],
+[1,"BAÑO DE REPOSTERIA AGUILA BLANCO 150g","7790580131494","5042671",12,120.4,155,1,"7790580133337"],
+[1,"BAÑO DE REPOSTERIA AGUILA SEMIAMARGO 150g","7790580131487","5042665",12,120.4,155,1,"7790580133320"],
+[1,"BAÑO DE REPOSTERIA AGUILA LECHE 150g","7790580131470","5042667",12,120.4,155,1,"7790580133313"],
+[1,"TABLETA AGUILA 100g","7790407031013","5041729",15,0,0,1,"7790407310118"],
+[1,"TABLETA AGUILA AGUILA 225g","7790580105822","5041727",12,0,0,1,"7790580005825"],
+[1,"TABLETA AGUILA BLANCO 100g","7790407031075","1003107",15,0,0,1,"7790407310712"],
+[1,"AGUILA 60% CACAO 150g","7790580109882","1012902",1,0,0,1,"7790580110024"],
+[1,"AGUILA 70% CACAO 150g","7790580126292","1012903",15,0,0,1,"7790580124397"],
+[1,"AGUILA 60% NARANJITA 100g","7790580143015","1014348",4,0,0,1,"7790580143480"],
+[1,"AGUILA 80% CACAO 150g","7790580143473","1014347",15,0,0,1,"7790580142995"],
+[1,"SALSA CHOCOLATE AGUILA 320g","7790580107925","1010792",1,252.5,325,1,0],
+[1,"CHOCOLITOS AGUILA SEMI 150g","7790407031532","5042664",1,136.0,175,1,0],
+[1,"RELLEN UNTABLE FONDUE 290g","7790580134334","1013433",1,232.3,299,1,0],
+[1,"RELLENO UNTABLE AGUILA NUT 290g","7790580134341","5042703",1,232.3,299,1,0],
+[1,"RELLENO UNTABLE BOB 290g","7790580134327","5042666",1,232.3,299,1,0],
+[1,"RELLENO UNTABLE COFLER BLOCK 290g","7790580133344","1013334",1,232.3,299,1,0],
+[1,"ALFAJOR BON O BON LECHE 40g","7790040613706","5041837",1,0,0,1,0],
+[1,"ALFAJOR BOB BLANCO 40g","7790040613607","5041838",1,0,0,1,0],
+[1,"ALFAJOR BON O BON 60g","7790040614000","5041834",1,0,0,1,0],
+[1,"ALFAJOR BON O BON AGRUPADO x6 40g","7790040613904","5041835",6,0,0,1,0],
+[1,"ALFAJOR BON O BON MINI AGRUPADO 117g","7790040129764","1012976",6,0,0,1,0],
+[1,"ALF. BOB MIX AGRUP x6 40g","7730128005085","59001455",6,0,0,1,0],
+[1,"ALF.COFLER BLOCK 40g","7790040143654","1014365",1,0,0,1,0],
+[1,"ALFAJOR COFLER BLOCK 60g","7790040659605","1006596",1,0,0,1,0],
+[1,"ALF.COFLER BLOCK x6 40,7g","7790040143630","1014363",6,0,0,1,0],
+[1,"ALFAJOR COFLER MOUSSE 40g","7790040143647","1014364",1,0,0,1,0],
+[1,"ALFAJOR M.TORTA CLAS. 69g","7790040133587","5042800",1,0,0,1,0],
+[1,"ALF.M.TORTA BROW. 71.5g","7790040133594","5042797",1,0,0,1,0],
+[1,"ALF. MINITORTA COC 70.5g","7790040133600","1013360",1,0,0,1,0],
+[1,"ALFAJOR CHOCOTORTA 71.5g","7790040150072","1015007",1,0,0,1,0],
+[1,"ALF. CHOCOTORTA AGRUP x6 71.5g","7730128005092","59001461",6,0,0,1,0],
+[1,"OBLEA ARCOR CHOCOLATE 105g","7896058258431","8316990",1,0,0,1,0],
+[1,"OBLEA ARCOR FRUTILLA 105g","7896058258448","8316991",1,0,0,1,0],
+[1,"OBLEA ARCOR LIMON 105g","7896058258424","8316992",1,0,0,1,0],
+[1,"OBLEA ARCOR BONOBON 105g","7896058258578","8317165",1,0,0,1,0],
+[1,"OPERA 55g","77903501","5031865",1,0,0,1,0],
+[1,"OPERA 92g","77903518","5031864",1,0,0,1,0],
+[1,"OPERA 220g","7790040008175","1009509",4,0,0,1,0],
+[1,"ARCOR RELLENA CHOCOLATE 120g","7896058200195","8317060",1,0,0,1,0],
+[1,"ARCOR RELLENA FRUTILLA 120g","7896058200188","8317061",1,0,0,1,0],
+[1,"TORTITAS BLACK 125g","7790040676800","5041840",1,0,0,1,0],
+[1,"TORTITAS CHOCOLATE 125g","7790040677005","5041839",1,0,0,1,0],
+[1,"MANA VAI/FRU 152g","7790040421813","5042181",1,0,0,1,0],
+[1,"MANA LIM/LIM 152g","7790040421806","5042180",1,0,0,1,0],
+[1,"MANA VAI/CHO 152g","7790040427853","5042785",1,0,0,1,0],
+[1,"MANA CHO/VAI 152g","7790040427860","5042786",1,0,0,1,0],
+[1,"COFLER RELLENA VAINILLA - 85G","7790040143777","1014377",1,0,0,1,0],
+[1,"COFLER RELLENA CHOCOLATE - 85G","7790040143784","1014378",1,0,0,1,0],
+[1,"COFLER RELLENA BOB - 85G","7790040143807","1014380",1,0,0,1,0],
+[1,"GALLETA BON O BON 95g","7802225640770","7964099",1,0,0,1,0],
+[1,"GALLETA BOB BLANCO 95g","7802225640848","7964116",1,0,0,1,0],
+[1,"COFLER BAÑADA - 132.8G","7790040143692","1014369",1,0,0,1,0],
+[1,"COFLER COOKIES CHOCO - 105.6G","7790040143753","1014375",1,0,0,1,0],
+[1,"COFLER COOKIES BOB - 105.6G","7790040143739","1014373",1,0,0,1,0],
+[1,"GALLETAS ROCKLETS 118g","7790040110748","1011074",1,77.1,95,1,0],
+[1,"GALLETAS BLOCK 124g","7790040116955","1011695",1,77.1,95,1,0],
+[1,"GAL.COFLER COOKIES 120g","7790040127944","1012794",1,77.1,95,1,0],
+[1,"PORTEÑITAS 139g","7790040430716","5043071",1,0,0,1,0],
+[1,"PORTEÑITAS x3 139g","7790040151192","1015119",3,0,0,1,0],
+[1,"CHOCOLINAS 100g","7790040423947","5042394",1,0,0,1,0],
+[1,"CHOCOLINAS 170g","7790040929906","5042485",1,0,0,1,0],
+[1,"CHOCOLINAS 250g","7790040111004","5040417",1,0,0,1,0],
+[1,"CHOCOLINAS BLANCO 170g","7790040148857","1014885",1,0,0,1,0],
+[1,"CHOCOLINAS BLANCO 245g","7790040142985","1014298",1,0,0,1,0],
+[1,"CHOCOLINAS NEGRO 181g","7790040148864","1014886",1,0,0,1,0],
+[1,"CHOCOLINAS NEGRO 258g","7790040142992","1014299",1,0,0,1,0],
+[1,"MANA CON LECHE 136g","7790040137813","1013781",1,0,0,1,0],
+[1,"MANA SABOR LIMON 136g","7790040137820","1013782",1,0,0,1,0],
+[1,"MANA SABOR VAINILLA 136g","7790040137837","1013783",1,0,0,1,0],
+[1,"MANA SABOR VAINILLA x3 136g","7790040137844","5042603/1013784",3,0,0,1,0],
+[1,"GALL.CM.AVE/PAS.NVA. 207g","7790040135741","1013574",1,0,0,1,0],
+[1,"GALL.CM.FRU/CHIA NVA. 207g","7790040135765","1013576",1,0,0,1,0],
+[1,"GALL.CM.AVE/CHIPS 207g","7790040145023","1014502",1,0,0,1,0],
+[1,"GALL.CM.SEM/CHIP NVA. 207g","7790040135758","1013575",1,0,0,1,0],
+[1,"SURTIDO BAGLEY 400g","7790040941502","5043101",1,0,0,1,0],
+[1,"SURTIDO DIVERSION 400g","7790040711105","5041872",1,0,0,1,0],
+[1,"SURTIDO LIA 400g","7790040274303","5041892",1,0,0,1,0],
+[1,"BARRA CEREAL MIX ORIGINAL 23g","77916501","1003786",20,681.5,42,20,"7790040378605"],
+[1,"BARRA CEREAL MIX MANZANA LIGHT 23g","77915818","5041887",20,681.5,42,20,"7790040379206"],
+[1,"BARRA CEREAL MIX YOGURT/FRUTILLA 26g","77965387","5041993",20,681.5,42,20,"7790040126268"],
+[1,"BARRA CEREAL MIX YOGURT/FRUTILLA LIGHT 26g","77965370","5041992",20,681.5,42,20,"7790040126251"],
+[1,"BARRA CM.CHO/ALMEN. 23g","77916525","1003789",20,681.5,42,20,"7790040378902"],
+[1,"BARRA CEREAL MIX FRUTILLA/CHOCOLATE 26g","77981455","1013364",20,681.5,42,20,"7790040133648"],
+[1,"HOGAREÑAS SESAMO 167g","7790040882102","5032956",1,0,0,1,0],
+[1,"HOGAREÑAS MIX CEREALES 185g","7790040126794","5041891",1,0,0,1,0],
+[1,"HOGAREÑAS 7 SEMILLAS 189g","7790040126817","5041801",1,0,0,1,0],
+[1,"HOGAREÑAS SALVADO 200g","7790040669109","5031610",1,0,0,1,0],
+[1,"HOGAREÑAS MIX CEREALES x3 185g","7790040126800","5041870",3,0,0,1,0],
+[1,"HOGAREÑAS 7 SEMILLAS x3 189g","7790040126824","5041800",3,0,0,1,0],
+[1,"HOGAREÑAS SALVADO x3 200g","7790040669208","5031605",3,0,0,1,0],
+[1,"MEDIATARDE x3 105g","7790040133693","5042288",3,0,0,1,0],
+[1,"SERRANITAS 105g","7790040136113","5042287",1,0,0,1,0],
+[1,"SERRANITAS x3 105g","7790040136120","5042286",3,0,0,1,0],
+[1,"TRAVIATA x3 101g","7790040872202","5032869",3,0,0,1,0],
+[1,"TRAVIATA 324g","7790040429444","5042944",1,0,0,1,0],
+[1,"TRAVIATA 540g","7790040429451","5042945",5,0,0,1,0],
+[1,"SALADIX CALABRESA 40g","7790040152038","1015203",6,0,0,1,0],
+[1,"SALADIX JAMON 40g","7790040152014","1015201",6,0,0,1,0],
+[1,"SALADIX PIZZA 40g","7790040152021","1015202",6,0,0,1,0],
+[1,"SALADIX DUO 80g","7790040374607","5041789",1,0,0,1,0],
+[1,"SALADIX PIZZA 100g","7790580697303","5041787",6,0,0,1,0],
+[1,"SALADIX JAMÓN 100g","7790580716707","5041785",6,0,0,1,0],
+[1,"SALADIX CALABRESA 100g","7790580716806","5041783",6,0,0,1,0],
+[1,"SALADIX PARMESANO 100g","7790580717407","5041781",6,0,0,1,0],
+[1,"HORNEADO EXTRA PICANTE 100g","7790040147775","1014777",6,0,0,1,0],
+[1,"SALADIX HORNEADO PICANTE 100g","7790040141254","1014125",6,0,0,1,0],
+[1,"REX 125g","7790040719804","5041841",1,0,0,1,0],
+[1,"KESITAS 125g","7790040173200","5041847",1,0,0,1,0],
+[1,"SALADIX CROSS PICANTE 67g","7790040141285","1014128",1,0,0,1,0],
+[1,"SALADIX STICKS PICANTE 80g","7790040141278","1014127",1,0,0,1,0],
+[1,"ACEITE MAIZ ARCOR LG 900ml","7790580160807","1001608",1,202.0,249,1,0],
+[1,"HARINA DE MAÍZ PP 500g","7790580660000","5040837",1,48.7,60,1,0],
+[1,"POLENTA PANCETA Y QUESO 250g","7790580126322","1012632",1,48.7,60,1,0],
+[1,"POLENTA ESPINACA CREMA 250g","7790580126315","1012631",1,48.7,60,1,0],
+[1,"LOM.ATUN EN AGUA LC 170g","7793360005084","59000110",1,0,0,1,0],
+[1,"LOMO ATUN EN ACEITE LC 170g","7730128001162","59000109",1,0,0,1,0],
+[1,"LOMO ATUN EN AGUA LC 354g","7793360124242","59001270",1,0,0,1,0],
+[1,"LOMO ATUN ACEITE LC 354g","7793360125270","59001271",1,0,0,1,0],
+[1,"ATUN EN ACEI DESME/NERE 170g","7793360119590","59000107",1,0,0,1,0],
+[1,"ATUN E/AGUA DESME/NERE 170g","7793360119804","59000108",1,0,0,1,0],
+[1,"DURAZ.MIT.MARCA.ARCOR. 820g","7790580650100","59000333",1,0,0,1,0],
+[1,"SAL. POMAROLA 340g ARCOR","7790580423988","5042398",1,69.0,85,1,0],
+[1,"SALS.PIZ.ARCOR. 340g","7790580423971","5042397",1,69.0,85,1,0],
+[1,"SAL.TUCO.ARCOR. 340g","7790580423995","5042399",1,69.0,85,1,0],
+[1,"PURE TOMATE ARCOR 530g ME","7790580221904","5041457",1,47.9,59,1,0],
+[1,"PULPA DE TOMATE SUAVE 520g","7790580650919","5042097",1,36.5,45,1,0],
+[1,"TOMATE PEL.ENT. 400g","7790580567903","5028888",1,56.8,70,1,0],
+[1,"BC MULTIFRUTA (AL50) 200ml","7793360106064","1010606",1,0,0,1,0],
+[1,"BC NARANJA (AL50) 200ml","7793360106095","1010609",1,0,0,1,0],
+[1,"BC MANZANA (AL50) 200ml","7793360426605","5042660",1,0,0,1,0],
+[1,"BC MULTIFRUTA(AL50) 1L","7793360106002","5042668",1,101.4,125,1,0],
+[1,"BC NARANJA (AL50) 1L","7793360106033","1010603",1,101.4,125,1,0],
+[1,"BC MANZANA (AL50) 1L","7793360426704","5042670",1,101.4,125,1,0],
+[1,"BEBIDA NARANJA ARCOR 200ml","7790580150396","1015039",1,0,0,1,0],
+[1,"BEBIDA MANZANA ARCOR 200ml","7790580430504","1015040",1,0,0,1,0],
+[1,"JG.PV.ARCOR.NARANJA. 18g","7790580132415","5042228",18,0,0,1,"7790580131623"],
+[1,"JG.ARC.MZNA.PAW.PA. 18g","7790580419332","5042229",18,0,0,1,"7790580422295"],
+[1,"JG.ARC.MULTI.PAW.PA. 18g","7790580422349","5042241",18,0,0,1,"7790580422417"],
+[1,"JG.AR.NJ.DUR.PAW.PA. 18g","7790580422387","5042245",18,0,0,1,"7790580422455"],
+[1,"JUG.PVO.BC NARANJA 7g","7790580132774","1013177",18,0,0,1,"7790580131777"],
+[1,"JUG.PVO.BC NAR.DULC. 7g","7790580129965","1013180",18,0,0,1,"7790580131807"],
+[1,"JUG.PVO.BC MANZ.ROJA. 7g","7790580129972","1013181",18,0,0,1,"7790580131814"],
+[1,"JUG.PVO.BC LIMONAD. 7g","7790580129941","1013178",18,0,0,1,"7790580131784"],
+[1,"JUG.PVO.BC.NAR.DUR. 7g","7790580111694","1013182",18,0,0,1,"7790580111700"],
+[1,"MERMELADA DURAZNO P.A 454g","7790580509507","5041960",1,0,0,1,0],
+[1,"MERMELADA FRUTILLA P.A 454g","7790580509606","5041961",1,0,0,1,0],
+[1,"MERM CIRU ARC 454g","7790580426514","5042651",1,0,0,1,0],
+[1,"MER.LIGHT ARCOR DURAZNO 390g","7790580511302","5041952",1,0,0,1,0],
+[1,"MER.LIGHT ARCOR FRUTILL. 390g","7790580511708","5041953",1,0,0,1,0],
+[1,"MER.LIGHT ARCOR CIRUELA 390g","7790580511500","5041959",1,0,0,1,0],
+[1,"MERMELADA DURAZNO BC 390g","7793360131516","1013151",1,0,0,1,0],
+[1,"MERMELADA FRUTILLA BC 390g","7793360131530","1013153",1,0,0,1,0],
+[1,"MERMELADA CIRUELA BC 390g","7793360131547","1013154",1,0,0,1,0],
+[1,"BROWNIE AGUILA 425g","7790580122287","1012228",1,0,0,1,0],
+[1,"PIZZA.ARCOR.SIN.TACC. 500g","7790580126049","1012604",1,0,0,1,0],
+[1,"BROW.ARC.S.TACC.ARCOR. 425g","7790580137960","1013796",1,0,0,1,0],
+[1,"BIZC.VA.ARCOR.SIN.TACC. 500g","7790580126070","1012607",1,0,0,1,0],
+[1,"SPAGHETTI ARCOR 500g","7790580134785","5043094",1,0,0,1,0],
+[1,"TALLARÍN ARCOR 500g","7790580134792","5043095",1,0,0,1,0],
+[1,"TIRABUZÓN ARCOR 500g","7790580133917","5043092",1,0,0,1,0],
+[1,"CODITO ARCOR 500g","7790580133924","5043096",1,0,0,1,0],
+[1,"MOSTACHOL ARCOR 500g","7790580134839","5043098",1,0,0,1,0],
+[1,"TOPLINE 7 XPLOSIVE MINT 14G",0,"1015406",0,410.3,33,16,0,"arcor-1015406"],
+[1,"MOGUL ARAÑITAS RELLENAS 30G",0,"1015017",0,279.7,30,12,0,"arcor-1015017"],
+[1,"MOGUL EXTREME FRUTILLAS 50G",0,"1015539",0,372.9,48,10,0,"arcor-1015539"],
+[1,"MOGUL EUCALIPTUS 80G",0,"1015222",0,53.6,69,1,0,"arcor-1015222"],
+[1,"MOGUL JELLY BEANS 80G",0,"1015173",0,53.6,69,1,0,"arcor-1015173"],
+[1,"MOGUL GUSANITOS EXTREME 80G",0,"1015504",0,53.6,69,1,0,"arcor-1015504"],
+[1,"BUTTER TOFFEES SURTIDO 80G",0,"1015211",0,53.6,69,1,0,"arcor-1015211"],
+[1,"PACK CARAMELERA MIEL 335G",0,"59001437",0,136.0,175,1,0,"arcor-59001437"],
+[1,"PACK CARAMELERA SURTIDA BUTTER TOFFEES 360G",0,"59001460",0,170.2,219,1,0,"arcor-59001460"],
+[1,"BARRA COFLER COCO 40G",0,"1013338",0,46.7,60,1,0,"arcor-1013338"],
+[2,"Beldent Menta 10g","77969071","300.1",0,23.45,30.0,1,0],
+[2,"Beldent Menta Fuerte 10g","77969088","300.2",0,23.45,30.0,1,0],
+[2,"Beldent Mentol 10g","77969095","300.3",0,23.45,30.0,1,0],
+[2,"Beldent Chicle Globo 10g","77969101","300.4",0,23.45,30.0,1,0],
+[2,"Beldent Frutilla 10g","77969118",0,0,0,0,1,0],
+[2,"Beldent Mandarina 10g","77981844",0,0,0,0,1,0],
+[2,"Beldent Sandía 10g","77987686",0,0,0,0,1,0],
+[2,"Beldent Tropical Mix 10g","7622202273131",0,0,0,0,1,0],
+[2,"Beldent Infinit Spearmint 14 26,6g","7622201457396","304.2",0,50.75,65.0,1,0],
+[2,"Beldent Infinit Spearmint 7 13,3g","7622201448226","305.2",0,27.3,35.0,1,0],
+[2,"Beldent Infinit Menta 14 26,6g","7622201457334","304.1",0,50.75,65.0,1,0],
+[2,"Beldent Infinit Menta 7 13,3g","7622201421496","305.1",0,27.3,35.0,1,0],
+[2,"Beldent Infinit Blueberry 14 26,6g","7622201457457","304.3",0,50.75,65.0,1,0],
+[2,"Beldent Infinit Blueberry 7 13,3g","7622201448325","305.3",0,27.3,35.0,1,0],
+[2,"Beldent Infinit Citrus 14 26,6g","7622201457426","304.4",0,50.75,65.0,1,0],
+[2,"Beldent Infinit Citrus 7 13,3g","7622201448288",0,0,0,0,1,0],
+[2,"Beldent Xtra Menta 54g","7622202012204","302.1",0,105.36,135.0,1,0],
+[2,"Beldent Frutilla Lima 54g","7622202012037","302.2",0,105.36,135.0,1,0],
+[2,"Bubbaloo Menta","7895800002964","306.3",0,234.26,5.0,60,0],
+[2,"Bubbaloo Frutilla","7895800002940","306.2",0,234.26,5.0,60,0],
+[2,"Bubbaloo Uva","7895800002933","306.4",0,234.26,5.0,60,0],
+[2,"Bubbaloo Fruta","7895800002957","306.1",0,234.26,5.0,60,0],
+[2,"Bubba Jellie Morango 75g","7622210561886",0,0,0,0,1,0],
+[2,"Bubba Jellie Citr Morango 82,5g","7622210561909",0,0,0,0,1,0],
+[2,"Bubba Jellie Mix Gato 75g","7622210561848",0,0,0,0,1,0],
+[2,"Bubba Jellie Citrica Mix 82,5g","7622210561862",0,0,0,0,1,0],
+[2,"Bubba Jellie Tutti Frutti 75g","7622210561985",0,0,0,0,1,0],
+[2,"Bubba Jellie Citric Blueberry 82,5g","7622210527837",0,0,0,0,1,0],
+[2,"Halls Extra Strong 25,2g","7622210659026","320.1",0,23.45,30.0,1,0],
+[2,"Halls Mentho-lyptus 25,2g","7622210658982","320.2",0,23.45,30.0,1,0],
+[2,"Halls Mentha-lyptus 25,2g","7702133815782","320.3",0,23.45,30.0,1,0],
+[2,"Halls Lemon-lyptus 25,2g","7622210757289","320.4",0,23.45,30.0,1,0],
+[2,"Halls Free Menta 20g","7622201802967","322.2",0,27.3,35.0,1,0],
+[2,"Halls Free Cherry 20g","7622201802875","322.4",0,27.3,35.0,1,0],
+[2,"Clight Franbuesa 20g","7622300835194","336.3",0,27.3,35.0,1,0],
+[2,"Clight Naranja 20g","7622300803698","336.1",0,27.3,35.0,1,0],
+[2,"Tang Naranja 15g","7622201757731","450.4",0,17.86,22.0,1,0],
+[2,"Tang Manzana 15g","7622201757700","450.3",0,17.86,22.0,1,0],
+[2,"Tang Pomelo Rosado 15g","7622201387648",0,0,0,0,1,0],
+[2,"Tang Limonada Dulce 15g","7622201757601","450.2",0,17.86,22.0,1,0],
+[2,"Tang Uva 15g","7622201765750","450.12",0,17.86,22.0,1,0],
+[2,"Tang Durazno 15g","7622201756406","450.1",0,17.86,22.0,1,0],
+[2,"Tang Naranja Dulce 15g","7622201757762","450.7",0,17.86,22.0,1,0],
+[2,"Tang Mix Naranja y Mango 15g","7622201757793","450.5",0,17.86,22.0,1,0],
+[2,"Tang Mix Naranja y Durazno 15g","7622201387679","450.9",0,17.86,22.0,1,0],
+[2,"Tang Mix Naranja, Maracuyá y Frut. 15g","7622201757885",0,0,0,0,1,0],
+[2,"Tang Mix Multifruta 15g","7622201757823","450.10",0,17.86,22.0,1,0],
+[2,"Clight Naranja 8g","7622201703110","460.1",0,21.92,27.0,1,0],
+[2,"Clight Manzana Deliciosa 7g","7622201703080",0,0,0,0,1,0],
+[2,"Clight Pera 7g","7622201703202","460.5",0,21.92,27.0,1,0],
+[2,"Clight Limonada 8g","7622201702656","460.9",0,21.92,27.0,1,0],
+[2,"Clight Ananá 7g","7622201702625","460.15",0,21.92,27.0,1,0],
+[2,"Clight Mandarina 8g","7622201704148","460.14",0,21.92,27.0,1,0],
+[2,"Clight Naranja Dulce 7,5g","7622201703141","460.4",0,21.92,27.0,1,0],
+[2,"Clight Limonada Rosa 8g","7622201682026",0,0,0,0,1,0],
+[2,"Clight Naranja Mango 7g","7622201702687","460.10",0,21.92,27.0,1,0],
+[2,"Clight Pomelo Rosado 8g","7622201703172",0,0,0,0,1,0],
+[2,"Clight Manzana Verde 7,5g","7622201703059",0,0,0,0,1,0],
+[2,"Clight Naranja Durazno 7,5g","7622201702717","460.6",0,21.92,27.0,1,0],
+[2,"Clight Pomelo Amarillo 8g","7622201703233",0,0,0,0,1,0],
+[2,"Milka Leger Leche 50g","7622201818937","625.1",0,116.32,149.0,1,0],
+[2,"Milka Leger Almendras 50g","7622201818975","625.2",0,116.32,149.0,1,0],
+[2,"Milka Leger Leche 110g","7622201812744","630.1",0,183.51,235.0,1,0],
+[2,"Milka Leger Almendras 110g","7622201812805","630.2",0,183.51,235.0,1,0],
+[2,"Milka Leger Combinado 110g","7622201812775","630.3",0,183.51,235.0,1,0],
+[2,"Milka Leger Combinado 50g","7622201818951","625.3",0,116.32,149.0,1,0],
+[2,"Milka Oreo blanco 20g","7622210795908","603.5",0,42.93,55.0,1,0],
+[2,"Milka Leche 20g","7622210795625","603.1",0,42.93,55.0,1,0],
+[2,"Milka Dulce de Leche 67.5g","7622300844943",0,0,0,0,1,0],
+[2,"Milka Dulce de Leche 135g","7622300846565","608.7",0,167.88,215.0,1,0],
+[2,"Milka Leche 55g","7622210745224","604.1",0,92.87,119.0,1,0],
+[2,"Milka Castañas con caramelo 55g","7622210745293","604.2",0,92.87,119.0,1,0],
+[2,"Milka Almendras 55g","7622210745620","604.4",0,92.87,119.0,1,0],
+[2,"Milka Oreo Blanco 55g","7622210745132","604.5",0,92.87,119.0,1,0],
+[2,"Milka Castañas con Caramelo 155g","7622300990183","612.2",0,195.18,250.0,1,0],
+[2,"Milka Almendras 155g","7622300990152","612.4",0,195.18,250.0,1,0],
+[2,"Milka Leche 150g","7622300990114","612.1",0,195.18,250.0,1,0],
+[2,"Milka Oreo Blanco 155g","7622300990213","612.3",0,195.18,250.0,1,0],
+[2,"Milka Haselnusse 95g","7622202257599",0,0,0,0,1,0],
+[2,"Milka Oreo 100g","7622300631574",0,0,0,0,1,0],
+[2,"Milka Triple Caramel 100g","7622210609885",0,0,0,0,1,0],
+[2,"Milka Cookies 100g","7622201424848",0,0,0,0,1,0],
+[2,"Milka Oreo 300g","7622210277503","618.6",0,464.57,595.0,1,0],
+[2,"Milka Choco Swing 300g","9012200872739","618.3",0,464.57,595.0,1,0],
+[2,"Milka Caramelo y Avellanas Enteras 300g","7622300134532","618.5",0,464.57,595.0,1,0],
+[2,"Milka Almond Caramel 300g","7622210732507",0,0,0,0,1,0],
+[2,"Cadbury Tres Sueños 25g","7622201818579","670.1",0,58.57,75.0,1,0],
+[2,"Cadbury Intense 25g","7622201818609","670.6",0,58.57,75.0,1,0],
+[2,"Cadbury Yoghurt Frutilla 29g","7622201818654","670.2",0,58.57,75.0,1,0],
+[2,"Cadbury Almendras 82g","7622201807405","672.2",0,131.95,169.0,1,0],
+[2,"Cadbury Tres Sueños 82g","7622201818739","672.5",0,131.95,169.0,1,0],
+[2,"Cadbury Yoghurt Frutilla 82g","7622201818715","672.7",0,131.95,169.0,1,0],
+[2,"Cadbury Intense 162g","7622201800505","678.6",0,226.45,290.0,1,0],
+[2,"Cadbury Yoghurt Frutilla 162g","7622201818692","678.7",0,226.45,290.0,1,0],
+[2,"Cadbury Dairy Milk Oreo 120g","7622300754136",0,0,0,0,1,0],
+[2,"Cadbury Dairy Milk Fruit & Nut Export 110g","7622210644817",0,0,0,0,1,0],
+[2,"Cadbury Dairy Milk Export 110g","7622210521811","674.3",0,183.51,235.0,1,0],
+[2,"Cadbury Dairy Milk Export / Caramel EUExport 180g","7622201783365",0,0,0,0,1,0],
+[2,"Cadbury Dairy Milk Wholenut Export 180g","7622201783396",0,0,0,0,1,0],
+[2,"Cadbury Dairy Milk Caramel 180g","7622201770433",0,0,0,0,1,0],
+[2,"Shot Bloque 35g","77914217","634",0,42.93,55.0,1,0],
+[2,"Shot Bloque 90g","7791249451656","635",0,82.01,105.0,1,0],
+[2,"Shot Bloque 170g","7622300424084","636",0,136.62,175.0,1,0],
+[2,"Toblerone Leche 100g","7614500010013","387",0,230.3,295.0,1,0],
+[2,"Toblerone Leche 200g","7614500035788","386",0,319.32,409.0,1,0],
+[2,"Milka Choco Pause 45g","7622201492717",0,0,0,0,1,0],
+[2,"Milka Choco Pause Oreo 45g","7622201492465",0,0,0,0,1,0],
+[2,"Milka Bis 105,6g","7622210788207","393",0,116.32,149.0,1,0],
+[2,"Milka Bis Oreo 105,6g","7622210719829","393.1",0,116.32,149.0,1,0],
+[2,"Tita 19g","77986313",0,0,0,0,1,0],
+[2,"Rhodesia 22g","77986320",0,0,0,0,1,0],
+[2,"Milka Oreo Bombón 19g (display)","77971630","670",0,214.67,0,1,0],
+[2,"Bombonera Lacta 250,6g","7622210596413","350",0,183.51,235.0,1,0],
+[2,"Amandita 200g","7896019607636",0,0,0,0,1,0],
+[2,"Terrabusi Clásico 50g","77986337","380",0,36.54,45.0,1,0],
+[2,"Terrabusi Clásico x6 50g","7622201758547",0,0,0,0,1,0],
+[2,"Milka Mousse 42g","7622201757038",0,0,0,0,1,0],
+[2,"Milka Mousse 42g","7622201758929","651",0,211.12,260.0,1,0],
+[2,"Oreo Trilogía 56g","77986368","345.2",0,50.34,62.0,1,0],
+[2,"Milka Triple Oreo 61g","7622300835620","660.4",0,50.34,62.0,1,0],
+[2,"Milka Triple Mousse 55g","77903785","660.3",0,50.34,62.0,1,0],
+[2,"Milka Triple Mousse Blanco 55g","7622201751814","660.5",0,50.34,62.0,1,0],
+[2,"Milka Triple Dulce de Leche 70g","77986344","660.1",0,50.34,62.0,1,0],
+[2,"Pepitos Alfajor Triple 57g","77915481","345.1",0,50.34,62.0,1,0],
+[2,"Trishot Alfajor Triple 60g","77986375","633",0,50.34,62.0,1,0],
+[2,"Terrabusi Triple Dulce de Leche 70g","77903792","381",0,50.34,62.0,1,0],
+[2,"Terrabusi Torta 70g","77903860","381.1",0,50.34,62.0,1,0],
+[2,"Oreo Gluten free 95g","7622202038099","279",0,89.32,110.0,1,0],
+[2,"Oreo Regular 118g","7622201759582","276",0,77.14,95.0,1,0],
+[2,"Oreo Frutilla 118g","7622202049057","276.5",0,77.14,95.0,1,0],
+[2,"Oreo Golden Single 118g","7622201806552","276.2",0,77.14,95.0,1,0],
+[2,"Oreo Chocolate Single 118g","7622202049033","276.1",0,77.14,95.0,1,0],
+[2,"Oreo Regular 182,5g","7622201759612","278",0,112.87,139.0,1,0],
+[2,"Mini Oreo 150g","7622300848934","275.5",0,93.38,115.0,1,0],
+[2,"Mini Oreo Regular 50g","7622201752231","275",0,40.6,50.0,1,0],
+[2,"Oreo TT 64,5g","7622202318634","276.9",0,44.66,55.0,1,0],
+[2,"Oreo Tripack Regular 354g","7622201759636","277",0,210.31,259.0,1,0],
+[2,"Oreo Bañadas Chocolate 119g","7622201759681","371.2",0,158.34,195.0,1,0],
+[2,"Oreo Bañadas Chocolate Blanco 119g","7622201760359","371.3",0,158.34,195.0,1,0],
+[2,"Pepitos Original Single 119g","7622201735906","273",0,73.08,90.0,1,0],
+[2,"Pepitos Mini 50g","7622201752330","275.1",0,40.6,50.0,1,0],
+[2,"Pepitos Original Tripack 357g","7622201735883","272",0,190.82,235.0,1,0],
+[2,"Milka Mousse 124g","7622202210051","282",0,85.26,105.0,1,0],
+[2,"Milka Mousse Chocolate 124g","7622202210075","282.1",0,85.26,105.0,1,0],
+[2,"Variedad 390g","7622201752217","274.3",0,137.23,169.0,1,0],
+[2,"Variedad Ahora más Chocolate 310g","7622201503987","274.2",0,126.67,156.0,1,0],
+[2,"Lulu Rellenas Chantilly 115g","7730110331932","770.1",0,56.84,70.0,1,0],
+[2,"Lulu Rellenas Frutilla 115g","7730110332038","770.3",0,56.84,70.0,1,0],
+[2,"Lulu Rellenas Chocolate 115g","7730110000517","770.2",0,56.84,70.0,1,0],
+[2,"Lulu Rellenas Chocolate - Dulce de Leche 115g","7622300392024","770.4",0,56.84,70.0,1,0],
+[2,"Lulu Suspiros 115g","7730110321520","790",0,56.84,70.0,1,0],
+[2,"Lulu Exquisitas 280g","7622300830588","785",0,97.44,120.0,1,0],
+[2,"Lulu Suspiros Marmolada 115g","7730110321421","790.1",0,56.84,70.0,1,0],
+[2,"Lulu Waffle Chantilly 140g","7622201698508","765.4",0,64.15,79.0,1,0],
+[2,"Lulu Waffle Chocolate 140g","7622201698461","765.1",0,64.15,79.0,1,0],
+[2,"Lulu Waffle Frutilla 140g","7622201698546","765.2",0,64.15,79.0,1,0],
+[2,"Lulu Waffle Chocolate - Frutilla 140g","7622201698522","765.3",0,64.15,79.0,1,0],
+[2,"Sensación Waffle Chocolate 180g","7622201698560","261",0,97.44,120.0,1,0],
+[2,"María Famosa 100g","7730110000456","204",0,60.9,75.0,1,0],
+[2,"María Famosa 300g","7730110000463","203",0,125.86,155.0,1,0],
+[2,"Solar Coco 195g","7622300862251","211.1",0,89.32,110.0,1,0],
+[2,"Solar Mini 100g","7730110221028","212",0,52.78,65.0,1,0],
+[2,"Solar Clásica 195g","7730110221011","211",0,89.32,110.0,1,0],
+[2,"Agua Famosa 420g","7622300226633","703",0,142.1,175.0,1,0],
+[2,"Agua Famosa Sin Sal 420g","7622300226657","705",0,150.22,185.0,1,0],
+[2,"Agua Famosa 140g","7622300226480","701",0,69.02,85.0,1,0],
+[2,"Agua Famosa 255g","7622300293758",0,0,0,0,1,0],
+[2,"Soda Cracker 140g","7622300250997",0,0,0,0,1,0],
+[2,"Soda Cracker 420g","7622300250980","105",0,145.35,179.0,1,0],
+[2,"Salvado Famosa 400g","7730110311521","710",0,142.1,175.0,1,0],
+[2,"Salvado Famosa Sin Sal 400g","7730110311927","710.1",0,142.1,175.0,1,0],
+[2,"Salvado Famosa 310g","7622300251024","711",0,121.8,150.0,1,0],
+[2,"Salvado Famosa Sin Sal 290g","7622300251031","711.1",0,121.8,150.0,1,0],
+[2,"Malteada Famosa 300g","7730110311675","720",0,125.86,155.0,1,0],
+[2,"Malteada Famosa Sin Sal 300g","7730110311743","720.1",0,125.86,155.0,1,0],
+[2,"Club Social Original 24g","7622300990701","132",0,121.8,25.0,6,0],
+[2,"Club Social Jamón 23,5g","7622210641632","132.2",0,121.8,25.0,6,0],
+[2,"Cerealitas Clásicas Tripack 636g","7622201745905","172.1",0,190.82,235.0,1,0],
+[2,"Cerealitas Salvado Tripack 624g","7622201746032","172.3",0,190.82,235.0,1,0],
+[2,"Cerealitas Tostadas de Arroz 160g","7622201753061","174",0,117.74,145.0,1,0],
+[2,"Cerealitas Clásicas Single 212g","7622201753023","171.1",0,73.08,90.0,1,0],
+[2,"Cerealitas Salvado Single 208g","7622201753047","171.3",0,73.08,90.0,1,0],
+[2,"Cerealitas Avena y Cacao 170g","7622202241505","270.2",0,73.08,90.0,1,0],
+[2,"Cerealitas Granola 170g","7622202241567","270.1",0,73.08,90.0,1,0],
+[2,"Polvo de hornear 30g","7622201767631","916",0,20.3,25.0,1,0],
+[2,"Polvo de hornear 100g","7622201767662","911",0,56.84,70.0,1,0],
+[2,"Polvo de hornear 200g","7622201767716","912",0,101.5,125.0,1,0],
+[2,"Gelatina doble Royal Frutilla 170g","7793333351040","921.2",0,97.44,120.0,1,0],
+[2,"Gelatina doble Royal Cereza 170g","7793333351088","921.1",0,97.44,120.0,1,0],
+[2,"Gelatina sin sabor Royal 14g","7622201106034","922",0,60.9,75.0,1,0],
+[2,"Gelatina doble Royal Manzana 170g","7793333351095","921.5",0,97.44,120.0,1,0],
+[2,"Gelatina doble Royal Durazno 170g","7793333351224","921.6",0,97.44,120.0,1,0],
+[2,"Gelatina light Royal Cereza 25g","7622300812812","923.1",0,101.5,125.0,1,0],
+[2,"Gelatina light Royal Durazno 25g","7730110000562","923.6",0,101.5,125.0,1,0],
+[2,"Gelatina light Royal Frutilla 25g","7622300812836","923.2",0,101.5,125.0,1,0],
+[2,"Chantilly Royal 100g","7730110137046","970",0,101.5,125.0,1,0],
+[2,"Mousse Royal Dulce de Leche 100g","7622300863098","971.2",0,93.38,115.0,1,0],
+[2,"Mousse Royal Chocolate 100g","7622300863111","971.1",0,93.38,115.0,1,0],
+[2,"Flan doble Royal Vainilla 120g","7793333231069","931.5",0,97.44,120.0,1,0],
+[2,"Postre Royal Light Chocolate 60g","7622300812874","943.2",0,101.5,125.0,1,0],
+[2,"Postre Royal Light Vainilla 43g","7622300812850","943.3",0,101.5,125.0,1,0],
+[2,"Postre Royal Doble Chocolate 200g","7793333221039","931.2",0,97.44,120.0,1,0],
+[2,"Postre Royal Doble Vainilla 200g","7793333221060","931.3",0,97.44,120.0,1,0],
+[2,"Postre Royal Doble Caramelo 200g","7793333221022","931.1",0,97.44,120.0,1,0],
+[2,"Bizcochuelo Royal Chocolate 500g","7622201689230","960.1",0,182.7,225.0,1,0],
+[2,"Bizcochuelo Royal Vainilla 500g","7622201689216","960.2",0,182.7,225.0,1,0],
+[2,"Gelatina 4 porc. Royarina Frutilla 25g","7622300154783","927.2",0,40.6,50.0,1,0],
+[2,"Gelatina 8 porc. Royarina Frutilla 50g","7730110141821","926.2",0,69.02,85.0,1,0],
+[2,"Gelatina 4 porc. Royarina Cereza 25g","7622300154776","927.1",0,40.6,50.0,1,0],
+[2,"Gelatina 8 porc. Royarina Cereza 50g","7730110141814","926.1",0,69.02,85.0,1,0],
+[2,"Gelatina 4 porc. Royarina Durazno 25g","7622300154790","927.3",0,40.6,50.0,1,0],
+[2,"Gelatina 8 porc. Royarina Durazno 50g","7730110141883","926.3",0,69.02,85.0,1,0],
+[2,"Flan 8 porc. Royarina Dulce de Leche 54g","7730110141609","935.6",0,69.02,85.0,1,0],
+[2,"Flan 8 porc. Royarina Vainilla 54g","7730110124220","935.5",0,69.02,85.0,1,0],
+[2,"Flan 4 porc. Royarina Vainilla 27g","7730110124213",0,0,0,0,1,0],
+[2,"Postre 4 porc. Royarina Vainilla 27g","7730110124046","934.3",0,40.6,50.0,1,0],
+[2,"Postre 8 porc. Royarina Vainilla 54g","7730110124077","935.3",0,69.02,85.0,1,0],
+[2,"Postre 4 porc. Royarina Caramelo 33g","7730110124015","934.1",0,40.6,50.0,1,0],
+[2,"Postre 8 porc. Royarina Caramelo 66g","7730110124053","935.1",0,69.02,85.0,1,0],
+[2,"Postre 4 porc. Royarina Chocolate 38,5g","7622300226237","934.2",0,40.6,50.0,1,0],
+[2,"Postre 8 porc. Royarina Chocolate 77g","7730110124060","935.2",0,69.02,85.0,1,0],
+[2,"Postre 8 porc. Royarina Dulce de Leche 60g","7730110140541","935.4",0,69.02,85.0,1,0],
+[2,"Salsa Blanca Royarina 35g","7730110143559","975",0,44.66,55.0,1,0],
+[2,"Salsa Blanca Royarina 75g","7730110124800","976",0,77.14,95.0,1,0],
+[2,"Helado 8 porc. Royarina Vainilla 50g","7730110143344",0,0,0,0,1,0],
+[2,"Helado 8 porc. Royarina Dulce de Leche 50g","7730110143337",0,0,0,0,1,0],
+[2,"Helado 8 porc. Royarina Chocolate 50g","7730110143320",0,0,0,0,1,0],
+[2,"Helado 8 porc. Royarina Frutilla 50g","7730110143313",0,0,0,0,1,0],
+[2,"OREO MANI",0,"276.3",0,77.14,95.0,1,0,"dumi-276_3"],
+[2,"CLIGHT POMELO",0,"460.2",0,21.92,27.0,1,0,"dumi-460_2"],
+[2,"CLIGHT MANZANA",0,"460.3",0,21.92,27.0,1,0,"dumi-460_3"],
+[2,"MILKA 270G-AV.ENTERA",0,"618.7",0,464.57,595.0,1,0,"dumi-618_7"],
+[2,"YERBA MATE 500G",0,"800.5",0,84.3,97.0,1,0,"dumi-800_5"],
+[2,"YERBA COMPUESTA 1K",0,"803.1",0,168.7,194.0,1,0,"dumi-803_1"],
+[2,"YERBA COMPUESTA 50",0,"803.5",0,87.0,100.0,1,0,"dumi-803_5"],
+[2,"YERBA EN FORMA 1K",0,"804.1",0,168.7,194.0,1,0,"dumi-804_1"],
+[2,"YERBA EN FORMA 500G",0,"804.5",0,87.0,100.0,1,0,"dumi-804_5"],
+[2,"YERBA HEPATICO 1K",0,"805.1",0,181.7,209.0,1,0,"dumi-805_1"],
+[2,"YERBA HEPATICO 500G",0,"805.5",0,93.9,108.0,1,0,"dumi-805_5"],
+[2,"YERBA NERVIOSO 1K",0,"806.1",0,168.7,194.0,1,0,"dumi-806_1"],
+[2,"YERBA NERVIOSO 500G",0,"806.5",0,87.0,100.0,1,0,"dumi-806_5"],
+[2,"YERBA NERVIOSO 100G",0,"806.6",0,32.5,39.0,1,0,"dumi-806_6"],
+[2,"YERBA ACTIVA 1KG",0,"807.1",0,203.5,234.0,1,0,"dumi-807_1"],
+[2,"YERBA ACTIVA 500G",0,"807.5",0,106.1,122.0,1,0,"dumi-807_5"],
+[2,"YERBA C/HIERBA 1KG",0,"808.1",0,191.3,220.0,1,0,"dumi-808_1"],
+[2,"YERBA C/HIERBAS 500G",0,"808.5",0,99.1,114.0,1,0,"dumi-808_5"],
+[2,"YERBA C/JENGIBRE 1K",0,"809.1",0,168.7,194.0,1,0,"dumi-809_1"],
+[2,"YERBA C/JENGIBRE 500",0,"809.5",0,87.0,100.0,1,0,"dumi-809_5"],
+[2,"YERBA S/NARANJA 1K",0,"890.1",0,203.5,234.0,1,0,"dumi-890_1"],
+[2,"YERBA S/NARANJA 500",0,"890.5",0,106.1,122.0,1,0,"dumi-890_5"],
+[2,"YERBA S/NARANJA 80G",0,"62843",0,32.5,39.0,1,0,"dumi-62843"],
+[2,"YERBA S/POMELO 1K",0,"891.1",0,203.5,234.0,1,0,"dumi-891_1"],
+[2,"YERBA S/POMELO 500G",0,"891.5",0,106.1,122.0,1,0,"dumi-891_5"],
+[2,"YERBA S/POMELO 80G",0,"62844",0,32.5,39.0,1,0,"dumi-62844"],
+[2,"YERBA S/LIMON 1K",0,"892.1",0,203.5,234.0,1,0,"dumi-892_1"],
+[2,"YERBA S/LIMON 500G",0,"892.5",0,106.1,122.0,1,0,"dumi-892_5"],
+[2,"YERBA S/LIMON 80G",0,"62845",0,32.5,39.0,1,0,"dumi-62845"],
+[2,"TE ROJO -10",0,"811.1",0,52.0,65.0,1,0,"dumi-811_1"],
+[2,"TE ROJO -20",0,"811.2",0,92.0,115.0,1,0,"dumi-811_2"],
+[2,"TE VERDE -10",0,"812.1",0,52.0,65.0,1,0,"dumi-812_1"],
+[2,"TE MIXTO -10",0,"820.1",0,50.4,63.0,1,0,"dumi-820_1"],
+[2,"TE MIXTO -20",0,"820.2",0,92.8,116.0,1,0,"dumi-820_2"],
+[2,"TE TILO -10",0,"821.1",0,50.4,63.0,1,0,"dumi-821_1"],
+[2,"TE TILO -20",0,"821.2",0,92.8,116.0,1,0,"dumi-821_2"],
+[2,"TE BOLDO -10",0,"822.1",0,50.4,63.0,1,0,"dumi-822_1"],
+[2,"TE BOLDO -20",0,"822.2",0,92.8,116.0,1,0,"dumi-822_2"],
+[2,"TE MARCELA -10",0,"823.1",0,50.4,63.0,1,0,"dumi-823_1"],
+[2,"TE MARCELA -20",0,"823.2",0,92.8,116.0,1,0,"dumi-823_2"],
+[2,"TE MANZANILLA-10",0,"824.1",0,50.4,63.0,1,0,"dumi-824_1"],
+[2,"TE MANZANILLA-20",0,"824.2",0,92.8,116.0,1,0,"dumi-824_2"],
+[2,"TE MENTA -10",0,"825.1",0,50.4,63.0,1,0,"dumi-825_1"],
+[2,"TE CARQUEJA -10",0,"826.1",0,50.4,63.0,1,0,"dumi-826_1"],
+[2,"TE CEDRON -10",0,"827.1",0,50.4,63.0,1,0,"dumi-827_1"],
+[2,"TE GUACO -10",0,"828.1",0,50.4,63.0,1,0,"dumi-828_1"],
+[2,"TE MALVA -10",0,"829.1",0,50.4,63.0,1,0,"dumi-829_1"],
+[2,"TE MALVA -20",0,"829.2",0,92.8,116.0,1,0,"dumi-829_2"],
+[2,"TE PIÑULI -10",0,"830.1",0,57.6,72.0,1,0,"dumi-830_1"],
+[2,"TE PIÑULI -20",0,"830.2",0,102.4,128.0,1,0,"dumi-830_2"],
+[2,"TE BORORO(LAX)-10",0,"831.1",0,57.6,72.0,1,0,"dumi-831_1"],
+[2,"TE COLESTEL -10",0,"832.1",0,57.6,72.0,1,0,"dumi-832_1"],
+[2,"TE DULCES SUEÑOS-10",0,"833.1",0,57.6,72.0,1,0,"dumi-833_1"],
+[2,"TE DIABESEL -10",0,"834.1",0,57.6,72.0,1,0,"dumi-834_1"],
+[2,"TE LIM/JENGIBRE-10",0,"836.1",0,64.0,80.0,1,0,"dumi-836_1"],
+[2,"TE HEPATICO -10",0,"837.1",0,57.6,72.0,1,0,"dumi-837_1"],
+[2,"TE QUEBRAPEDRA-10",0,"838.1",0,57.6,72.0,1,0,"dumi-838_1"],
+[2,"TE GINKGO BILOBA -10",0,"839.1",0,50.4,63.0,1,0,"dumi-839_1"],
+[2,"TE VERONICA -10",0,"841.1",0,50.4,63.0,1,0,"dumi-841_1"],
+[2,"TE EPILOBIO -10",0,"842.1",0,57.6,72.0,1,0,"dumi-842_1"],
+[2,"TE EPILOBIO -20",0,"842.2",0,102.4,128.0,1,0,"dumi-842_2"],
+[2,"TE HIPERSEL -10",0,"843.1",0,57.6,72.0,1,0,"dumi-843_1"],
+[2,"TE ANTI STRES -10",0,"845.1",0,57.6,72.0,1,0,"dumi-845_1"],
+[2,"TE MIXTO2000-10",0,"846.1",0,50.4,63.0,1,0,"dumi-846_1"],
+[2,"TE MANGO/MANZANA-1",0,"8201",0,64.0,80.0,1,0,"dumi-8201"],
+[2,"TE VAIN.BOSQUE -10",0,"8203",0,64.0,80.0,1,0,"dumi-8203"],
+[2,"TE MZNILLA,MENT,JENG",0,"8204",0,64.0,80.0,1,0,"dumi-8204"],
+[2,"TE NAR/MARACUYA-10U",0,"8205",0,64.0,80.0,1,0,"dumi-8205"],
+[2,"TE FRAMBUESA-10",0,"8206",0,64.0,80.0,1,0,"dumi-8206"],
+[2,"TE YERBA/ANIS/LGRAS",0,"8207",0,64.0,80.0,1,0,"dumi-8207"],
+[2,"TE YERBA/JAZMIN/FRUT",0,"8208",0,64.0,80.0,1,0,"dumi-8208"],
+[2,"TE MZNILLA,MENT,CED",0,"8209",0,64.0,80.0,1,0,"dumi-8209"],
+[2,"YUYO MENTA 30G",0,"5001",0,79.2,99.0,1,0,"dumi-5001"],
+[2,"YUYO TE VERDE",0,"5004",0,116.8,146.0,1,0,"dumi-5004"],
+[2,"YUYO TILO",0,"5005",0,71.2,89.0,1,0,"dumi-5005"],
+[2,"YUYO BOLDO",0,"5006",0,71.2,89.0,1,0,"dumi-5006"],
+[2,"YUYO MANZANILLA",0,"5007",0,79.2,99.0,1,0,"dumi-5007"],
+[2,"YUYO MALVA",0,"5008",0,79.2,99.0,1,0,"dumi-5008"],
+[2,"YUYO PIÑULI",0,"5009",0,145.6,182.0,1,0,"dumi-5009"],
+[2,"YUYO BORORO",0,"5010",0,145.6,182.0,1,0,"dumi-5010"],
+[2,"YUYO GINKO BILOBA",0,"5014",0,79.2,99.0,1,0,"dumi-5014"],
+[2,"YUYO CARQUEJA",0,"5019",0,79.2,99.0,1,0,"dumi-5019"],
+[2,"YUYO CEDRON",0,"5020",0,71.2,89.0,1,0,"dumi-5020"],
+[2,"TE VIRGINIA -10",0,"850.1",0,30.4,38.0,1,0,"dumi-850_1"],
+[2,"TE VIRGINIA -25",0,"850.2",0,64.8,81.0,1,0,"dumi-850_2"],
+[2,"TE VIRGINIA -50",0,"850.5",0,124.8,156.0,1,0,"dumi-850_5"],
+[2,"TE VIRGINIA -120",0,"850.7",0,342.9,0,1,0,"dumi-850_7"],
+[2,"TE VIRG.MA/NA/PO-20",0,"853",0,97.6,122.0,1,0,"dumi-853"],
+[2,"TE VIRG.FRU.TROP.-20",0,"854",0,97.6,122.0,1,0,"dumi-854"],
+[2,"TE VIRG.DURAZNO-20",0,"855",0,97.6,122.0,1,0,"dumi-855"],
+[2,"TE VIRG.FRUTILLA-20",0,"856",0,97.6,122.0,1,0,"dumi-856"],
+[2,"TE VIRG.C/LIMON-20",0,"864",0,97.6,122.0,1,0,"dumi-864"],
+[2,"TE VIRG.C/LIMON-10",0,"864.1",0,62.4,78.0,1,0,"dumi-864_1"],
+[2,"T.VIRG.C/CITRUS-20",0,"867",0,97.6,122.0,1,0,"dumi-867"],
+[2,"TE VIRG.C/CANELA-20",0,"868",0,97.6,122.0,1,0,"dumi-868"],
+[2,"TE VIRG.MANZ/CANELA",0,"8510",0,97.6,122.0,1,0,"dumi-8510"],
+[2,"T.VIRG. CHAI -20",0,"8512",0,109.6,137.0,1,0,"dumi-8512"],
+[2,"TE VIRG.MZNILLA/ANIS",0,"8514",0,109.6,137.0,1,0,"dumi-8514"],
+[2,"CAFE INST.-50G",0,"881.1",0,106.4,133.0,1,0,"dumi-881_1"],
+[2,"CAFE INST.-100G",0,"881.2",0,190.4,238.0,1,0,"dumi-881_2"],
+[2,"CAFE INST.-170G",0,"881.3",0,292.0,365.0,1,0,"dumi-881_3"],
+[2,"CAFE INST. PACK 170G",0,"881.4",0,259.2,324.0,1,0,"dumi-881_4"],
+[2,"CAFE GRANULADO 100",0,"881.9",0,290.4,363.0,1,0,"dumi-881_9"],
+[2,"CAFE DES.KALMA",0,"888",0,364.8,456.0,1,0,"dumi-888"],
+[2,"CHOCOLINO 180G",0,"885.1",0,80.8,101.0,1,0,"dumi-885_1"],
+[2,"CHOCOLINO 360G",0,"885.2",0,156.8,196.0,1,0,"dumi-885_2"],
+[2,"TE VERDE PAK3-10",0,"812.10",0,100.0,125.0,1,0,"dumi-812_10"],
+[2,"TE VIRGINIA PAK3-10",0,"850.10",0,60.8,76.0,1,0,"dumi-850_10"],
+[2,"ADOBO 25G",0,"8900.2",0,49.6,62.0,1,0,"dumi-8900_2"],
+[2,"ADOBO 4G",0,"8900.4",0,12.8,16.0,1,0,"dumi-8900_4"],
+[2,"ADOBO 50G",0,"8900.5",0,88.8,111.0,1,0,"dumi-8900_5"],
+[2,"ADOBO 75G",0,"8900.7",0,119.2,149.0,1,0,"dumi-8900_7"],
+[2,"AJI 8G",0,"8901.1",0,16.8,21.0,1,0,"dumi-8901_1"],
+[2,"AJO Y PEREJ.8G",0,"8903.1",0,22.4,28.0,1,0,"dumi-8903_1"],
+[2,"AJO Y PEREJ.25G",0,"8903.2",0,63.2,79.0,1,0,"dumi-8903_2"],
+[2,"ANIS GRANO 8G",0,"8904",0,28.0,35.0,1,0,"dumi-8904"],
+[2,"ARROFRAN -1 UNID",0,"8905.1",0,52.8,66.0,1,0,"dumi-8905_1"],
+[2,"ASADOBO 10G",0,"8906",0,29.6,37.0,1,0,"dumi-8906"],
+[2,"CANELA MOLIDA 5G",0,"8908.1",0,16.0,20.0,1,0,"dumi-8908_1"],
+[2,"CANELA MOLIDA 25G",0,"8908.2",0,62.4,78.0,1,0,"dumi-8908_2"],
+[2,"CANELA RAMA 3G",0,"8909",0,11.2,14.0,1,0,"dumi-8909"],
+[2,"CLAVO OLOR 10G",0,"8910",0,44.8,56.0,1,0,"dumi-8910"],
+[2,"COND.P/CARNES",0,"8911",0,56.0,70.0,1,0,"dumi-8911"],
+[2,"COND.P/ARROZ",0,"8935",0,35.2,44.0,1,0,"dumi-8935"],
+[2,"COND.MILANESA",0,"8915",0,35.2,44.0,1,0,"dumi-8915"],
+[2,"COND.PIZZA",0,"8917",0,35.2,44.0,1,0,"dumi-8917"],
+[2,"COND.CURRY",0,"8918",0,53.6,67.0,1,0,"dumi-8918"],
+[2,"COND.VERD S/SAL 25G",0,"8919.2",0,58.4,73.0,1,0,"dumi-8919_2"],
+[2,"COMINO MOL.5G",0,"8913",0,16.8,21.0,1,0,"dumi-8913"],
+[2,"NUEZ MOSC.-2UN",0,"8921.1",0,52.8,66.0,1,0,"dumi-8921_1"],
+[2,"NUEZ MOS.MOL.5G",0,"8922.1",0,30.4,38.0,1,0,"dumi-8922_1"],
+[2,"NUEZ MOS.MOL.15G",0,"8922.2",0,65.6,82.0,1,0,"dumi-8922_2"],
+[2,"OREGANO 4G",0,"8923.4",0,9.6,12.0,1,0,"dumi-8923_4"],
+[2,"OREGANO 25G",0,"8923.2",0,44.0,55.0,1,0,"dumi-8923_2"],
+[2,"OREGANO 50G",0,"8923.5",0,76.0,95.0,1,0,"dumi-8923_5"],
+[2,"PIMENTON 8G",0,"8924.1",0,15.2,19.0,1,0,"dumi-8924_1"],
+[2,"PIMENTON 25G",0,"8924.2",0,40.0,50.0,1,0,"dumi-8924_2"],
+[2,"PTA.BCA.MOL.5G",0,"8926.1",0,21.6,27.0,1,0,"dumi-8926_1"],
+[2,"PTA.NGRA.GRA.5G",0,"8927.1",0,12.0,15.0,1,0,"dumi-8927_1"],
+[2,"PTA.NGRA.GRA.25G",0,"8927.2",0,48.0,60.0,1,0,"dumi-8927_2"],
+[2,"PTA.NGRA.MOL.5G",0,"8928.1",0,14.4,18.0,1,0,"dumi-8928_1"],
+[2,"COND.P/AVES 15G",0,"8930",0,42.4,53.0,1,0,"dumi-8930"],
+[2,"SAZON GUISO 20G",0,"8931",0,48.8,61.0,1,0,"dumi-8931"],
+[2,"SAZON PESCADO 15G",0,"8932",0,42.4,53.0,1,0,"dumi-8932"],
+[2,"SAZON TUCO 20G",0,"8933",0,48.8,61.0,1,0,"dumi-8933"],
+[2,"TOMILLO 15G",0,"8934",0,48.8,61.0,1,0,"dumi-8934"],
+[2,"MIX P/CARNES",0,"8936",0,50.4,63.0,1,0,"dumi-8936"],
+[2,"MIX P/ENSALADAS",0,"8937",0,50.4,63.0,1,0,"dumi-8937"],
+[2,"PAK ADOB+PIM+OREG",0,"8947",0,72.0,90.0,1,0,"dumi-8947"],
+[2,"SALSA 4 QUESOS",0,"8952.6",0,71.2,89.0,1,0,"dumi-8952_6"],
+[2,"CALDO PANC/HIERB",0,"8958.1",0,14.4,18.0,1,0,"dumi-8958_1"],
+[2,"CALDO CHAM/HONGO",0,"8958.2",0,14.4,18.0,1,0,"dumi-8958_2"],
+[2,"CALDO CARNE",0,"8958.3",0,14.4,18.0,1,0,"dumi-8958_3"],
+[2,"CALDO F.HIERBAS",0,"8958.5",0,14.4,18.0,1,0,"dumi-8958_5"],
+[2,"ESENCIA VAIN.20CC",0,"8960.1",0,60.8,76.0,1,0,"dumi-8960_1"],
+[2,"ESENCIA VAIN.60CC",0,"8960.2",0,91.2,114.0,1,0,"dumi-8960_2"],
+[2,"ESENCIA VAIN.120CC",0,"8960.3",0,161.6,202.0,1,0,"dumi-8960_3"],
+[2,"COLORANTE AMARILLO",0,"8962.1",0,80.0,100.0,1,0,"dumi-8962_1"],
+[2,"COLORANTE AZUL",0,"8962.2",0,80.0,100.0,1,0,"dumi-8962_2"],
+[2,"COLORANTE ROJO",0,"8962.3",0,80.0,100.0,1,0,"dumi-8962_3"],
+[2,"COLORANTE VERDE",0,"8962.4",0,80.0,100.0,1,0,"dumi-8962_4"],
+[2,"GIACOMO CARNE 500G",0,"8990",0,177.6,222.0,1,0,"dumi-8990"],
+[2,"GIACOMO QUE/JAM",0,"8992",0,177.6,222.0,1,0,"dumi-8992"],
+[2,"GM ALTA RES-TANNAT",0,"5501",0,536.0,670.0,1,0,"dumi-5501"],
+[2,"GM ALTA RES-ARINARN",0,"5502",0,536.0,670.0,1,0,"dumi-5502"],
+[2,"GM ALTA RES-CABERN",0,"5503",0,536.0,670.0,1,0,"dumi-5503"],
+[2,"GM ALTA RES-MALBEC",0,"5504",0,536.0,670.0,1,0,"dumi-5504"],
+[2,"GM ALTA RES-TOURIGA",0,"5505",0,536.0,670.0,1,0,"dumi-5505"],
+[2,"GM ALTA RES-ALBARIÑ",0,"5506",0,536.0,670.0,1,0,"dumi-5506"],
+[2,"GM ALTA RES-SAUV.BL",0,"5507",0,398.4,498.0,1,0,"dumi-5507"],
+[2,"GM ALTA RES-CHARDO",0,"5508",0,398.4,498.0,1,0,"dumi-5508"],
+[2,"GM ALTA RES-MALB.RO",0,"5509",0,398.4,498.0,1,0,"dumi-5509"],
+[2,"GM TANNAT PREMIUM",0,"5520",0,812.8,1016.0,1,0,"dumi-5520"],
+[2,"GM ENIGMA MULTIVARI",0,"5521",0,593.6,742.0,1,0,"dumi-5521"],
+[2,"GM ESPUMOSO BLANC",0,"5522",0,688.0,860.0,1,0,"dumi-5522"],
+[2,"GM ESPUMOSO ROSE",0,"5523",0,688.0,860.0,1,0,"dumi-5523"],
+[2,"GM 100AÑOS-CABERNE",0,"5530",0,382.4,478.0,1,0,"dumi-5530"],
+[2,"GM 100AÑOS-TANNAT",0,"5531",0,382.4,478.0,1,0,"dumi-5531"],
+[2,"GM 100AÑOS-MARSELA",0,"5532",0,382.4,478.0,1,0,"dumi-5532"],
+[2,"GM 100AÑOS-SAUV.BLA",0,"5533",0,382.4,478.0,1,0,"dumi-5533"],
+[2,"V.L.BRUJAS-TANNAT",0,"5540",0,291.2,364.0,1,0,"dumi-5540"],
+[2,"V.L.BRUJAS-CAB.SAUV",0,"5541",0,291.2,364.0,1,0,"dumi-5541"],
+[2,"V.L.BRUJAS-MALBEC",0,"5542",0,291.2,364.0,1,0,"dumi-5542"],
+[2,"V.L.BRUJAS-CHARDONA",0,"5543",0,291.2,364.0,1,0,"dumi-5543"],
+[2,"V.L.BRUJAS-BLANC DUL",0,"5544",0,291.2,364.0,1,0,"dumi-5544"],
+[2,"V.L.BRUJAS-CAB.FRAN",0,"5545",0,291.2,364.0,1,0,"dumi-5545"],
+[2,"CASCO VIEJO-TANNAT",0,"5550",0,228.0,285.0,1,0,"dumi-5550"],
+[2,"CASCO VIEJO-CABERN",0,"5551",0,228.0,285.0,1,0,"dumi-5551"],
+[2,"CASCO VIEJO-MALBEC",0,"5552",0,228.0,285.0,1,0,"dumi-5552"],
+[2,"CASCO VIEJO-CHARDO",0,"5553",0,228.0,285.0,1,0,"dumi-5553"],
+[2,"CVIEJO TETRA-TINTO",0,"5560",0,115.2,144.0,1,0,"dumi-5560"],
+[2,"CVIEJO TETRA-ROS.AB",0,"5561",0,115.2,144.0,1,0,"dumi-5561"],
+[2,"CVIEJO TETRA-ROS.DU",0,"5562",0,115.2,144.0,1,0,"dumi-5562"],
+[2,"ALMA CHARRUA-TANAT",0,"5570",0,144.8,181.0,1,0,"dumi-5570"],
+[2,"ALMA CHARRUA-CABER",0,"5571",0,144.8,181.0,1,0,"dumi-5571"],
+[2,"ALMA CHARRUA-MALBE",0,"5572",0,144.8,181.0,1,0,"dumi-5572"],
+[2,"ALMA CHARRUA-CHARD",0,"5573",0,144.8,181.0,1,0,"dumi-5573"],
+[2,"VINO 3L-TANNAT",0,"5580",0,305.6,382.0,1,0,"dumi-5580"],
+[2,"VINO 3L-TINTO",0,"5581",0,305.6,382.0,1,0,"dumi-5581"],
+[2,"VINO 3L-MOSCATEL",0,"5582",0,305.6,382.0,1,0,"dumi-5582"],
+[2,"VINO 3L-MOSC.DULCE",0,"5583",0,305.6,382.0,1,0,"dumi-5583"],
+[2,"LAS BRUJ 375-TANNAT",0,"5540.1",0,196.0,245.0,1,0,"dumi-5540_1"],
+[2,"LAS BRUJ 375-CAB.SAU",0,"5541.1",0,196.0,245.0,1,0,"dumi-5541_1"],
+[2,"LAS BRUJ 375-MALBEC",0,"5542.1",0,196.0,245.0,1,0,"dumi-5542_1"],
+[2,"LAS BRUJ 375-CHARDO",0,"5543.1",0,196.0,245.0,1,0,"dumi-5543_1"],
+[2,"GALLET.ARROZ LA SEL",0,"878",0,84.8,106.0,1,0,"dumi-878"],
+[2,"FILTROS N-4",0,"890",0,155.2,194.0,1,0,"dumi-890"],
+[2,"CARAM.GUACO Y MIEL",0,"495",0,171.2,214.0,1,0,"dumi-495"],
+[2,"TE VERDE -20",0,"812.2",0,92.0,115.0,1,0,"dumi-812_2"],
+[2,"TE VIRG.MARACUYA-20",0,"8511",0,97.6,122.0,1,0,"dumi-8511"],
+[2,"GIACOMO VERDURA 500G",0,"8991",0,177.6,222.0,1,0,"dumi-8991"],
+[5,"Baton Duo Blanco","78930193","4271",0,0,0,1,0],
+[5,"Baton Leche","78912359","4042",0,0,0,1,0],
+[5,"Baton Blanco","78912366","4043",0,0,0,1,0],
+[5,"Mentos Menta x12","78916418","1010",0,0,0,1,0],
+[5,"Mentos Fruta x12","78916401","1011",0,0,0,1,0],
+[5,"Mentos Frutilla x12","78925281","1013",0,0,0,1,0],
+[5,"Mentos Magic x12","78930650","1036",0,0,0,1,0],
+[5,"Mentos Tutti Frutti x12","78930643","1035",0,0,0,1,0],
+[5,"Garoto Semiamargo x 80 g","7891008124026","12522825",0,0,0,1,0],
+[5,"Garoto Crocribe x 215 g","7891000388754","12570879",30,0,0,1,0],
+[5,"Garoto Crunch x 80 g","7891000397107","12584392",64,0,0,1,0],
+[5,"Baton tableta leche x 80 g","7891000382639","12559902",64,0,0,1,0],
+[5,"Garoto Leche x 150 g","7891008125672","12533710",22,0,0,1,0],
+[5,"Garoto Almendras x 150 g","7891000387382","12568645",22,0,0,1,0],
+[5,"Garoto Caju x 150 g","7891000387528","12568743",22,0,0,1,0],
+[5,"Garoto Amendoim x 150 g","7891008125719","12533720",22,0,0,1,0],
+[5,"Garoto Crocante x 150 g","7891000395608","12581977",22,0,0,1,0],
+[5,"Garoto Negresco x 150 g","7891000395561","12581976",22,0,0,1,0],
+[5,"Garoto Frutilla x 90 g","7891000395509","12581702",48,0,0,1,0],
+[5,"Garoto Negresco x 90 g","7891000395417","12581678",48,0,0,1,0],
+[5,"Garoto Prestigio x 90 g","7891000409640","12601436",48,0,0,1,0],
+[5,"Garoto Galletitas Chocolate c/leche","7891000402931","12591944",30,0,0,1,0],
+[5,"Garoto Barra Caribe","7891008121193","12482821",30,0,0,1,0],
+[5,"Garoto Barra Crocante","7891008124583","12524586",30,0,0,1,0],
+[5,"Garoto Serenata Bombonera x 211 g","7891000411889","12603891",30,0,0,1,0],
+[5,"Garoto Serenata Bombonera x 140,8 g","7891000404249","12594362",48,0,0,1,0],
+[5,"Garoto Serenata Bolsa x 825 g","7891008414127","12416237",10,0,0,1,0],
+[5,"Baton Extra Milk","78939363","12368980",32,0,0,1,0],
+[5,"Garoto Hortelã Menta 25g","78910041","4088",24,0,0,1,0],
+[5,"Garoto Hortelã Menta x40 85g","7891008116779","12460205",24,0,0,1,0],
+[5,"Garoto Hortelã Extra Fuerte x40 85g","7891008116823","12460228",24,0,0,1,0],
+[5,"Garoto Talento Artesano Almendras 75g","7891000393475","12577859",120,0,0,1,0],
+[5,"Garoto Talento Artesano Castañas de Cajú 75g","7891000392805","12577175",120,0,0,1,0],
+[5,"Garoto Semiamargo 500 g","7891008351026","11320351",20,0,0,1,0],
+[5,"Garoto Leche 500 g","7891008349023","11320349",20,0,0,1,0],
+[5,"Garoto Semiamargo 1 kg","7891008309010","11320309",12,0,0,1,0],
+[5,"Garoto Leche 1 kg","7891008312003","11320308",12,0,0,1,0],
+[5,"Garoto Blanco 1 kg","7891008339017","11320339",12,0,0,1,0],
+[5,"Nestlé Especialidades 153 g","7891000299791","12433449",48,0,0,1,0],
+[5,"KitKat Milk x24","7891000248768","12554469",4,0,0,1,0],
+[5,"KitKat Trio x24","7891000422052","12614175",4,0,0,1,0],
+[5,"KitKat Celebreak x 186 g","7891000376072","12548971",30,0,0,1,0],
+[5,"Nestlé Duo x 80 g","7891000368992","12527302",64,0,0,1,0],
+[5,"Crunch x 80 g","7891000369371","12527434",64,0,0,1,0],
+[5,"Galak x 80 g","7891000368626","12526320",64,0,0,1,0],
+[5,"Nestlé Semi Amargo x 80 g","7891000368572","12526304",64,0,0,1,0],
+[5,"Nestlé Leche x 80 g","7891000369098","12527298",64,0,0,1,0],
+[5,"Nestlé Choco Trio Leche x 90 g","7891000377543","12550953",48,0,0,1,0],
+[5,"Nestlé Choco Trio Vainilla x 90 g","7891000377642","12550965",48,0,0,1,0],
+[5,"Nestlé Choco Trio Chocolate x 90 g","7891000377598","12550971",48,0,0,1,0],
+[5,"Nestlé Choco Cookies Milk 100 g","7891000415283","12609061",40,0,0,1,0],
+[5,"Nestlé Choco Cookies Avellanas 100 g","7891000415313","12609059",40,0,0,1,0],
+[5,"Nestlé Choco Cookies Doble Chocolate 100 g","7891000419076","12612400",35,0,0,1,0],
+[5,"Nestlé Choco Cookies Brownie 100 g","7891000415306","12609048",40,0,0,1,0],
+[5,"Mentos Fanta x 12","7895144208664",0,24,0,0,1,0],
+[5,"Mentos Gum 3 Capas x 15 Spearmint","7895144892931",0,12,0,0,1,0],
+[5,"Mentos Gum 3 Capas x 15 Fresh Mint","7895144899947",0,12,0,0,1,0],
+[5,"Mentos Gum 3 Capas x 15 Frutas","7895144899930",0,12,0,0,1,0],
+[5,"Mentos Clearbreath x 150 Peppermint","7895144190167",0,9,0,0,1,0],
+[5,"Chupa Chups Bolsa x 25","073390611729","8304604",20,0,0,1,0],
+[5,"Haribo Ositos de Oro x50 35g","9002975307857","44102",1,0,0,1,0],
+[5,"Haribo Happy Cola x50 35g","9002975316774","44103",1,0,0,1,0],
+[5,"Haribo Ositos de Oro x30 150g","9002975307949","44038",1,0,0,1,0],
+[5,"Haribo Starmix x30 150g","9002975727754","44054",1,0,0,1,0],
+[5,"Splenda 200 sobres","722776200629","7018004",12,0,0,1,0],
+[5,"Splenda 100 sobres","722776020029",0,0,0,0,1,0],
+[5,"Splenda 60 ml","722776005545","7018032",15,0,0,1,0],
+[5,"Splenda 300 Tabletas","722776001110","7018013",144,0,0,1,0],
+[5,"Splenda 100 Tabletas","722776001103","7018017",144,0,0,1,0],
+[5,"Splenda Stevia 25 sobres","722776003534","7020006",24,0,0,1,0],
+[5,"Splenda jugo Limón 7 g","722776005613","70001",80,0,0,1,0],
+[5,"Splenda jugo Naranja","722776005606","70002",80,0,0,1,0],
+[5,"Splenda jugo Maracuyá","722776005699","70008",80,0,0,1,0],
+[5,"Splenda jugo Pepino Limón","722776005675","70009",80,0,0,1,0],
+[5,"Baggio Pronto Multifruta 1,5 L","7790036002583",0,8,0,0,1,0],
+[5,"Baggio Pronto Naranja 1,5 L","7790036002606",0,8,0,0,1,0],
+[5,"Vino Blanco x 750 ml","7790036948362","58513",6,0,0,1,0],
+[5,"Vino Malbec x 750 ml","7790036947556","58518",6,0,0,1,0],
+[5,"Vino Cabernet Sauvignon x 750 ml","7790036947563","58519",6,0,0,1,0],
+[5,"Vino Tinto x 750 ml","7790036948379","58511",6,0,0,1,0],
+[5,"Baggio Mermelada Durazno","7790036006260","52774",6,0,0,1,0],
+[5,"Baggio Mermelada Ciruela","7790036006284","52775",6,0,0,1,0],
+[5,"Baggio Mermelada Mix Frutal","7790036006307","52776",6,0,0,1,0],
+[5,"Baggio Mermelada Damasco","7790036006277","52777",6,0,0,1,0],
+[5,"Baggio Mermelada Multifrutal","7790036006291","52778",6,0,0,1,0],
+[5,"Gillette Dispenser x 2","7702018037865","75074953",72,0,0,1,0],
+[5,"Gillette Dispenser x 3","7506339323177","80309523",72,0,0,1,0],
+[5,"Gillette Dispenser x 4","7702018037896","75074954",72,0,0,1,0],
+[5,"Gillette Dispenser x 2","047400179240","13101443",72,0,0,1,0],
+[5,"Gillette Dispenser x 4","047400179660","13101339",72,0,0,1,0],
+[5,"Gillette Hojas de afeitar Dispenser x 24","7500435170932","80682872",20,0,0,1,0],
+[5,"Gillette Cuerpo x 2","7500435178570","80702180",72,0,0,1,0],
+[5,"Gillette Cuerpo x 4","7500435178587","80702179",36,0,0,1,0],
+[5,"Gillette Mach3 Cuerpo Dispenser x 2","7500435178662","80702192",6,0,0,1,0],
+[5,"Gillette Mach3 Cuerpo Razor c/1 rep","7500435178631","80702190",6,0,0,1,0],
+[5,"Gillette Carbono Dispenser x 2","7500435211390","80722153",72,0,0,1,0],
+[5,"Gillette Carbono Dispenser x 4","7500435219327","80722154",72,0,0,1,0],
+[5,"Gillette Carbono Razor c/1 rep","7500435225373","80716175",30,0,0,1,0],
+[5,"Gillette Prestobarba3 Carbono blister x2","7500435245852","80791658",72,0,0,1,0],
+[5,"Gillette Prestobarba3 Carbono blister x4","7500435245838","80791656",36,0,0,1,0],
+[5,"Gillette After Shave Loción CoolWave 100ml","047400131903","80258572",6,0,0,1,0],
+[5,"Old Spice spray Adventure","7500435186445","80683862",12,0,0,1,0],
+[5,"Old Spice spray Protección Extrema","7500435202855","80705678",12,0,0,1,0],
+[5,"Old Spice spray Wolfthorn","7506309839141","80667486",12,0,0,1,0],
+[5,"Old Spice spray Supremacy","7500435186407","80683858",12,0,0,1,0],
+[5,"Old Spice barra Supremacy 85 g","7500435186377","80683855",12,0,0,1,0],
+[5,"Old Spice barra Clear Fresh 80g AP","7506309806068","80261146",12,0,0,1,0],
+[5,"Old Spice barra Extreme Protect 80g","7500435202848","80705677",12,0,0,1,0],
+[5,"Old Spice barra Clear Seco AP 80g","7500435156899","80344495",12,0,0,1,0],
+[5,"Old Spice barra Extreme Protect 50 g","7500435202831","80705676",12,0,0,1,0],
+[5,"Secret Clear Gel Powder Protect x 73 g","7500435241441","80776103",12,0,0,1,0],
+[5,"Secret Clear Gel Orange Blossom","7500435143875","80321736",12,0,0,1,0],
+[5,"Secret Barra Invisible Waterlily x 45g","7500435242325","80776561",12,0,0,1,0],
+[5,"Secret Gel Invisible Waterlily x 73g","7500435241458","80776104",12,0,0,1,0],
+[5,"Secret Gel Invisible Waterlily x 45g","7500435241472","80776106",12,0,0,1,0],
+[5,"Secret Spray Waterlily x 150 ml","7500435241465","80776105",12,0,0,1,0],
+[5,"Always Nocturna x 32 Flujo Intenso","7506339326055","80807222",6,0,0,1,0],
+[5,"Always Nocturna x 8 Flujo Intenso","7506339394603","80807219",24,0,0,1,0],
+[5,"Always Nocturna x 26 Flujo muy intenso","7500435214650","80807212",6,0,0,1,0],
+[5,"Always Nocturna x 8 Flujo muy intenso","7500435214667","80807213",18,0,0,1,0],
+[5,"Always Diurna x 32","7506339326048","80807220",9,0,0,1,0],
+[5,"Always Diurna x 8","7506195129838","80807217",24,0,0,1,0],
+[5,"Always Protectores Diarios x 120","7500435233378","80818800",8,0,0,1,0],
+[5,"Always Protectores Diarios x 40","7500435125840","80750886",24,0,0,1,0],
+[5,"Cepillo Oral-B 2x1 Completo","3014260014445",0,36,0,0,1,0],
+[5,"Cepillo Oral-B x3 Indicator Black Sens Charcoal","7500435216159","80728453",36,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Power Precision Clean","4210201826613","63744730",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Power Disney Princess","4210201334712","80682861",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Power Disney Cars","4210201334774","80682862",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Repuesto Advance x 2","4210201038719","80374360",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Repuesto Sensitive x 2","4210201220411","80374364",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Repuesto Princess x 2","4210201338444","80775521",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Repuesto Cars x 2","4210201338475","80775520",12,0,0,1,0],
+[5,"Cepillo eléctrico Oral-B Repuesto Precision x4","4210201082972","80374368",12,0,0,1,0],
+[5,"Pasta Oral-B 3D White Brilliant 100g","7506309838441","80667429",24,0,0,1,0],
+[5,"Pasta Oral-B Princesas 50 g","7500435137737","80322767",24,0,0,1,0],
+[5,"Pasta Oral-B Mickey 50 g","7500435127363","80771734",24,0,0,1,0],
+[5,"Pasta Crest Antisarro x 80 g","7500435198028","80690104",36,0,0,1,0],
+[5,"Pasta Crest Escudo Anti-Azúcar x 60 g","7500435197984","80690100",24,0,0,1,0],
+[5,"Pasta Crest Extra Blancura x 180 g","7500435142380","80709484",24,0,0,1,0],
+[5,"Pasta Crest Escudo Anti-Azúcar x 170 g","7500435197991","80690101",24,0,0,1,0],
+[5,"Pasta Crest Antisarro x 170 g","7500435198042","80690106",24,0,0,1,0],
+[5,"Fixodent Adhesivo dental 21 gr","076660008625","80754440",24,0,0,1,0],
+[5,"Fixodent Adhesivo dental 40 gr","076660008649","80754418",24,0,0,1,0],
+[5,"Fixodent Adhesivo dental 68 gr","076660008663","80754401",24,0,0,1,0],
+[5,"Fixodent Plus Adhesivo dental 57 gr","076660300217","80754406",24,0,0,1,0],
+[5,"Pilas Duracell Blister AAA x16","041333666952","5000214",6,0,0,1,0],
+[5,"Pilas Duracell Blister AA x16","041333666815","80283411",6,0,0,1,0],
+[5,"Pila Duracell 9V blister x1","041333001043","13259415",48,0,0,1,0],
+[5,"Pilas Duracell D blister x2","041333000985","13259408",48,0,0,1,0],
+[5,"Pila Duracell 21/23 blister x1","041333030135","5004732",36,0,0,1,0],
+[5,"Pilas Duracell Lithium 2032 x2","840623104897","102533",24,0,0,1,0],
+[5,"Pila Duracell moneda 2016 x1","041333030098","5004729",144,0,0,1,0],
+[5,"Pila Duracell moneda 2025 x1","041333030104","5004730",144,0,0,1,0],
+[5,"Pila Duracell moneda 2032 x1","041333030111","5004731",144,0,0,1,0],
+[5,"Pilas Duracell moneda 2016 tira x5","041333038889","5010214",40,0,0,1,0],
+[5,"Pilas Duracell moneda 2025 tira x5","041333038872","5010213",40,0,0,1,0],
+[5,"Pilas Duracell moneda 2032 tira x5","041333038865","50010212",40,0,0,1,0],
+[5,"Pilas Duracell Recargable AA x2","041333031149","5014408",24,0,0,1,0],
+[5,"Pilas Duracell Recargable AA x4","041333031156","5014409",24,0,0,1,0],
+[5,"Pilas Duracell Recargable AAA x2","041333031170","5014411",24,0,0,1,0],
+[5,"Pilas Duracell Recargable AAA x4","041333031187","5014412",24,0,0,1,0],
+[5,"Pampers Pants M x78","7500435145978",0,80707684,0,0,1,0],
+[5,"Pampers Pants G x68","7500435145985",0,80707685,0,0,1,0],
+[5,"Pampers Pants XG x64","7500435145992",0,80707686,0,0,1,0],
+[5,"Pampers Pants XXG x60","7500435146005",0,80706766,0,0,1,0],
+[5,"Pampers Pants XXXG x54","7500435246644",0,0,0,0,1,0],
+[5,"Pampers Pants M x34","7500435145930",0,80707682,0,0,1,0],
+[5,"Pampers Pants XG x26","7500435145954",0,0,0,0,1,0],
+[5,"Toallitas Pampers Aloe Vera x48","7500435145244",0,0,0,0,1,0],
+[5,"Toallitas Pampers Manzanilla x48","7500435180283",0,0,0,0,1,0],
+[5,"Toallitas Pampers Bebé x48","4015400763697",0,0,0,0,1,0],
+[5,"Toallitas Pampers Aloe Vera x192","7500435145251",0,0,0,0,1,0],
+[5,"Garoto Leche x 80 g","7891008123975",0,0,0,0,1,0],
+[5,"Garoto Negresco x 80 g","7891008124477",0,0,0,0,1,0],
+[5,"Garoto Castañas x 80 g","7891008124170",0,0,0,0,1,0],
+[5,"Garoto Crocante x 80 g","7891008124071",0,0,0,0,1,0],
+[5,"Garoto Castañas y Pasas x 80 g","7891008124828",0,0,0,0,1,0],
+[5,"Garoto Talento Cereales y Pasas 85g","7891008121674",0,0,0,0,1,0],
+[5,"Garoto Talento Avellanas 85g","7891008121728",0,0,0,0,1,0],
+[5,"Garoto Talento Castañas 85g","7891008121773",0,0,0,0,1,0],
+[5,"Garoto Talento Almendras 85g","7891008121827",0,0,0,0,1,0],
+[5,"Garoto Talento Dulce de Leche 85g","7891008121629",0,0,0,0,1,0],
+[5,"Nestlé Especialidades 251 g","7891000325971",0,0,0,0,1,0],
+[5,"KitKat Dark x24","7891000248829",0,0,0,0,1,0],
+[5,"Nestlé Leche 150 g","7891000361214",0,0,0,0,1,0],
+[5,"Nestlé Duo Cookie 150 g","7891000359006",0,0,0,0,1,0],
+[5,"Nestlé Leche con Maní 150 g","7891000358887",0,0,0,0,1,0],
+[5,"Chokito 30 x 32g","7891000462300",0,0,0,0,1,0],
+[5,"Charge 30 x 40g","7891000464908",0,0,0,0,1,0],
+[5,"Prestigio Barra 30 x 33g","7891000460207",0,0,0,0,1,0],
+[5,"After Eight 200 g","7613032596668",0,0,0,0,1,0],
+[5,"After Eight 400 g","5000189983281",0,0,0,0,1,0],
+[5,"Mentos Yogurt x 12","7895144298047",0,0,0,0,1,0],
+[5,"Mentitas Ambrosoli Tradicional x24 florete","7802200132696",0,0,0,0,1,0],
+[5,"Mentitas Ambrosoli Zero x30 expositor","7802200133099",0,0,0,0,1,0],
+[5,"Mentitas Ambrosoli Full Fuerte x30 florete","7802200110373",0,0,0,0,1,0],
+[5,"Haribo Ositos de Oro x30 80g","9002975307833",0,0,0,0,1,0],
+[5,"Haribo Worms x30 80g","9002975377348",0,0,0,0,1,0],
+[5,"Haribo Happy Cola x30 80g","9002975316637",0,0,0,0,1,0],
+[5,"Haribo Peaches x30 80g","9002975380881",0,0,0,0,1,0],
+[5,"Haribo Starmix x30 80g","9002975727730",0,0,0,0,1,0],
+[5,"Caramelos Coffee 500 g","7896321014948",0,0,0,0,1,0],
+[5,"Caramelos Leche 700 g","7730231020708",0,0,0,0,1,0],
+[5,"Caramelos Menta 700 g","7730231021705",0,0,0,0,1,0],
+[5,"Caramelos Astra Chico","7730231000519",0,0,0,0,1,0],
+[5,"Caramelos Leche 150 g","7730231020159",0,0,0,0,1,0],
+[5,"Caramelos Menta 150 g","7730231021156",0,0,0,0,1,0],
+[5,"Caramelos Coffee 108 g","7896321021656",0,0,0,0,1,0],
+[5,"Caramelos Ski Menta 700 g","7730231101704",0,0,0,0,1,0],
+[5,"Caramelos Ski Miel 700 g","7730231113707",0,0,0,0,1,0],
+[5,"Caramelos Ski Crocante 700 g","7730231145708",0,0,0,0,1,0],
+[5,"Caramelos Ski Ácidos 700 g","7730231133705",0,0,0,0,1,0],
+[5,"Caramelos Ski Guaco y Miel 70 g","7730231143704",0,0,0,0,1,0],
+[5,"Caramelos Ski Gajos LyN 700 g","7730231104705",0,0,0,0,1,0],
+[5,"Caramelos Ski Fruta 500 g","7730231130148",0,0,0,0,1,0],
+[5,"Caramelos Ski Mentol y Eucaliptus 500 g","7730231132142",0,0,0,0,1,0],
+[5,"Splenda 25 sobres","722776000175",0,0,0,0,1,0],
+[5,"Splenda 50 sobres","722776020012",0,0,0,0,1,0],
+[5,"Splenda 600 + 100 sobres","722776000144",0,0,0,0,1,0],
+[5,"Splenda Repostería 110 g","722776003909",0,0,0,0,1,0],
+[5,"Splenda Repostería 275 g","722776003398",0,0,0,0,1,0],
+[5,"Splenda Stevia 50 sobres","722776002735",0,0,0,0,1,0],
+[5,"Splenda Stevia 100 sobres","722776002742",0,0,0,0,1,0],
+[5,"Splenda Stevia 400 sobres","722776002766",0,0,0,0,1,0],
+[5,"Splenda Stevia líquido 60 ml","722776005538",0,0,0,0,1,0],
+[5,"Sí Diet 600 ml (86013)","7790036020235",0,0,0,0,1,0],
+[5,"Sí Diet 250 ml (86011)","7790036020204",0,0,0,0,1,0],
+[5,"Sí Diet 600 ml (86015)","7790036975085",0,0,0,0,1,0],
+[5,"Sí Diet 250 ml (86010)","7790036975108",0,0,0,0,1,0],
+[5,"Baggio Pronto Multifruta 1 L","7790036000466",0,0,0,0,1,0],
+[5,"Baggio Pronto Durazno 1 L","7790036000343",0,0,0,0,1,0],
+[5,"Baggio Pronto Naranja 1 L","7790036000329",0,0,0,0,1,0],
+[5,"Baggio Pronto Pera 1 L","7790036000350",0,0,0,0,1,0],
+[5,"Baggio Pronto Multifruta 200 ml","7790036000619",0,0,0,0,1,0],
+[5,"Baggio Pronto Durazno 200 ml","7790036000589",0,0,0,0,1,0],
+[5,"Baggio Pronto Naranja 200 ml","7790036000565",0,0,0,0,1,0],
+[5,"Baggio Pronto Pera 200 ml","7790036000596",0,0,0,0,1,0],
+[5,"Baggio Pronto Manzana 1 L","7790036000336",0,0,0,0,1,0],
+[5,"Baggio Pronto sin azúcar Durazno 1 L","7790036974460",0,0,0,0,1,0],
+[5,"Baggio Pronto sin azúcar Naranja 1 L","7790036974439",0,0,0,0,1,0],
+[5,"Baggio Pronto sin azúcar Multifruta 1 L","7790036974453",0,0,0,0,1,0],
+[5,"Baggio Pronto sin azúcar Manzana 1 L","7790036974446","6403",0,0,0,1,0],
+[5,"Vino Uvita Rosado 1 L","7790036047324",0,0,0,0,1,0],
+[5,"Vino Uvita Tinto 1 L","7790036046327",0,0,0,0,1,0],
+[5,"Vino Uvita Blanco 1 L","7790036044323",0,0,0,0,1,0],
+[5,"Gillette Mach3 1 repuesto","7702018037803",0,0,0,0,1,0],
+[5,"Gillette Mach3 2 repuestos","7702018363315",0,0,0,0,1,0],
+[5,"Gillette Mach3 1 repuesto (7702018001071)","7702018001071",0,0,0,0,1,0],
+[5,"Gillette Mach3 2 repuestos (7702018363322)","7702018363322",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister x2","7702018874729",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister x3","7500435116800",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister x4","7702018874750",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister x6","7500435116886",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister 8x6","7506339390841",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 Pivot cartel x12","7500435117067",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 Sensitive blister x2","7506339337525",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 Sensitive blister x4","7506339337532",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 Sensitive cartel x10","7506339334357",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 Sensitive blister 8x6","7506339351187",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister x2 (7702018983872)","7702018983872",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 blister x4 (7702018983902)","7702018983902",0,0,0,0,1,0],
+[5,"Gillette Derma Protección blister x2","7500435173186",0,0,0,0,1,0],
+[5,"Gillette Derma Protección blister x4","7500435191869",0,0,0,0,1,0],
+[5,"Gillette Prestobarba2 T Card x2","7500435154420",0,0,0,0,1,0],
+[5,"Gillette Prestobarba2 bolsa x3 (7500435169646)","7500435169646",0,0,0,0,1,0],
+[5,"Gillette Prestobarba2 bolsa x5","7500435160674",0,0,0,0,1,0],
+[5,"Gillette Prestobarba2 bolsa x3 (7500435169691)","7500435169691",0,0,0,0,1,0],
+[5,"Gillette Prestobarba2 Ultragrip","7500435154383",0,0,0,0,1,0],
+[5,"Gillette Prestobarba2 Ultragrip 24 + 4 gratis","7501009222729",0,0,0,0,1,0],
+[5,"Gillette Skinguard dispenser x2","7500435148085",0,0,0,0,1,0],
+[5,"Gillette Skinguard dispenser x4","7500435148092",0,0,0,0,1,0],
+[5,"Gillette Skinguard 1 repuesto","7500435147736",0,0,0,0,1,0],
+[5,"Gillette dispenser x6","7506339323184",0,0,0,0,1,0],
+[5,"Gillette dispenser 8x6","7500435110013",0,0,0,0,1,0],
+[5,"Gillette Body dispenser x2","7702018348053",0,0,0,0,1,0],
+[5,"Gillette dispenser x2 (7702018382330)","7702018382330",0,0,0,0,1,0],
+[5,"Gillette Mach3 cartel x10","7506339399523",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 pack","7500435004268",0,0,0,0,1,0],
+[5,"Gillette Fusion Proglide Power","7702018283200",0,0,0,0,1,0],
+[5,"Gillette Fusion Proglide Flexball","7506339394795",0,0,0,0,1,0],
+[5,"Gillette Foamy Piel Sensible 175 g","7702018013326",0,0,0,0,1,0],
+[5,"Gillette Foamy Mentol 175 g","7702018053469",0,0,0,0,1,0],
+[5,"Gillette Foamy Mentol 312 g","3014260273910",0,0,0,0,1,0],
+[5,"Gillette Foam Sensitive 56 g","7500435188463",0,0,0,0,1,0],
+[5,"Gillette Foamy Piel Sensible 312 g","7500435186780",0,0,0,0,1,0],
+[5,"Gillette Foam Sensitive 150 g","7500435188470",0,0,0,0,1,0],
+[5,"Gillette Gel Suave 198 g","7702018273836",0,0,0,0,1,0],
+[5,"Gillette Extra Confort 198 g","047400130715",0,0,0,0,1,0],
+[5,"Gillette Sensitive 198 g","7702018013012",0,0,0,0,1,0],
+[5,"Gillette Mini Gel Mach3 71 g","7506339395518",0,0,0,0,1,0],
+[5,"Gillette After Shave Gel Sensitive 75 ml","047400188082",0,0,0,0,1,0],
+[5,"Gillette Prestobarba Ultragrip Mujer","7500435160285",0,0,0,0,1,0],
+[5,"Gillette Prestobarba3 Mujer blister x2","7702018874781",0,0,0,0,1,0],
+[5,"Gillette Venus Original Essential Care c/1 rep","7506309841762",0,0,0,0,1,0],
+[5,"Gillette Venus dispenser x2 (7702018072477)","7702018072477",0,0,0,0,1,0],
+[5,"Gillette Venus Sensitive dispenser x2","7506339315905",0,0,0,0,1,0],
+[5,"Gillette Venus Sensitive Skin Protect c/1 rep","7506339315486",0,0,0,0,1,0],
+[5,"Gillette Venus Oceana x2","7702018072361",0,0,0,0,1,0],
+[5,"Gillette Venus Sensitive x2","7702018072217",0,0,0,0,1,0],
+[5,"Gillette Venus pack Simply","7500435120999",0,0,0,0,1,0],
+[5,"Gillette Venus dispenser x8","7702018072439",0,0,0,0,1,0],
+[5,"Gillette Venus Simply x2 (7702018072392)","7702018072392",0,0,0,0,1,0],
+[5,"Gillette Venus Simply x4 (7702018072408)","7702018072408",0,0,0,0,1,0],
+[5,"Gillette Venus Simply x2 (7500435144223)","7500435144223",0,0,0,0,1,0],
+[5,"Gillette Venus Simply x4 (7500435144230)","7500435144230",0,0,0,0,1,0],
+[5,"Gillette Venus Íntima 1 razor + 1 repuesto","7500435204026",0,0,0,0,1,0],
+[5,"Gillette Venus Íntima dispenser x2","7500435204040",0,0,0,0,1,0],
+[5,"Gillette Venus Simply descartable x2","7500435203975",0,0,0,0,1,0],
+[5,"Gillette Venus Simply descartable x4","7500435203982",0,0,0,0,1,0],
+[5,"Desodorante Gillette Sport Peak","7506339323078",0,0,0,0,1,0],
+[5,"Desodorante Gillette Artic Ice","7506309864822",0,0,0,0,1,0],
+[5,"Desodorante Gillette Cool Wave","7506309864839",0,0,0,0,1,0],
+[5,"Desodorante Gillette Artic Ice barra","7702018913671",0,0,0,0,1,0],
+[5,"Desodorante Gillette Power Rush Cool","7702018913688",0,0,0,0,1,0],
+[5,"Desodorante Gillette Cool Wave Sport barra","7702018913664",0,0,0,0,1,0],
+[5,"Desodorante Gillette Sport Triumph","7506309862057",0,0,0,0,1,0],
+[5,"Desodorante Gillette Hidra Guard","7500435153195",0,0,0,0,1,0],
+[5,"Desodorante Gillette Hidra Aloe","7500435140591",0,0,0,0,1,0],
+[5,"Desodorante Gillette Cool Wave 2 pack","7500435116763",0,0,0,0,1,0],
+[5,"Desodorante Gillette Hydra Gel Aloe 2 pack","7500435158749",0,0,0,0,1,0],
+[5,"Old Spice spray Seco","7500435156882",0,0,0,0,1,0],
+[5,"Old Spice spray Showtime","7506339349016",0,0,0,0,1,0],
+[5,"Old Spice spray V.I.P","7506339349023",0,0,0,0,1,0],
+[5,"Old Spice spray Pure Sport","7506339349030",0,0,0,0,1,0],
+[5,"Old Spice spray Fresh","7506339349047",0,0,0,0,1,0],
+[5,"Old Spice spray Mar Profundo","7500435141796",0,0,0,0,1,0],
+[5,"Old Spice spray Leña","7506339390278",0,0,0,0,1,0],
+[5,"Old Spice barra Sudor Defense","7500435156875",0,0,0,0,1,0],
+[5,"Old Spice barra Pure Sport","7501001164003",0,0,0,0,1,0],
+[5,"Old Spice barra V.I.P","7501001309060",0,0,0,0,1,0],
+[5,"Old Spice barra Showtime","7506295304227",0,0,0,0,1,0],
+[5,"Old Spice barra Wolfthorn","7506309839202",0,0,0,0,1,0],
+[5,"Old Spice barra Leña","7506339390230",0,0,0,0,1,0],
+[5,"Old Spice barra Mar Profundo 80 g","7500435183697",0,0,0,0,1,0],
+[5,"Old Spice pack V.I.P","7500435004282",0,0,0,0,1,0],
+[5,"Old Spice pack Leña","7500435138048",0,0,0,0,1,0],
+[5,"Old Spice pack Fresh","7500435129688",0,0,0,0,1,0],
+[5,"Old Spice pack Fresh 3 x","7500435109178",0,0,0,0,1,0],
+[5,"Old Spice pack Adventure x2","7500435198189",0,0,0,0,1,0],
+[5,"Pasta Oral-B 100% 50 g","7500435157803",0,0,0,0,1,0],
+[5,"Pasta Oral-B 100% 180 g","7500435201339",0,0,0,0,1,0],
+[5,"Pasta Oral-B Detox Deep Clean 102 g","7500435130547",0,0,0,0,1,0],
+[5,"Pasta Oral-B Detox Sensitive Care 102 g","7500435151467",0,0,0,0,1,0],
+[5,"Pasta Oral-B Detox Sarro Defence 102 g","7500435201087",0,0,0,0,1,0],
+[5,"Cepillo Oral-B 2x1 7 Beneficios","7501001100285",0,0,0,0,1,0],
+[5,"Cepillo Oral-B 2x1 Ultrafino","7500435110662",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x2 Indicator Black","7500435210430",0,0,0,0,1,0],
+[5,"Cepillo Oral-B 2x1 Indicator","7501086453955",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x2 Color C","7500435170949",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x2 Complete","7501006719932",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x2 7 Beneficios","7500435170963",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x2 Purification","7500435143790",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x1 Indicator suave","7501086494279",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x1 Ultrafino suave","7500435154741",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x1 Expert medio","7500435154734",0,0,0,0,1,0],
+[5,"Cepillo Oral-B portátil Travel","300416629209",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x2 5 Acciones","7500435156660",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x3 7 Beneficios","3014260842468",0,0,0,0,1,0],
+[5,"Cepillo Oral-B x4 Indicator Colors","7500435113823",0,0,0,0,1,0],
+[5,"Cepillo Oral-B 1-2-3","3014260807078",0,0,0,0,1,0],
+[5,"Hilo dental Oral-B 2 x 25 m","7506339394504",0,0,0,0,1,0],
+[5,"Hilo dental Oral-B 50 m","7800005082024",0,0,0,0,1,0],
+[5,"Hilo dental Oral-B Expert x45","7500435152006",0,0,0,0,1,0],
+[5,"Pasta Oral-B Complete 60 g","7506195167113",0,0,0,0,1,0],
+[5,"Pasta Oral-B Complete 80 g","7500435109338",0,0,0,0,1,0],
+[5,"Pasta Oral-B Complete 3 x 60 g","7730952765377",0,0,0,0,1,0],
+[5,"Pasta Oral-B Complete 3 x 80 g","7500435109345",0,0,0,0,1,0],
+[5,"Pasta Oral-B 100 g x2","7500435015950",0,0,0,0,1,0],
+[5,"Pasta Oral-B 140 g","7506295388517",0,0,0,0,1,0],
+[5,"Pasta Oral-B 102 g","7500435147194",0,0,0,0,1,0],
+[5,"Pasta Oral-B 180 g","7500435176989",0,0,0,0,1,0],
+[5,"Pasta Oral-B 120 g","7500435182812",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Stages Spiderman","7500435146340",0,0,0,0,1,0],
+[5,"Pasta Oral-B infantil 100 g","3014260279165",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Stages Star Wars","7500435017046",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Stages 4 Frozen","3014260278922",0,0,0,0,1,0],
+[5,"Pasta Oral-B Frozen 100 g","7506339398427",0,0,0,0,1,0],
+[5,"Pasta Oral-B Minnie 50 g","7500435129510",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Kid","3014260019723",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Detox tripack","7500435138703",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Pro 2x1 Duro 1000","7501086454181",0,0,0,0,1,0],
+[5,"Cepillo Oral-B Pro 2x1 Mayor Alcance","7501006711387",0,0,0,0,1,0],
+[5,"Pilas Duracell AA blister x2","041333001005",0,0,0,0,1,0],
+[5,"Pilas Duracell AAA blister x2","041333001074",0,0,0,0,1,0],
+[5,"Pilas Duracell AA blister x4","041333001029",0,0,0,0,1,0],
+[5,"Pilas Duracell AAA blister x4","041333001098",0,0,0,0,1,0],
+[5,"Pilas Duracell AA tira x12","041333016634",0,0,0,0,1,0],
+[5,"Pilas Duracell AAA tira x6","041333428482",0,0,0,0,1,0],
+[5,"Pilas Duracell AA blister x8","041333001036",0,0,0,0,1,0],
+[5,"Pilas Duracell AAA blister x8","041333666648",0,0,0,0,1,0],
+[5,"Pilas Duracell AA blister x6","041333900483",0,0,0,0,1,0],
+[5,"Pilas Duracell AAA blister x6","041333904481",0,0,0,0,1,0],
+[5,"Duracell Powerbank 1X","041333033976",0,0,0,0,1,0],
+[5,"Duracell Powerbank 2X","041333033983",0,0,0,0,1,0],
+[5,"Duracell Powerbank 3X","041333033990",0,0,0,0,1,0],
+[5,"Encendedor Clipper Maxi Colors x15","7502221791499",0,0,0,0,1,0],
+[5,"Encendedor Clipper Maxi Translúcido x10","8412765786471",0,0,0,0,1,0],
+[5,"Encendedor Clipper Mini Translúcido x10","8412765784712",0,0,0,0,1,0],
+[5,"Encendedor Clipper Maxi Square x24","8412765784552",0,0,0,0,1,0],
+[5,"Encendedor Clipper Maxi Translúcido x12","8412765821523",0,0,0,0,1,0],
+[5,"Encendedor Clipper Mini Translúcido x24","8412765784446",0,0,0,0,1,0],
+[5,"Encendedor Clipper Medi Colors x15","7502273850366",0,0,0,0,1,0],
+[5,"Encendedor Clipper Maxi Translúcido x24","8412765784590",0,0,0,0,1,0],
+[5,"Encendedor Clipper Barcelona x12","8412765857355",0,0,0,0,1,0],
+[5,"Encendedor Clipper Surf x12","8412765821455",0,0,0,0,1,0],
+[5,"Encendedor Clipper Hippie 12 x","8412765821516",0,0,0,0,1,0],
+[5,"Encendedor Clipper H. Girl 12 x","8412765821493",0,0,0,0,1,0],
+[5,"Encendedor Clipper Reggae 12 x","8412765821486",0,0,0,0,1,0],
+[5,"UHU Super Glue 3 g","4026700424003",0,0,0,0,1,0],
+[5,"UHU Universal 35 ml","4026700403442",0,0,0,0,1,0],
+[5,"UHU Universal 7 ml","4026700386318",0,0,0,0,1,0],
+[4,"Agua Salus con gas 600 cc",0,0,6,55.5,66,1,0,"salus-1"],
+[4,"Agua Salus sin gas 600 cc",0,0,6,55.5,66,1,0,"salus-2"],
+[4,"Agua Salus con gas 1 L",0,0,6,65.5,78,1,0,"salus-3"],
+[4,"Agua Salus sin gas 1 L",0,0,6,65.5,78,1,0,"salus-4"],
+[4,"Agua Salus con gas 1,5 L",0,0,6,66.4,79,1,0,"salus-5"],
+[4,"Agua Salus sin gas 1,5 L",0,0,6,66.4,79,1,0,"salus-6"],
+[4,"Agua Salus con gas 2,25 L",0,0,6,68.9,82,1,0,"salus-7"],
+[4,"Agua Salus sin gas 2,25 L",0,0,6,68.9,82,1,0,"salus-8"],
+[4,"Agua Salus sin gas 6,25 L",0,0,1,126.4,150,1,0,"salus-9"],
+[4,"Salus Frutté 600 cc",0,0,6,57.1,68,1,0,"salus-10"],
+[4,"Salus Frutté 1,5 L",0,0,6,99.2,118,1,0,"salus-11"],
+[4,"Salus Frutté 2,25 L",0,0,6,125.2,149,1,0,"salus-12"],
+[4,"Salus Frutté Sin Azúcar 600 cc",0,0,6,57.1,68,1,0,"salus-13"],
+[4,"Salus Frutté Sin Azúcar 1,5 L",0,0,6,99.2,118,1,0,"salus-14"],
+[4,"Salus Frutté Sin Azúcar 2,25 L",0,0,6,125.2,149,1,0,"salus-15"],
+[4,"Salus Refrescos 500 cc",0,0,6,57.1,68,1,0,"salus-16"],
+[4,"Salus Refrescos 1,5 L",0,0,6,105.9,126,1,0,"salus-17"],
+[4,"Matutina con gas 2,5 L",0,0,6,55.5,66,1,0,"salus-18"],
+[4,"Matutina sin gas 2,5 L",0,0,6,55.5,66,1,0,"salus-19"],
+[4,"Matutina con gas 2,25 L (pack x4)",0,0,4,150.4,179,1,0,"salus-20"],
+[4,"Matutina sin gas 2,25 L (pack x4)",0,0,4,150.4,179,1,0,"salus-21"],
+[3,"Sin azúcar Chocolate 150g","7730116116113",0,24,0,0,1,0],
+[3,"Sin azúcar Limón 150g","7730116191110",0,24,0,0,1,0],
+[3,"Sin azúcar Vainilla 150g","7730116115116",0,24,0,0,1,0],
+[3,"Sin azúcar Naranja 150g","7730116131123",0,24,0,0,1,0],
+[3,"Free Glut Sin gluten Limón 125g","7730116323146",0,40,0,0,1,0],
+[3,"Free Glut Sin gluten Vainilla 125g","7730116321142",0,40,0,0,1,0],
+[3,"Free Glut Sin gluten Chocolate 125g","7730116320145",0,40,0,0,1,0],
+[3,"María Rika 100g","7730116101232",0,66,0,0,1,0],
+[3,"María Rika 300g","7730116101249",0,24,0,0,1,0],
+[3,"Surtidas 80g","7730116103113",0,44,0,0,1,0],
+[3,"Surtidas 300g","7730116103304",0,18,0,0,1,0],
+[3,"Galletitas con leche 190g","7730116141122",0,38,0,0,1,0],
+[3,"Chiquilín 220g","7730116120141",0,32,0,0,1,0],
+[3,"Chiquilín Tortitas 94g","7730116770131",0,60,0,0,1,0],
+[3,"Chocochips 90g","7730116142143",0,40,0,0,1,0],
+[3,"Recreo Helado Durazno 100g","7730172209132",0,24,0,0,1,0],
+[3,"Recreo Helado Dulce de leche granizado 110g","7730172206124",0,24,0,0,1,0],
+[3,"Recreo Helado Vainilla 100g","7730172205134",0,24,0,0,1,0],
+[3,"Recreo Helado Frutilla 100g","7730172203130",0,24,0,0,1,0],
+[3,"Recreo Helado Dulce de leche 100g","7730172207138",0,24,0,0,1,0],
+[3,"Recreo Helado Chocolate 110g","7730172201136",0,24,0,0,1,0],
+[3,"Magic Toast Light 110g","7896003739367",0,24,0,0,1,0],
+[3,"Magic Toast Integral 110g","7896003739343",0,24,0,0,1,0],
+[3,"Magic Toast Multicereal 110g","7896003739374",0,24,0,0,1,0],
+[3,"Magic Toast Clásica 110g","7896003739336",0,24,0,0,1,0],
+[3,"Uruguayitas 350g","7730116294125",0,10,0,0,1,0],
+[3,"Sin Sal 390g","7730116259148",0,14,0,0,1,0],
+[3,"Pannina 320g","7730116242164",0,12,0,0,1,0],
+[3,"Pannina sin sal 315g","7730116238129",0,12,0,0,1,0],
+[3,"Cri-Crac Semillas 183g","7730116287134",0,40,0,0,1,0],
+[3,"Rallopan con condimento 450g","7730172252190",0,12,0,0,1,0],
+[3,"Rallopan sin condimento 400g","7730116150193",0,12,0,0,1,0],
+[3,"Rallopan Multicereal 450g","7730172193141",0,12,0,0,1,0],
+[3,"Rallopan sin sal 450g","7730172252237",0,12,0,0,1,0],
+[3,"Fainá 250g","7730172515141",0,18,0,0,1,0],
+[3,"Fainá sin sal 250g","7730172516148",0,18,0,0,1,0],
+[3,"Bridge 140g","7730116460131",0,54,0,0,1,0],
+[3,"Salvaje 140g","7730116460117",0,45,0,0,1,0],
+[3,"Chiquilín Obleas 80g","7730116473100",0,40,0,0,1,0],
+[3,"Playeras Obleas Frutilla 80g","7730116480122",0,40,0,0,1,0],
+[3,"Playeras Obleas Limón 80g","7730116461114",0,40,0,0,1,0],
+[3,"Playeras Obleas Vainilla 80g","7730116463118",0,40,0,0,1,0],
+[3,"Recreo Helado Light Durazno 80g","7730172210138",0,24,0,0,1,0],
+[3,"Recreo Helado Light Dulce de leche 80g","7730172207121",0,24,0,0,1,0],
+[3,"Recreo Helado Light Chocolate 90g","7730172205325",0,24,0,0,1,0],
+[3,"Recreo Helado Light Vainilla 80g","7730172205127",0,24,0,0,1,0],
+[3,"Recreo Helado Light Frutilla 80g","7730172203123",0,24,0,0,1,0],
+[3,"Finitas 315g","7730116275179",0,12,0,0,1,0],
+[3,"Finitas sin sal 300g","7730172275168",0,12,0,0,1,0],
+[3,"Finitas Multicereal 280g","7730116281125",0,14,0,0,1,0],
+[3,"Finitas Salvado 300g","7730116292121",0,12,0,0,1,0],
+[3,"La Celestina Malteadas 350g","7730116234114",0,10,0,0,1,0],
+[3,"Mediodía 350g","7730116248159",0,27,0,0,1,0],
+[3,"Cri-Crac 250g","7730116251135",0,21,0,0,1,0],
+[3,"Cri-Crac 460g","7730116251111",0,12,0,0,1,0],
+[3,"Chiquilín Rellenas 90g","7730116361162",0,48,0,0,1,0],
+[3,"Playeras Rellenas Limón 90g","7730116363104",0,48,0,0,1,0],
+[3,"Playeras Rellenas Frutilla 90g","7730116362107",0,48,0,0,1,0],
+[3,"Bridge Bañadas 100g","7730116551112",0,45,0,0,1,0],
+[3,"Negritos 70g","7730116554144",0,40,0,0,1,0],
+[3,"Cebritas 90g","7730116553147",0,54,0,0,1,0],
+[3,"Anillos 80g","7730116049121",0,54,0,0,1,0],
+[3,"Bañaditas 90g","7730116550122",0,57,0,0,1,0],
+[3,"Galletitas de Miel 200g","7730116111132",0,29,0,0,1,0],
+[3,"Galletitas de Limón 200g","7730116135121",0,29,0,0,1,0],
+[3,"Galletitas de Coco 200g","7730116113136",0,29,0,0,1,0],
+[3,"Mini Miel 100g","7730116111118",0,44,0,0,1,0],
+[3,"Mini Coco 100g","7730116113112",0,44,0,0,1,0],
+[3,"Kukys 250g","7730116305111",0,18,0,0,1,0],
+[0,"Maxi Fruta","7730976822728",0,0,0,25,1,0],
+[0,"Rellenas Play Frutilla","7730303012808",0,0,0,25,1,0],
+[0,"Chala Celeste","7898156610173",0,0,0,75,1,0],
+[0,"Encendedor Bic","070330909229",0,0,0,60,1,0],
+[0,"Nikolo 24g","7802225538480",0,0,0,30,1,0],
+[0,"Red Bull","90162602",0,0,0,100,1,0],
+[0,"Nevada 10","77312891",0,0,0,153,1,0],
+[0,"Refresco Nix Cola","7730289001070",0,0,0,100,1,0],
+[0,"Hojilla transparente","7798121250857",0,0,0,130,1,0],
+[0,"Refresco Sprite 2,25 L","7730197006648",0,0,0,175,1,0],
+[0,"Refresco Coca-Cola","7730197112967",0,0,0,180,1,0]
+];
+    // Ventas de Scanntech por local: [código, artículo, unidades, venta $]. Se reemplazan desde el Excel (inventario/ventas)
+    const INV_VENTAS={"1":{"desde":"01/01/2026","hasta":"29/12/2026","rubros":30,"items":[["77965370","CEREAL MANZANA",37.0,1850.0],["106244","TWISTOS 4Q 40 G",12.0,780.0],["122399","MATUTINA CON GAS 2.5L",90.0,6050.0],["100844","CANARIA 100GR",55.0,1650.0],["103378","CHIICLE SEVEN ATOMIC",69.0,2470.0],["102722","HOJILLA LA OLLA",36.0,1620.0],["2593","LECHE CHOCOLATADA COLET 250ML",130.0,6550.0],["114871","PATRICIA 473",59.0,6910.0],["110323","PLAY TRIPLE",160.0,6970.0],["103832","ALF. SURPRISE",54.0,3240.0],["103230","KAMASUTRA PRESERVATIVO",41.0,2870.0],["100995","TIC TAC NARANJA",23.0,805.0],["100888","PASTILLAS MENTOS MINT 29.70 G",27.0,945.0],["102562","CHALA BLANCANIEVE",233.0,4660.0],["102882","PERSERVAT.ULTRA FINOS PRIME",28.0,5280.0],["105972","BOMBON NESTLE CHARGE 40G",25.0,1080.0],["101375","TROFEU ASADO",34.0,850.0],["105685","MORANGUETE",160.0,1600.0],["102524","MIX DE FRUTAS DELIKET 70G",43.0,1505.0],["103377","CHICLE TOPLINE SEVEN",54.0,1915.0],["100890","MENTOS TUTTI FRUTTI 29,7GR",16.0,560.0],["77982698","SEDAL SHAMPOO",27.0,270.0],["7790895643767","ADES MULTI",40.0,1800.0],["107866","CINTA AISLADORA",4.0,135.0],["100981","TURRON ARCOR MANI 30 GRS",36.0,540.0],["112895","CHOCO. MILKA BLANCO OREO 155G",3.0,885.0],["101794","PRESTOBARBA 3",12.0,1500.0],["115719","ARCOR",1.0,120.0],["102886","PRESERVATIVOS PRIME CORRUGADOS",11.0,2110.0],["106536","ARMIÑO SUAVE 500GR",6.0,768.0],["107330","PILAS DURACELL AAA 6 UN",15.0,925.0],["111969","CAJA ERNEX COMPRIMIDO",4.0,80.0],["106264","TRIPLE BCO P.BALLENA",54.0,2365.0],["114188","CHALA LILIANE PREMIUM",195.0,14625.0],["2368","REF.PASO D.L.TOROS TON.500ML",40.0,3420.0],["113120","TRIPLE NIEVE P.BALLENA",73.0,3225.0],["100834","BATON GAROTO NEGRO 16 GRS",84.0,2520.0],["100989","HUEVO DE PASCUAS KINDER SORPRE",21.0,2310.0],["7790895643743","ADES MANZANA",34.0,1480.0],["109443","PAÑUELOS ELITE 10UN",53.0,1310.0],["104954","ALFAJOR NIEVE 35G",61.0,2080.0],["117394","PEGAMENTO ECCOLE",10.0,2595.0],["101782","PASTILLAS HORTELAS",55.0,1265.0],["100987","BARRA DE CEREAL CEREAL MIX LIG",27.0,1350.0],["122552","MATUTINA PET S/GAS 2.5",37.0,2465.0],["2231","REF.PASO D.L.TOROS POM.500 ML",42.0,3610.0],["100848","YERBA BALDO 1KG",3.0,669.0],["100327","TROFEU PANCETA 40G",27.0,675.0],["103241","TUCS QUESO",11.0,440.0],["77958624","MENTHOPLUS MENTOL",18.0,540.0],["112791","ARMIÑO SUAVE 250GR",6.0,408.0],["7730400003266","SALUS FRUTTE",16.0,1200.0],["105490","PILAS DURACELL 6 UN",30.0,1950.0],["113089","MENTHOPLUS ZERO STRONG",15.0,675.0],["8691720086331","OSO",11.0,385.0],["7730303010996","WAFLE PLAY",5.0,175.0],["100978","GELATINA VIBORITA 30 GRS",3.0,105.0],["115833","ENCENDEDOR RONSON CLEARLITE",1.0,20.0],["107044","PILAS PANASONIC POW.ALC.AAA X2",85.0,3825.0],["119135","MANI CON CHOCOLATE DORI",42.0,1470.0],["113745","MENTITAS 25GRS",64.0,2240.0],["107930","PALETA LHERITIER 45 G",4.0,100.0],["102285","SNACK SALADIX PIZZA 100G",7.0,693.0],["103831","ALF. COCOLATE",53.0,3180.0],["106245","TWISTOS JAMON",16.0,1040.0],["100853","YERBA ARMIÑO COMPUESTA 1 KG",8.0,1959.99],["101273","BLANCO",35.0,1085.0],["90162602","RED BULL",7.0,700.0],["105970","BOMBON NESTLE PRESIGIO 33G",96.0,4300.0],["100889","PASTILLA MENTOS FRUTILLA",22.0,770.0],["113489","CHICLE TOP LINE SEVEN SANDIA 7",36.0,1270.0],["110726","REFRESCO NIX COLA PET.500 ML",48.0,2880.0],["102880","BATON GAROTO BLANCO 16G",50.0,1500.0],["112901","MANI JAPONES MENDORATO",9.0,315.0],["7730381004139","ACF 4",10.0,250.0],["100898","MENTITAS ZERO",14.0,560.0],["102281","PEPAS",15.0,675.0],["7730289001049","NIX LITRO POMELO",24.0,2400.0],["7798094340555","MENTAS",11.0,275.0],["108742","DOCILE",19.0,1045.0],["102864","NAIPES TATÚ",5.0,1165.0],["121742","RINDE DOS MIX FRUTAL",6.0,180.0],["7730303010972","WAFLE PLAY",4.0,140.0],["UNI000008249655","CHICLE TOPLINE SEVEN MENTA",12.0,385.0],["100830","OBLEA BON O BON LECHE 30 GRS",24.0,1025.0],["100838","BALDO 500GS",11.0,1320.0],["102885","PRESERVATIVOS PRIME MEGA",11.0,2065.0],["101373","SNACKS TROFEU X 40 G QUESO",21.0,525.0],["111662","PIEDRAS ZIPPO",11.0,1634.99],["26928","GALL.SALADIX JAMON 100G",4.0,396.0],["100977","TOTI BARRITA DE DULCE LECHE",2.0,24.0],["106699","SANDIAS ACIDAS DOCILE",4.0,225.0],["109140","AFEITADORA BIC COMFORT3 PIEL S",12.0,720.0],["100859","MENTHOPLUS ZERO MENTOL",25.0,1065.0],["77958648","MENTHOPLUS STRONG",37.0,1195.0],["103168","PILAS PANASONIC POW. ALC.AA X2",66.0,2970.0],["7790895643712","ADES",13.0,550.0],["112896","MILKA ALMENDRAS 155GR",5.0,1475.0],["100832","OBLEA ARCOR BONOBON",15.0,600.0],["112384","ARMIÑO COMPUESTA 250GR",5.0,360.0],["102884","PRESERVATIVO PRIME TACHONADOS",7.0,1320.0],["108831","BATON EXTRA MILK GAROTO UND",6.0,180.0],["6570","ALFAJOR P.BALENA SUPRISE 75G",21.0,1260.0],["118144","MOGUL SANDIAEXTREME12/10/50G",21.0,1155.0],["7730924270083","QUESITOS NIKITOS BUBI 38 G",11.0,220.0],["7896451911575","DOCIGOMA GURT",22.0,220.0],["108951","FREEGELLS",13.0,130.0],["112897","MILKA CAST Y CAR 170GR",4.0,1180.0],["102791","KINDER JOY",5.0,550.0],["100996","PASTILLAS TIC TAC MENTA",25.0,870.0],["7790895643729","ADES",4.0,180.0],["108774","AC DOVE SACHET REONSTRUCCIÓN",8.0,120.0],["100841","YERBA SERENA 500",1.0,133.0],["102843","SALADIX SNACKERS QUESO 96G",4.0,220.0],["100285","GALL.SALADIX DUO JAM/QUESO 80G",6.0,594.0],["122926","GALLETITA MARIA",3.0,195.0],["106897","CLUB SOCIAL COMUN POR UNIDAD",2.0,60.0],["100833","ROCKLET 20 GRS",19.0,665.0],["101650","GELATINAS ACIDAS 80G DOCILE",2.0,120.0],["118705","CONTIGO",7.0,175.0],["108198","RUEDITAS PEP",12.0,1080.0],["116556","LADYSOFT",2.0,140.0],["101485","CANARIAS 250",7.0,469.0],["7798186030531","BULL DOG",9.0,225.0],["112898","CHOCOLATE MILKA LECHE 150GR",12.0,3540.0],["106535","YERBA ARMIÑO SUAVE 1 KG",6.0,1320.0],["106175","MARILAN BAUNY",7.0,315.0],["106190","GOMITAS MOGUL OSITOS 30G",9.0,345.0],["7730976822735","MAXI FRUTA NARANJA",27.0,675.0],["105022","GOMITAS MOGUL TIBURONCITOS 30G",9.0,350.0],["101784","PASTILLITAS LA YAPA",11.0,220.0],["101661","GELATINA BESO",3.0,180.0],["107923","SURTIDAS EDRA",4.0,320.0],["7730400003242","SALUS",2.0,145.0],["UNI000000000095","ROCKLETS ARCOR 40 G",10.0,600.0],["108557","SURTIDO DOS EN UNO",5.0,650.0],["105961","TUCS PANCETA",5.0,200.0],["102006","PILA MAXELL MEDIANAS CR2016",1.0,95.0],["103231","TUCS CHURRASCO",8.0,320.0],["102004","PILA MAXELL 2032",6.0,570.0],["101651","GELATINA FIESTA 80G",1.0,60.0],["7790380025016","FULL MANI",7.0,840.0],["101189","PASTILLA MENTHOPLUS DURAZNO",3.0,120.0],["104342","SOLAR MINI",1.0,80.0],["101488","CANARIAS 500GS",7.0,840.0],["100849","CANARIAS 1KG",2.0,454.0],["6972885419427","GELASO",8.0,160.0],["104444","PRIME ANATOMICO",2.0,370.0],["101668","GELATINA BANANA",5.0,300.0],["7790310982426","PAPAS LAYS 95GR",6.0,1050.0],["112301","ADHESIVO LA GOTITA",4.0,360.0],["101801","FLUIDO P/ ENC ZIPPO",6.0,2100.0],["100836","ARMIÑO COMPUESTA 500GR",5.0,675.0],["5163","BARRA CEREAL ARCOR MIX 23G",3.0,150.0],["101649","GOMITAS DOCILE",1.0,60.0],["103571","LADYSOFT NOCTURNA",2.0,290.0],["7622201818715","CHOCO FRUTILLA",1.0,200.0],["102844","SALADIX SNACKERS ORIGINAL 96G",3.0,165.0],["6952689014110","HOJILLAS MOON",2.0,150.0],["100855","MENTHOPLUS ZERO CEREZA",20.0,875.0],["112291","CAFE BRACAFÉ INDIVIDUAL SABOR",1.0,40.0],["100837","ARMIÑO CLASICA 500",4.0,512.0],["7896412760426","BROKITAS FRUTIILLA",3.0,90.0],["101647","GELATINES CULEBRITAS 80G",1.0,60.0],["7790895643750","ADES NARANJA",1.0,40.0],["111334","COFLER ALM 55G",2.0,240.0],["7622201818739","TRES SUEÑOS",1.0,200.0],["119847","RINDE DOS LIMON",1.0,30.0],["103258","GSLLETAS TUCS ORIGINAL",0.0,0.0],["104133","LION KING",1.0,90.0],["4433","REF.COCA COLA PET.600ML",333.0,26644.0],["100228","REF.COCA COLA 250ML",547.0,21868.0],["100184","AGUA SALUS C/GAS DESC.2.25LT",48.0,3740.0],["22899","REF.COCA COLA PET.2.25LT",128.0,23039.99],["106170","AGUA SALUS S/G 600ML",112.0,7280.0],["105361","SPRITE 250ML",54.0,2160.0],["102788","REF.SPRITE PET.600 ML",48.0,3840.0],["107804","FANTA NARANJA 2.259 CC",15.0,2499.0],["122661","LATA CERVEZA SKOLL 500ML",139.0,9725.0],["106169","AGUA SALUS C/G 600ML",136.0,8839.99],["110718","REF.NIX COLA PET.1LT",29.0,2900.0],["110716","REF.NIX POMELO PET.500ML",28.0,1680.0],["107547","AGUA SAB.SALUS S/G NJA.600ML",13.0,975.0],["115429","REF.SPRITE 2.25 LT",22.0,3740.0],["106983","AGUA SAB.SALUS CERO 600ML",5.0,375.0],["104902","AGUA SALUS S/GAS DESC.2.25LT",18.0,1360.0],["100172","REF.PASO DE LOS TOROS POM.2.5L",3.0,545.0],["107705","AGUA SAB.SALUS S/G MANZ.600ML",7.0,525.0],["100168","REF.PASO D.L.TOROS TONICA 1.5L",1.0,180.0],["70847022015","MONSTER",2.0,250.0],["2390","REF.PASO D.L.TOROS LIGHT 500ML",1.0,85.0],["7898156610173","CHALA CELESTE",384.0,28800.0],["115298","SERTAL",8.0,210.0],["7792153000312","PEKELINO",8.0,585.0],["103667","SLIME",2.0,240.0],["116111","FREEGELLS",470.0,4700.0],["121428","PASTILLAS FREEGELLS PLAY CAFE",84.0,840.0],["102678","SCHWEPPES 250 CC TONICA",34.0,1360.0],["114765","YERBA ARMIÑO SUAVE 100G",23.0,805.0],["116866","BELDENT",510.0,17850.0],["118540","AGUA SALUS 1 LT",13.0,975.0],["113257","PAPAS LAY´S CLASICA 17 GRS",27.0,1215.0],["110000","CEBADOR PICO 3 FUNCIONES",18.0,4770.0],["117523","BELDENT MENTOL",49.0,1715.0],["103346","PAPEL ATALA",37.0,1665.0],["108577","MARILAN FRUTILLA",6.0,150.0],["116882","ENCENDEDOR RONSON TRASPARENTE",5.0,150.0],["113104","ALFAJOR PUNTA BALLENA CHOCOLAT",107.0,3580.0],["104722","MAXI FRUTA DURAZNO",20.0,500.0],["113752","YERBA CANARIAS SERENA 100G",17.0,544.0],["117511","CHOCO CON MANI 35G",6.0,390.0],["107783","FANTA NARANJA 250ML NUEVO",64.0,2560.0],["118492","NIX GUARANA 500ML",19.0,1140.0],["105008","ACOND SEDAL SACHET",10.0,100.0],["116949","MOON SLIM",1.0,200.0],["101165","CARIBE",17.0,765.0],["119210","CARGADOR",1.0,250.0],["101957","ALFAJOR CHICHE",26.0,650.0],["113609","VISTA 10 / TARJETA",16.0,2368.0],["106186","MARILAN DE LIMON 140G",9.0,405.0],["106800","WAFLE MY BIT FRUTILLA 80G",13.0,390.0],["107477","LADYSOFT PROT. RESPIRABLE X15",3.0,225.0],["117030","FREEGELLS",48.0,480.0],["101516","DORITO QUESO 90",1.0,170.0],["101524","SALADIX JAMON 40G",4.0,140.0],["102634","FULL MANI RELL PASTA DE MANI",4.0,240.0],["103268","GIFT CONVERTIBLE / TARJETA",14.0,1400.0],["116332","FREEGELLS EUCALIPTO MENTOL",99.0,990.0],["104870","MAXI FRUTA MANZANA",100.0,2500.0],["117911","BELDENT MENTA",70.0,2450.0],["108014","CERVEZA SKOL LATA 473CC",316.0,19040.0],["104721","MAXI FRUTA MULTIFRUTA",120.0,3000.0],["120508","HOJILLA JOB",48.0,2160.0],["113935","TIC TAC MIX DE FRUTAS",46.0,1610.0],["114764","YERBA ARMIÑO CLASICA 100G",11.0,385.0],["116891","PASTILLAS7891151039635",27.0,270.0],["115830","DOLEX 500",11.0,150.0],["114766","YERBA ARMIÑO COMPUESTA 100G",34.0,1190.0],["115487","GOMA EUCALIPTO 20 G",24.0,240.0],["107374","GIFT / TARJETA",114.0,11400.0],["115080","GALLETITAS FOMITOS",43.0,1075.0],["118097","TWISTOS JAMÓN IBÉRICO 95G",8.0,1160.0],["106776","WAFLES MY BIT",20.0,600.0],["118039","CELULOSAS 78MM",1.0,80.0],["107396","NIAGARA 20 / TARJETA",3.0,822.0],["101220","CEREAL",4.0,80.0],["106172","MARILAN CHOCOLATE 140G",6.0,270.0],["107233","FREEGELSMIEL MENTOL",31.0,310.0],["106778","WAFLE MY BIT 80G DDL",4.0,120.0],["101431","MANELA DONUT DARK",3.0,75.0],["107409","PACIFICO 20 / TARJETA",7.0,1918.0],["103334","TWISTER MARSHMALLOWS",4.0,60.0],["115274","MONSTER LATA 473ML",63.0,7825.0],["115169","TOPLINE SEVEN X-PLOSIVE",42.0,1470.0],["108757","FREEGELLS PASTILLAS",5.0,50.0],["114255","GRAPPA MIEL SERRANA 200ML",31.0,2790.0],["107937","COCA COLA ZERO 250ML",52.0,2080.0],["115856","REF.SCHWEPPES POM.S/A 250ML",30.0,1200.0],["116887","CHALA ROSADA",52.0,3120.0],["107041","GATORADE COLOR BLUE 500ML",18.0,1185.0],["107715","BULLDOG MANDARINA UVA",18.0,450.0],["107932","PEP`S PIZZA 35GS",9.0,405.0],["107981","REFRESCO COCA ZERO",51.0,4080.0],["107562","CHICLE TOPLINE BUBBLE 14G",12.0,420.0],["108118","FANTA NARANJA 500ML NUEVA",51.0,4090.0],["121502","HOJILLAS MOON SABOR - MANZANA",1.0,60.0],["108059","NEO RELLENAS 130G VAINILLA",3.0,120.0],["108062","PEPAS",12.0,900.0],["109198","PILAS PANASONIC 4U",10.0,250.0],["101374","FREEGELLS",2.0,20.0],["101433","DONUT EVERY DAY",3.0,75.0],["100190","MILKA LEGER ALMENDRAS 50G",4.0,560.0],["118852","MONSTER",20.0,2464.99],["117896","MOGUL",15.0,780.0],["101416","NIKOLO 24G",88.0,2635.0],["118413","FARM.WEB-C CALIENTE (30)",14.0,560.0],["116718","CHEETOS 23GR",7.0,455.0],["116125","PASTILAS FREEGELLS",33.0,330.0],["108330","DORITOS QUESO 28G",4.0,260.0],["106081","VIT.C",33.0,330.0],["101810","MENTITAS LACASA 30GR",11.0,275.0],["107120","GATORADE MANZANA 500CC",5.0,330.0],["108259","MANI SALADO AMINDUS",22.0,770.0],["117252","OJILLAS716165177357",3.0,210.0],["107595","COOKIES MARILAN CHOCO",2.0,60.0],["107201","HOJILLAS ACD",4.0,120.0],["108402","ALFAJOR ILIKE NEGRO",13.0,585.0],["106476","FREEGELLS",9.0,90.0],["115166","TOPLINE SEVEN X-BOMBS",42.0,1470.0],["116607","FREE FRU/CHOCO",13.0,130.0],["102622","ALFAJOR TRIPLE FANTOCHE",4.0,280.0],["103152","MERHEJE PINZA X 12UND",1.0,15.0],["115961","BROKITAS CHOCOLATE",11.0,330.0],["116899","TOP LINE",54.0,1915.0],["120663","WHISKY MAC PAY CLAIC 190ML",9.0,1305.0],["112087","GALLETAS MARIA VITORIA 100 GRS",7.0,210.0],["118550","AGUA",20.0,1500.0],["109051","HUEVO PASCUA KINDER 20G",12.0,1320.0],["101472","DORITOS QUESO 28G",12.0,780.0],["108127","PALI CHIPS 30G",7.0,315.0],["115343","MILKA CAST CARAM 4DSX21UNX55G",3.0,420.0],["108047","MANIX 50 GRS",12.0,540.0],["108760","TIC TAC FRUTILLA Y CREMA",15.0,525.0],["107092","GATORADE NARANJA 500ML",9.0,540.0],["109402","GAS ENCENDEDOR",1.0,120.0],["101643","DOCILE MORITAS",4.0,240.0],["105619","SOPA D LETRA",0.0,0.0],["107656","CABLE HONGXUAN TIPO C",2.0,200.0],["101525","SALADIX CALABRESA 40G",3.0,105.0],["107405","INAMORA 20 / TARJETA",8.0,2192.0],["107417","CORONADO 14 / TARJETA",3.0,609.0],["110324","ALFAJOR P.BALLENA IMPACTO 30 G",26.0,650.0],["118410","CEPITA FRESH NARANJA 250ML",30.0,1200.0],["116802","WAFFLE BROKITAS LIMON",7.0,210.0],["106783","WAFLE MY BIT CHOCOLATE 80G",19.0,570.0],["106558","PASTILLA F MORANGO",46.0,460.0],["106955","CLUB SOCIAL JAMON POR UNIDAD",4.0,120.0],["109039","AGUA SABORIZADA SALUS POMELO S",11.0,815.0],["101537","PILA CR2032",5.0,300.0],["102801","RELLENAS PLAY FRUTILLA 74G",5.0,125.0],["115916","CEREAL MIX YOGHURT FRUTILA 26G",7.0,350.0],["114865","VINO ROSES TINTO DE MESA 1L",9.0,1760.0],["105721","GALL. RELL BISCOBOM CHOCO FRUT",10.0,250.0],["107415","NEVADA 14 / TARJETA",15.0,3045.0],["101275","ALFAJOR PUNTA DEL ESTE",41.0,1275.0],["101389","CHOCOLATE",5.0,200.0],["101219","BARRA CEREAL MONTEV. CERE 25G",4.0,80.0],["101419","OSO DISTRIGOL",4.0,140.0],["108408","ATREVIDOS CHCO BLANCO 90G",16.0,560.0],["104089","PASTILLAS UP TNT",30.0,600.0],["106289","FREEGELLS DE UVA",10.0,100.0],["115081","GALLETITAS FOMITOS",24.0,600.0],["117783","PORTEÑITA 139GRS",20.0,1060.0],["113205","VISTA 20 / TARJETA",6.0,1644.0],["106174","MARILAN FRUTILLA",8.0,360.0],["103589","MANTECOL 41 G",6.0,360.0],["116040","PASTILLAS MENTHOPLUS MENTOL",13.0,395.0],["107661","PIMBA CHEDDAR",14.0,350.0],["101207","OSITO MANELA CHOCO",28.0,840.0],["105521","MANTECOL 64G",13.0,975.0],["108405","ALFAJOR ILIKE BLANCO",13.0,585.0],["121410","CADBURY YOGURT FRUTILLA 162 GR",1.0,340.0],["116689","FILTROS DARK HORSE SLIM 120 UN",2.0,250.0],["100821","SALUS FRUTTÉ ARAN/LIM 600ML",9.0,675.0],["116646","MOGUL EXTREME 50G",12.0,660.0],["101412","20",16.0,400.0],["115783","YERBA MATE CONTIGO 500 GRS",4.0,471.99],["108938","CHOCO AVELLANA COFLER 140GR",0.0,0.0],["104423","PILA BATTERY LITHIUM",4.0,240.0],["121467","FREEGELLS VIT.C",30.0,300.0],["116427","MONSTER ENERGY ULTRA",14.0,1725.0],["108752","OSITO BEARS CRAVINGZ VAINILLA",1.0,30.0],["111158","GOMA TUBO GOMUTCHO 10 UNI",27.0,270.0],["107407","BM 20 / TARJETA",14.0,3836.0],["105380","RING POP FRAMBUESA",18.0,600.0],["117865","PILA TANQUIU",6.0,360.0],["108515","POWER CANDY BOTELLA",3.0,60.0],["101221","POWERADE 600ML MOUNTAIN BLAST",3.0,180.0],["115128","GOMITAS DOCIGOMAS 10U FRUTAS",31.0,310.0],["109003","DIARIO EL PAIS JUEVES",2.0,180.0],["104447","PRESERVATIVOS PRIME ZERO",8.0,1480.0],["114867","VINO ROSES ROSADO DCE.1LT",5.0,985.0],["102638","CARGADOR IHPONE 3.1A",1.0,150.0],["105203","CERVEZA CORONA EXTRA 335ML",2.0,180.0],["110122","NOVEMINA FUERTE X 10",22.0,264.0],["112188","HOJILLA RAW CLASSIC KING SIZE",5.0,440.0],["107651","CABLE MICRO",2.0,200.0],["116960","HOJILLAS MOON 1 1/4 C/TIPS",3.0,270.0],["102169","K",2.0,90.0],["114962","CHOCOLATE MILKA LECHE 55G",7.0,980.0],["114866","VINO ROSES ROSADO DE MESA 1L",2.0,390.0],["108196","HALLS MENTA",0.0,0.0],["103520","PILAS PANASONIC CR2032",3.0,285.0],["101344","BATERIA 2025",2.0,120.0],["107917","SALUS FRUTTE MANGO/NAR 600 ML",4.0,300.0],["113255","SNACKS 3D MEGATUBE BARBACOA 30",1.0,65.0],["116091","PASTILLAS BULL DOG 30 GR",11.0,275.0],["121476","HOJILLAS MOON X50",6.0,270.0],["108301","DORITOS QUESO 92G (2025)",2.0,350.0],["106623","MONSTER",3.0,360.0],["115133","AGUA SALUS CON GAS 2.5 LT",4.0,340.0],["107472","GALLETAS TURIMAR SURTIDA 350GR",2.0,220.0],["107371","PASTILLAS AZEDINHO UVA",20.0,200.0],["107590","PILA POWERCELL 23A",1.0,90.0],["105850","NOTA DE PEDIDO",1.0,30.0],["106453","LAYS CLASICAS 30G",15.0,975.0],["111675","HUEVO KINDER SORPRESA KATOONS",3.0,310.0],["105112","HOJILLAS ZEN",5.0,390.0],["108267","PIMBA JAMON",5.0,125.0],["113465","SNACKS 3D MEGA BARBAQUE 88 GRS",2.0,340.0],["115321","DOCILE FRUTAS",15.0,150.0],["101527","SALADIX 40G",6.0,210.0],["117526","AURICULAR K 38",2.0,400.0],["118048","HOJILLAS MOON SABOR - MENTA",1.0,60.0],["106033","GALL. RELL BISCOBOM BRIGADEIRO",4.0,100.0],["103320","DORITOS QUESO 150GX14 UY",1.0,245.0],["115398","PEPAS MEMBRILLO 350GR PEKELINO",2.0,150.0],["109457","AFEITADORA BIC COMFORT 3 PIEL",15.0,900.0],["122415","GOMITAS",5.0,50.0],["114368","ACD FILTROS X100",1.0,150.0],["106433","WAFFLE MY BIT 100GR CHOCOLATE",2.0,50.0],["7840118213779","JABON IO MANGO",1.0,30.0],["108094","CORONA",4.0,360.0],["105070","MARCADOR PERMANENTE NEGRO",5.0,200.0],["107711","PACOQUITO",17.0,170.0],["102867","MINI OREO 50 G",2.0,120.0],["108483","GERMANI BUTTER CRACKER 345GS",2.0,140.0],["108426","SHAMP DOVE SACHET 10ML",13.0,195.0],["113258","SNACK 3 D´S MEGAFONO BARBACOA",6.0,269.99],["120514","MOGUL EUCAL 50G",3.0,155.0],["108004","SOPA DE LETRAS",1.0,190.0],["101343","PILA",1.0,60.0],["101555","CELULOSA KING",1.0,100.0],["107578","CHALA",2.0,120.0],["101901","BATERIA 2016",2.0,120.0],["108959","PILA 9 VOLT ALK VINIC",1.0,150.0],["108986","GERMANI AGUA Y SAL",2.0,140.0],["104164","GALLETITAS OREO REGULAR 118GR",2.0,230.0],["116838","RAW BLACK 1 1/4",2.0,299.99],["105784","RAW BLACK C/TIPS 1 1/4",2.0,380.0],["116925","PILA 1131",2.0,80.0],["101543","FILTRO CBD 6MM",4.0,600.0],["107350","OSO MANELA CHOCOLATE",3.0,105.0],["101702","ART OFFICE RECIBO COMERCIAL CH",2.0,70.0],["107871","CABLE USB TREQA IPHONE",2.0,550.0],["118099","TWISTOS 95 GRAMOS",8.0,1160.0],["100076","MENTITAS CHERRY",5.0,125.0],["117899","CAPPUCCINO SAINT",4.0,240.0],["117453","GALL. ISABELA 300G SURTIDAS",4.0,260.0],["100883","HALLS FREE MENTA",5.0,200.0],["118027","ACD FILTROS MENTA 120 UN",1.0,120.0],["118516","HOJILLAS MOON SABOR - BANANA",1.0,60.0],["101535","GOMA DE PAN",1.0,25.0],["106944","141768 CARGADOR CARGA RAPIDA I",2.0,500.0],["101274","TAB ARCOR AMENDOIM 80G",1.0,120.0],["118294","SALÑUS FRUTTE CERO MANZANA VER",1.0,75.0],["107401","ALASKA 20 / TARJETA",1.0,274.0],["108101","PALI CHIPS 70",1.0,90.0],["108130","CARGADOR YUNNA",2.0,500.0],["117226","HURVOS LITTLE FARM CHOCOLATE",5.0,175.0],["122792","PILA",3.0,120.0],["101602","RELLENAS CHOCOLATE 74GR",1.0,45.0],["107393","ALASKA 10 / TARJETA",1.0,148.0],["116953","MOON CORTAS",3.0,210.0],["107868","DORIXINA",10.0,155.0],["102794","PLAY RELLENA CHOCOLATE 74GRS",5.0,125.0],["117296","CANUDINHO",4.0,60.0],["114116","CAFE SAINT 1.7 GRS",3.0,15.0],["106901","RINDE DOS FRUTILLA",1.0,30.0],["115197","GALLETITAS FOMITOS",2.0,50.0],["100370","CABLE TIPO C- TIPO C 1M",1.0,225.0],["116957","MOON",3.0,360.0],["107717","BULLDOG SANDIA MANZANA",2.0,50.0],["107877","CABLE USB TREQA C - C",1.0,275.0],["113578","PRIME SKYN SENSACION NATURAL",4.0,845.0],["105167","PUSH POP MINIONS",2.0,110.0],["120882","COFLER BLANCO C/CHOCOLINA 140G",2.0,400.0],["104476","CRUZADAS",3.0,210.0],["105911","RELLENAS FRUTILLA MY BIET",2.0,50.0],["108971","ZIPO RAW",1.0,295.0],["100765","CAPPUCCINO NESCAFE",0.0,0.0],["101345","PILA RELOJ X UNIDAD AG4",3.0,120.0],["122851","SALUS FRUTTE CERO FRUT TRO 600",2.0,145.0],["116962","HOJILLAS MOON SABOR - FRUTILLA",1.0,60.0],["101578","PILA 2032",1.0,80.0],["116257","GALL SURTIDAS GERMANI 400G",1.0,75.0],["100018","WAFLE MARILAN LIMÓN 70G",0.0,0.0],["117177","CHOCOLATE SHOT 170G",3.0,615.0],["118868","VINO FAISAN TINTO TETRA 1L",1.0,175.0],["118245","FILTROS DARK HORSE 8 MM 100 UN",2.0,250.0],["102341","COFLER BLOCK",2.0,269.99],["103171","PILA 2032",1.0,60.0],["107893","CABLE USB TREQA 3 EN 1",1.0,220.0],["115452","BATERIA 9V",2.0,180.0],["105628","TROFEU PIMIENTA 40G",1.0,25.0],["108874","WAFLE MARILAN CHOCOLATE 70G",1.0,25.0],["107112","PILA RELOJ",2.0,80.0],["104455","HUEVITO FUNKY",1.0,55.0],["111919","CAFE AGUILA",2.0,8.0],["115873","MENTHO PLUS CHERRY",2.0,65.0],["116015","MOON",1.0,100.0],["108975","GOMA VINILICA TEORIA+ 100G",1.0,45.0],["116090","PASTILLAS BULL DOG TUTTI FRUTI",1.0,25.0],["103174","PILA L521",0.0,0.0],["108273","PALHEIROS",1.0,249.99],["100842","YERBA CANARIAS SERENA 250 GRS",1.0,73.0],["101037","ENCENDEDOR BIC",99.0,5940.0],["101018","CORONADO 20 / TARJETA",107.0,28141.0],["101031","CERRITO / TARJETA",30.0,5580.0],["101007","OCEAN 10 / TARJETA",27.0,3834.0],["107377","BM 10 / TARJETA",27.0,3996.0],["101005","CORONADO 10 / TARJETA",105.0,14910.0],["109101","PLIDEX X20",19.0,342.0],["101022","OCEAN 20 / TARJETA",18.0,4734.0],["5011","NEVADA 10 / TARJETA",8.0,1147.0],["101032","PERUANO / TARJETA",10.0,1860.0],["107382","INAMORA 10 / TARJETA",19.0,2812.0],["101006","CALIFORNIA 10 / TARJETA",0.0,-0.01],["107384","PACIFICO 10 / TARJETA",4.0,592.0],["101023","NEVADA 20 / TARJETA",12.0,3156.0],["107386","NIAGARA 10 / TARJETA",3.0,444.0],["101004","51 2 X 100 / TARJETA",15.0,1650.0],["101001","FIESTA 20 / TARJETA",1.0,263.0],["101016","CALIFORNIA 20 / TARJETA",4.0,1052.0],["101019","MARLBORO 20 / TARJETA",1.0,263.0],["112249","FIESTA 10 / TARJETA",1.0,148.0],["101341","PERIFAR MIGRA X1",34.0,1122.0],["101278","PERIFAR 400 X 8 COMPRIMIDOS",28.0,420.0],["101089","PEGAMENTO LA GOTITA POXIPOL",10.0,900.0],["5065","HOJILLAS JOB LIBRO 231",11.0,715.0],["101280","PERIFAR FLEX 1 U",23.0,621.0],["101093","PEGAMENTO UHU UNIVERSAL 33ML",1.0,175.0],["101282","PERIFAR 600",14.0,280.0],["101283","PERIFAR GRIP 1 U",13.0,351.0],["101281","ESPASMO PERIFAR X 8 COMPRIMID",2.0,90.0],["101279","PERIFAR CAFEINA",6.0,120.0],["206249","PERIFAR FEM 8 X 400MG",2.0,50.0],["101152","PILA PARA ALARMA 12 V",1.0,225.0],["100918","AFEITADORA BIC SENSITIVE AMARI",8.0,210.0],["105180","PRESERVATIVOOS PRIME LUBRICADO",4.0,740.0],["103322","TUCS PIZZA",5.0,200.0]]},"2":{"desde":"01/01/2026","hasta":"29/12/2026","rubros":30,"items":[["122399","MATUTINA CON GAS 2.5L",48.0,3366.0],["2593","LECHE CHOCOLATADA COLET 250ML",56.0,2830.0],["114871","PATRICIA 473",27.0,2970.0],["110323","PLAY TRIPLE",145.0,5835.0],["103832","ALF. SURPRISE",29.0,1595.0],["109443","PAÑUELOS ELITE 10UN",43.0,1025.0],["100261","ALFAJOR BONOBON TRIPLE 60G",13.0,780.0],["100888","PASTILLAS MENTOS MINT 29.70 G",36.0,1260.0],["102562","CHALA BLANCANIEVE",207.0,4140.0],["113745","MENTITAS 25GRS",36.0,1260.0],["102882","PERSERVAT.ULTRA FINOS PRIME",47.0,8340.0],["117394","PEGAMENTO ECCOLE",4.0,895.0],["101782","PASTILLAS HORTELAS",39.0,795.0],["113489","CHICLE TOP LINE SEVEN SANDIA 7",27.0,950.0],["110726","REFRESCO NIX COLA PET.500 ML",25.0,1330.0],["102880","BATON GAROTO BLANCO 16G",33.0,924.0],["7790895643767","ADES MULTI",24.0,1080.0],["100832","OBLEA ARCOR BONOBON",25.0,875.0],["7790895643729","ADES",12.0,540.0],["90162602","RED BULL",23.0,2300.0],["300397","ALFAJOR MILKA D.DE L.70G 3UN",2.0,130.0],["121802","CHEETOS 95G",3.0,465.0],["106264","TRIPLE BCO P.BALLENA",32.0,1310.0],["106244","TWISTOS 4Q 40 G",14.0,910.0],["108198","RUEDITAS PEP",36.0,3064.99],["114188","CHALA LILIANE PREMIUM",176.0,13199.99],["103378","CHIICLE SEVEN ATOMIC",67.0,2380.0],["100989","HUEVO DE PASCUAS KINDER SORPRE",27.0,2970.0],["103168","PILAS PANASONIC POW. ALC.AA X2",52.0,2340.0],["100838","BALDO 500GS",16.0,2025.0],["118144","MOGUL SANDIAEXTREME12/10/50G",21.0,1050.0],["112301","ADHESIVO LA GOTITA",2.0,180.0],["100981","TURRON ARCOR MANI 30 GRS",24.0,360.0],["100898","MENTITAS ZERO",21.0,900.0],["102281","PEPAS",16.0,640.0],["100848","YERBA BALDO 1KG",5.0,1115.0],["7730289001049","NIX LITRO POMELO",14.0,1290.0],["7730976822735","MAXI FRUTA NARANJA",29.0,725.0],["100996","PASTILLAS TIC TAC MENTA",5.0,150.0],["100844","CANARIA 100GR",45.0,1370.0],["102722","HOJILLA LA OLLA",46.0,2070.0],["77958648","MENTHOPLUS STRONG",18.0,500.0],["107044","PILAS PANASONIC POW.ALC.AAA X2",60.0,2700.0],["100834","BATON GAROTO NEGRO 16 GRS",66.0,1904.0],["106253","ARMIÑO CLASICA 1 KILO",3.0,660.0],["103377","CHICLE TOPLINE SEVEN",14.0,495.0],["7896412760426","BROKITAS FRUTIILLA",15.0,450.0],["7790895643750","ADES NARANJA",12.0,540.0],["7622201807405","ALMENDRAS",3.0,420.0],["107866","CINTA AISLADORA",10.0,450.0],["107556","NIX COLA 275ML",16.0,560.0],["103017","DORITOS PIZZA 25GR",2.0,120.0],["2368","REF.PASO D.L.TOROS TON.500ML",24.0,2049.99],["7790895643712","ADES",6.0,270.0],["6570","ALFAJOR P.BALENA SUPRISE 75G",12.0,660.0],["109703","CONITO ARTE DULCE DULCE LECHE",86.0,6760.0],["UNI000000000095","ROCKLETS ARCOR 40 G",12.0,720.0],["112898","CHOCOLATE MILKA LECHE 150GR",7.0,1469.99],["100243","SNACKS QUESOROS BUBY 100G",16.0,970.0],["102884","PRESERVATIVO PRIME TACHONADOS",9.0,1625.0],["108774","AC DOVE SACHET REONSTRUCCIÓN",11.0,165.0],["108736","MANI TIPO JAPONES MANIX 90G",3.0,264.0],["103076","HOGAREÑAS SALVADO",1.0,95.0],["101489","9 DE ORO",19.0,665.0],["113120","TRIPLE NIEVE P.BALLENA",22.0,880.0],["112896","MILKA ALMENDRAS 155GR",7.0,1470.0],["100274","ALFAJOR MILKA TRIPLE MOUSSE",9.0,570.0],["111334","COFLER ALM 55G",0.0,0.0],["7790895643743","ADES MANZANA",15.0,675.0],["100889","PASTILLA MENTOS FRUTILLA",22.0,770.0],["7790310982426","PAPAS LAYS 95GR",26.0,5220.0],["100321","GALL.LULU CHANTILLY 115G",8.0,680.0],["122552","MATUTINA PET S/GAS 2.5",12.0,864.0],["100304","GALLETAS HOGAREÑAS C/SES.167G",2.0,180.0],["112897","MILKA CAST Y CAR 170GR",5.0,1065.0],["100320","GALL.LULU CHOCOLATE 115G",8.0,680.0],["108682","COLET 250",10.0,515.0],["103027","LIMONADA SALUS CLASICA CERO 1",3.0,390.0],["101784","PASTILLITAS LA YAPA",24.0,480.0],["2231","REF.PASO D.L.TOROS POM.500 ML",37.0,3165.0],["104337","SALVAJE",7.0,1015.0],["101595","SUSPIRO LULU115G",6.0,510.0],["118080","CAPUCCINO MOKATE GOLD 12.5CLAS",3.0,60.0],["8691720086331","OSO",8.0,280.0],["109140","AFEITADORA BIC COMFORT3 PIEL S",29.0,1835.0],["103230","KAMASUTRA PRESERVATIVO",50.0,3560.0],["103831","ALF. COCOLATE",22.0,1215.0],["106245","TWISTOS JAMON",31.0,2000.0],["108989","YERBA CANARIAS SUAVE KG",8.0,1680.0],["7622201818715","CHOCO FRUTILLA",3.0,420.0],["101273","BLANCO",12.0,360.0],["105968","CHOCOLATE AGUILA SEMIAMAR.100G",1.0,190.0],["118705","CONTIGO",14.0,350.0],["101375","TROFEU ASADO",2.0,60.0],["6952689014110","HOJILLAS MOON",4.0,300.0],["102886","PRESERVATIVOS PRIME CORRUGADOS",11.0,1985.0],["100977","TOTI BARRITA DE DULCE LECHE",17.0,204.0],["7798186030531","BULL DOG",2.0,50.0],["103088","SALUS LIMONADA MENTA 600ML",1.0,75.0],["100262","ALFAJOR BONOBON BLANCO",1.0,40.0],["100891","PASTILLAS MENTOS FRUIT 29.7",17.0,595.0],["100280","ALFAJOR PEPITOS TRIPLE 57G",8.0,540.0],["102885","PRESERVATIVOS PRIME MEGA",7.0,1270.0],["100890","MENTOS TUTTI FRUTTI 29,7GR",10.0,350.0],["103446","TUCS SABOR SALAME 100GR",2.0,80.0],["103020","DORITOS PIZZA 82GR",2.0,350.0],["100863","PASTILLAS ICEKISS EXTRA FUERTE",2.0,20.0],["105685","MORANGUETE",51.0,510.0],["100830","OBLEA BON O BON LECHE 30 GRS",24.0,840.0],["112895","CHOCO. MILKA BLANCO OREO 155G",7.0,1470.0],["100836","ARMIÑO COMPUESTA 500GR",5.0,660.0],["123099","ECN. BIC SLIM",3.0,105.0],["7730400003266","SALUS FRUTTE",5.0,350.0],["105961","TUCS PANCETA",3.0,110.0],["103571","LADYSOFT NOCTURNA",2.0,240.0],["104381","GALL.FAMOSA AL AGUA 420G",1.0,180.0],["103819","MENTOS MAGIC",2.0,70.0],["26874","GALL.SALADIX CALABRESA 100G",1.0,85.0],["100783","CANARIAS SUAVE 500 G",6.0,720.0],["100324","GALL.LIA SURTIDAS 400 GRS",8.0,1070.0],["106734","COOKIES",4.0,120.0],["102864","NAIPES TATÚ",5.0,1145.0],["100322","GALL.LULU FRUTILLA 115G",2.0,170.0],["100982","GELATINAS ARCOR ROLLO MOGUL F",9.0,270.0],["101488","CANARIAS 500GS",10.0,1200.0],["100325","GALL.DIVERSION S/M400G",19.0,2785.0],["108557","SURTIDO DOS EN UNO",14.0,1820.0],["107930","PALETA LHERITIER 45 G",1.0,25.0],["77982698","SEDAL SHAMPOO",3.0,45.0],["102285","SNACK SALADIX PIZZA 100G",3.0,255.0],["106536","ARMIÑO SUAVE 500GR",2.0,260.0],["115877","CHICLES MENTOS 56G. BOTE",5.0,1017.0],["116556","LADYSOFT",11.0,735.0],["105134","GALL.9 DE ORO AGRIDULCE 200G",12.0,780.0],["104162","PAPAS",1.0,175.0],["108831","BATON EXTRA MILK GAROTO UND",7.0,208.0],["116835","CHICLES MENTOS PURE FRESH",6.0,1194.0],["7730400003242","SALUS",3.0,215.0],["103287","ALF.MILKA EXT.DDL BCO 70G",1.0,65.0],["103304","ALF.MILKA EXTRA DDL CHOC.70G",4.0,290.0],["102636","WAFFLE SENSACION",2.0,300.0],["100849","CANARIAS 1KG",2.0,454.0],["106473","FREEGELLS GUM",12.0,190.0],["103231","TUCS CHURRASCO",3.0,105.0],["101156","HELADO KOPA CHOCOLATE 190CC",2.0,180.0],["103344","ALFAJOR DUBAI CHOCOLATE",3.0,270.0],["101801","FLUIDO P/ ENC ZIPPO",2.0,670.0],["108558","SILICONA",0.0,0.0],["107330","PILAS DURACELL AAA 6 UN",33.0,1815.0],["118718","GALLETAS OREO 117GR GOLDEN",1.0,80.0],["103241","TUCS QUESO",1.0,35.0],["7730400003303","SALUS",4.0,480.0],["101485","CANARIAS 250",1.0,65.0],["103113","GALL. AVENA Y CHIPS 300G",1.0,135.0],["7793147570606","CERVEZA LATA 710 SCHNEIDER",5.0,500.0],["101373","SNACKS TROFEU X 40 G QUESO",2.0,60.0],["117639","HORTELA STRONG",5.0,100.0],["105490","PILAS DURACELL 6 UN",4.0,220.0],["108776","JUGO MAXI FRUTA TROPICAL 1L",1.0,70.0],["100995","TIC TAC NARANJA",8.0,240.0],["7790040126794","HOGAREÑAS MIX CEREAL",1.0,90.0],["108312","COCA SIN AZUCAR",1.0,170.0],["106535","YERBA ARMIÑO SUAVE 1 KG",1.0,197.0],["109132","PILAS DURACELL ALCALINA AA 1 U",4.0,260.0],["103392","AMANSALOCO DUMPLING HX1918",1.0,150.0],["102590","YERBA MATE MANSA 80G",0.0,0.0],["111662","PIEDRAS ZIPPO",1.0,180.0],["121447","AGUA SALUS 1,5L ANANA CERO",2.0,260.0],["7622201818739","TRES SUEÑOS",4.0,560.0],["106132","JUGO MAXI FRUTA 1 LITRO",1.0,70.0],["106897","CLUB SOCIAL COMUN POR UNIDAD",3.0,90.0],["100841","YERBA SERENA 500",1.0,133.0],["100987","BARRA DE CEREAL CEREAL MIX LIG",1.0,50.0],["100837","ARMIÑO CLASICA 500",1.0,128.0],["117410","CHICLES MENTOS UP2U",1.0,175.0],["102868","ALFAJOR DUBAI P. BALL",1.0,90.0],["5163","BARRA CEREAL ARCOR MIX 23G",4.0,200.0],["26928","GALL.SALADIX JAMON 100G",1.0,85.0],["102791","KINDER JOY",1.0,115.0],["103211","PILAS",4.0,120.0],["100853","YERBA ARMIÑO COMPUESTA 1 KG",2.0,470.0],["102004","PILA MAXELL 2032",2.0,190.0],["105873","ALFAJOR MILKA D.D.L.TRIPLE 55G",5.0,325.0],["100327","TROFEU PANCETA 40G",1.0,30.0],["7730381004139","ACF 4",6.0,150.0],["77965370","CEREAL MANZANA",2.0,80.0],["4433","REF.COCA COLA PET.600ML",308.0,24658.5],["100184","AGUA SALUS C/GAS DESC.2.25LT",17.0,1355.0],["22899","REF.COCA COLA PET.2.25LT",100.0,17814.0],["106170","AGUA SALUS S/G 600ML",98.0,6370.0],["102788","REF.SPRITE PET.600 ML",29.0,2325.0],["110718","REF.NIX COLA PET.1LT",25.0,2360.0],["107259","REF.COCA COLA PET.3 LT",36.0,7715.5],["122661","LATA CERVEZA SKOLL 500ML",283.0,18269.97],["100228","REF.COCA COLA 250ML",262.0,10480.0],["106169","AGUA SALUS C/G 600ML",81.0,5265.0],["105361","SPRITE 250ML",38.0,1520.0],["100172","REF.PASO DE LOS TOROS POM.2.5L",26.0,4840.0],["115429","REF.SPRITE 2.25 LT",25.0,4246.0],["107089","BEBIDA GATORADE FRUT/TROP 500M",23.0,1470.0],["7730400003594","SALUS",6.0,720.0],["111875","REF.PASO D.L.T.LIGHT POM.2.5LT",9.0,1644.0],["107804","FANTA NARANJA 2.259 CC",13.0,2265.0],["107705","AGUA SAB.SALUS S/G MANZ.600ML",10.0,735.0],["104902","AGUA SALUS S/GAS DESC.2.25LT",12.0,940.0],["105989","VINO SANTA TERESA FRU. TETRA 1",4.0,640.0],["110716","REF.NIX POMELO PET.500ML",16.0,820.0],["7730197006839","SCHWEPPES POMELO 2.25",2.0,330.0],["200424","REF.COCA COLA RET.1 L",7.0,840.0],["106983","AGUA SAB.SALUS CERO 600ML",1.0,70.0],["7398","VINO SANTA TERESA TETRA 1L",12.0,1980.0],["7397","VINO SANTA TERESA TETRA 1L",4.0,695.0],["70847022015","MONSTER",4.0,480.0],["102591","REF.PEPSI PET.500 ML",3.0,265.0],["2390","REF.PASO D.L.TOROS LIGHT 500ML",7.0,595.0],["115274","MONSTER LATA 473ML",84.0,10445.0],["115169","TOPLINE SEVEN X-PLOSIVE",54.0,1890.0],["116332","FREEGELLS EUCALIPTO MENTOL",60.0,600.0],["118099","TWISTOS 95 GRAMOS",18.0,2504.99],["116899","TOP LINE",47.0,1665.0],["116866","BELDENT",368.0,12880.0],["108014","CERVEZA SKOL LATA 473CC",185.0,11200.0],["118540","AGUA SALUS 1 LT",44.0,3300.0],["106453","LAYS CLASICAS 30G",27.0,1620.0],["113257","PAPAS LAY´S CLASICA 17 GRS",36.0,1620.0],["101416","NIKOLO 24G",54.0,1395.0],["117783","PORTEÑITA 139GRS",48.0,2880.0],["104721","MAXI FRUTA MULTIFRUTA",55.0,1375.0],["103346","PAPEL ATALA",35.0,2275.0],["107981","REFRESCO COCA ZERO",28.0,2250.0],["119145","BUBBLE",18.0,2160.0],["107472","GALLETAS TURIMAR SURTIDA 350GR",17.0,1870.0],["114764","YERBA ARMIÑO CLASICA 100G",8.0,240.0],["113255","SNACKS 3D MEGATUBE BARBACOA 30",29.0,1740.0],["109051","HUEVO PASCUA KINDER 20G",25.0,2750.0],["108118","FANTA NARANJA 500ML NUEVA",20.0,1600.0],["101472","DORITOS QUESO 28G",46.0,2760.0],["111189","ALFAJOR PLAY CHOCO",37.0,1115.0],["115080","GALLETITAS FOMITOS",24.0,600.0],["116650","BIZCOCHOS AGRIDUL.420 9 DE ORO",11.0,1155.0],["109011","PAPAS LAY'S CLASICAS 133G",15.0,3305.0],["114962","CHOCOLATE MILKA LECHE 55G",13.0,1820.0],["108760","TIC TAC FRUTILLA Y CREMA",17.0,595.0],["115954","WAFFLE BROKITAS CHOCOLATE BLA",16.0,480.0],["101253","HALLS LIMÓN Y MIEL",16.0,560.0],["108238","HOJILLA RAM",7.0,840.0],["107545","LATA PAPSI 354 MLL",10.0,500.0],["108966","PASTILLA HALLS EXTRA STRONG",54.0,1890.0],["122006","BELD INFINIT BLUEB X14",7.0,560.0],["108047","MANIX 50 GRS",18.0,810.0],["106087","CRUFI MAX MENTA",5.0,525.0],["101419","OSO DISTRIGOL",18.0,630.0],["121583","BRACAFE STICK",17.0,136.0],["106892","GOMA DE BORRAR ARTESCO BLANCO",3.0,45.0],["108094","CORONA",11.0,990.0],["102622","ALFAJOR TRIPLE FANTOCHE",11.0,770.0],["123127","VASO LIGHT FRUT C/ S DE FRUTIL",1.0,100.0],["116111","FREEGELLS",210.0,2100.0],["108011","ROCKLETS PICANTE 20G",1.0,30.0],["102678","SCHWEPPES 250 CC TONICA",31.0,1240.0],["114765","YERBA ARMIÑO SUAVE 100G",26.0,910.0],["117911","BELDENT MENTA",48.0,1680.0],["116718","CHEETOS 23GR",28.0,1680.0],["116882","ENCENDEDOR RONSON TRASPARENTE",29.0,595.0],["114766","YERBA ARMIÑO COMPUESTA 100G",46.0,1610.0],["103582","MENTOS FANTA 29.5GRS",15.0,525.0],["118039","CELULOSAS 78MM",6.0,580.0],["116838","RAW BLACK 1 1/4",1.0,150.0],["115321","DOCILE FRUTAS",13.0,130.0],["102196","CHEETOS 22G",3.0,135.0],["119158","TORTA NUTRY CHOCOLATE",16.0,400.0],["115166","TOPLINE SEVEN X-BOMBS",48.0,1680.0],["116955","HOJ.MOON LONG SIZE NEGRO",2.0,280.0],["116887","CHALA ROSADA",37.0,2220.0],["107041","GATORADE COLOR BLUE 500ML",33.0,2010.0],["118852","MONSTER",20.0,2485.0],["100883","HALLS FREE MENTA",18.0,630.0],["118550","AGUA",26.0,1950.0],["107932","PEP`S PIZZA 35GS",46.0,2070.0],["117523","BELDENT MENTOL",37.0,1295.0],["120508","HOJILLA JOB",37.0,1665.0],["118410","CEPITA FRESH NARANJA 250ML",13.0,520.0],["116427","MONSTER ENERGY ULTRA",30.0,3720.0],["113258","SNACK 3 D´S MEGAFONO BARBACOA",31.0,1395.0],["119247","HOJILLAS MOON",3.0,150.0],["107711","PACOQUITO",54.0,540.0],["105721","GALL. RELL BISCOBOM CHOCO FRUT",2.0,50.0],["115128","GOMITAS DOCIGOMAS 10U FRUTAS",47.0,470.0],["107120","GATORADE MANZANA 500CC",27.0,1650.0],["115343","MILKA CAST CARAM 4DSX21UNX55G",3.0,240.0],["101256","LAYS MATAMBRITO 30GRS",6.0,360.0],["114116","CAFE SAINT 1.7 GRS",55.0,275.0],["101275","ALFAJOR PUNTA DEL ESTE",25.0,750.0],["108713","TOSTEX CHIPS DE COLORES 270G",5.0,675.0],["116182","PAPELITO 32",25.0,3000.0],["107721","GALLETA RELLENA OREO CHOCOLA 1",3.0,345.0],["115133","AGUA SALUS CON GAS 2.5 LT",1.0,47.0],["104870","MAXI FRUTA MANZANA",37.0,925.0],["119163","BARRA DE CEREAL NUTRY 22GRS",42.0,1050.0],["104089","PASTILLAS UP TNT",4.0,100.0],["115081","GALLETITAS FOMITOS",31.0,775.0],["103924","NUTRY CEREAL 25G FRUTICHO LIG",25.0,625.0],["108426","SHAMP DOVE SACHET 10ML",7.0,105.0],["113935","TIC TAC MIX DE FRUTAS",9.0,315.0],["107562","CHICLE TOPLINE BUBBLE 14G",7.0,250.0],["113565","JUGO EN POLVO JAZZ NARANJA 2.2",4.0,100.0],["108127","PALI CHIPS 30G",30.0,1350.0],["101226","ESC. CUADERNO PAPIROS FLEX 48",2.0,90.0],["118097","TWISTOS JAMÓN IBÉRICO 95G",18.0,2480.0],["108096","PEP´S SABOR PIZZA 150GS",13.0,1825.0],["105195","MINI PEPITOS 50G",10.0,600.0],["103173","CASSATA TRIPLE CRUFI",7.0,895.0],["119245","PAPLE DE FUMAR",3.0,180.0],["115868","WAFER CHOCO NIKITO",12.0,260.0],["101790","TE SAINT SOBRECITO",4.0,20.0],["103117","DR CRAZY MINI LAB",9.0,270.0],["114255","GRAPPA MIEL SERRANA 200ML",5.0,625.0],["104423","PILA BATTERY LITHIUM",5.0,250.0],["117177","CHOCOLATE SHOT 170G",9.0,1705.0],["104722","MAXI FRUTA DURAZNO",28.0,700.0],["119246","MOON SHORT",11.0,550.0],["113497","OBLEA BON O BON XL",17.0,850.0],["103320","DORITOS QUESO 150GX14 UY",5.0,1100.0],["102867","MINI OREO 50 G",14.0,840.0],["111050","REFRESCO NIX NARANJA PET.500 M",12.0,640.0],["118863","VINO FAISAN ROS.MOS.DCE.TET.1L",9.0,1440.0],["118860","SALUS FRUTTE CERO NARANJA",3.0,345.0],["116337","WEB-C CALIENTE S/NARANJA",3.0,105.0],["108196","HALLS MENTA",13.0,455.0],["113642","ALFAJOR PLAY NIEVE 35G",6.0,185.0],["102621","FANOTCHE ALF X3 BLANCO 85G",7.0,490.0],["107937","COCA COLA ZERO 250ML",32.0,1280.0],["117896","MOGUL",17.0,850.0],["110122","NOVEMINA FUERTE X 10",14.0,168.0],["113752","YERBA CANARIAS SERENA 100G",14.0,490.0],["108301","DORITOS QUESO 92G (2025)",8.0,1350.0],["107726","GALLETAS OREO FRUTILLA 118G",6.0,690.0],["118008","ALFAJOR OREO",5.0,325.0],["108141","RUFFLES 135GR",2.0,410.0],["116891","PASTILLAS7891151039635",24.0,240.0],["118492","NIX GUARANA 500ML",4.0,230.0],["112188","HOJILLA RAW CLASSIC KING SIZE",9.0,900.0],["104164","GALLETITAS OREO REGULAR 118GR",24.0,2760.0],["104565","CUADERNO PICASO A RAYAS 48H",3.0,100.0],["117657","BON O BON ORIGINAL",40.0,600.0],["117030","FREEGELLS",24.0,240.0],["121428","PASTILLAS FREEGELLS PLAY CAFE",31.0,310.0],["120663","WHISKY MAC PAY CLAIC 190ML",5.0,695.0],["107228","GALLETA OREO 182.5G",1.0,160.0],["106558","PASTILLA F MORANGO",3.0,30.0],["121476","HOJILLAS MOON X50",11.0,495.0],["101371","CEREALITAS SALVADO 208G EXP",4.0,440.0],["108712","GALLETAS CHIPS 300G",2.0,270.0],["123190","CRUFIPOP",19.0,645.0],["117505","REVISTA SUPER SOPAS",1.0,200.0],["105203","CERVEZA CORONA EXTRA 335ML",1.0,90.0],["115961","BROKITAS CHOCOLATE",15.0,450.0],["106289","FREEGELLS DE UVA",8.0,80.0],["100904","PASTILLAS HALLS MENTHO",15.0,525.0],["116125","PASTILAS FREEGELLS",11.0,110.0],["118868","VINO FAISAN TINTO TETRA 1L",2.0,320.0],["113465","SNACKS 3D MEGA BARBAQUE 88 GRS",12.0,1990.0],["101407","CREAM CRACKER 345 GR",1.0,60.0],["101456","TE SAINT 50S",4.0,20.0],["101516","DORITO QUESO 90",7.0,1120.0],["112087","GALLETAS MARIA VITORIA 100 GRS",2.0,70.0],["117155","BOMBON BON O BON BLANCO 15G",13.0,195.0],["114865","VINO ROSES TINTO DE MESA 1L",15.0,3000.0],["103589","MANTECOL 41 G",28.0,1680.0],["108192","PEPITOS C/CHISPAS CADBURY",6.0,660.0],["116206","MENTHOPLUS MIEL 12 UNID",5.0,125.0],["108402","ALFAJOR ILIKE NEGRO",4.0,180.0],["104009","TETRA TINTO SUAVE ST",2.0,330.0],["113731","CONAPROLE COLET 250 ML. BOMBON",13.0,665.0],["108295","3D BARBACOA 150G",5.0,1100.0],["112999","ALFAJOR MILKA OREO TORTA 61 GR",5.0,315.0],["102355","WAFFLE LULU CHANT 140G",2.0,180.0],["121735","CONO CRUFI HELADO DDL 75G",13.0,1170.0],["109212","ANALGESICO ACTRON 600 10 UN",4.0,100.0],["108321","LIBRETA P/DEBERES SAROO X 96 H",1.0,45.0],["110000","CEBADOR PICO 3 FUNCIONES",17.0,4505.0],["119440","AGUA SALUS 1,5L POMELO",3.0,360.0],["118516","HOJILLAS MOON SABOR - BANANA",4.0,240.0],["108853","PRESERVATIVOS FIESTA ULTRA FIN",1.0,70.0],["108284","DORITOS QUESO 150GR",2.0,440.0],["101389","CHOCOLATE",2.0,80.0],["116925","PILA 1131",1.0,35.0],["104447","PRESERVATIVOS PRIME ZERO",4.0,700.0],["102538","CRUFI CASATA DDL GRAN 125G",5.0,550.0],["104001","CRUFI POP LIMON7730916582255",2.0,90.0],["103754","OBLEA COFLER CHOCOLINA MAX",0.0,0.0],["101207","OSITO MANELA CHOCO",5.0,175.0],["113540","HOJILLAS MOON",2.0,140.0],["102539","CINTA EMPAQUE",2.0,90.0],["115856","REF.SCHWEPPES POM.S/A 250ML",12.0,480.0],["117252","OJILLAS716165177357",2.0,140.0],["102034","ILIKE FRUT-VAIN 140GR",2.0,220.0],["118081","CAPPUCCINO",2.0,79.99],["122007","BELDENT INFINIT SPEARMINT X14U",8.0,600.0],["108711","GALLETAS CHIPS Y MANI 300G",3.0,405.0],["108328","HUEVO JOY 20GR",3.0,210.0],["101646","OBLEA MANTECOL 27G",4.0,140.0],["111158","GOMA TUBO GOMUTCHO 10 UNI",26.0,260.0],["107783","FANTA NARANJA 250ML NUEVO",27.0,1080.0],["122062","CHOC COFLER LECHE 140GR",2.0,400.0],["109039","AGUA SABORIZADA SALUS POMELO S",5.0,350.0],["108821","SALADIX XTRA PICANTE 100GR",1.0,85.0],["102351","WAFFLE LULU FRU 140G",2.0,180.0],["122004","BELDENT INFINIT MENTA X 14",11.0,825.0],["116802","WAFFLE BROKITAS LIMON",3.0,90.0],["101265","FINI DENTADURA 20X 50G",6.0,270.0],["7790310986097","PAPAS LAY'S 30G KETCHUP",1.0,55.0],["101268","TOP LINE SEVEN 14.7G B.MANDARI",8.0,280.0],["117482","ALFAJOR TRI SHOT 60 GRS7795669",2.0,130.0],["108101","PALI CHIPS 70",14.0,980.0],["102103","ARCOR OBLEA RELLENA CHOCO O%",9.0,135.0],["119087","BOMBON BON O BON DDL",3.0,45.0],["100988","HEL. MOGUL EXTREME 60CC",1.0,30.0],["121467","FREEGELLS VIT.C",6.0,54.0],["116658","HOJILLA",2.0,70.0],["106955","CLUB SOCIAL JAMON POR UNIDAD",6.0,180.0],["106912","SERTAL COMPUESTO",1.0,30.0],["110948","HELADO CRUFI PALITO MANZANA 60 ML",5.0,125.0],["108748","CHEETOS 150GR",2.0,440.0],["121856","CONO CRUFI HELADO VAINILLA 75",4.0,360.0],["102362","WAFFLE LULU CHOCO FRUTI 140G",7.0,630.0],["101465","BUBALO MENTA",2.0,10.0],["105380","RING POP FRAMBUESA",1.0,35.0],["107464","PAPAS RUFFLES 30 GRS",8.0,480.0],["108324","CORTA UÑAS NIÑOS",1.0,50.0],["119164","BARRA ACEREAL NUTRY 22G",13.0,325.0],["105008","ACOND SEDAL SACHET",5.0,75.0],["120502","ALFAJOR HELADO CRUFI",9.0,1040.0],["109198","PILAS PANASONIC 4U",6.0,150.0],["117447","TOSTADA ISABELA MULTIGRANO",1.0,65.0],["106081","VIT.C",5.0,50.0],["120882","COFLER BLANCO C/CHOCOLINA 140G",1.0,200.0],["119020","MOGUL GOMITA",6.0,300.0],["102277","LAPIZ HB KIDY LEARN X72",2.0,30.0],["102628","LAPIZ FABER MAX N°2 NEGRO",3.0,45.0],["101274","TAB ARCOR AMENDOIM 80G",1.0,120.0],["116949","MOON SLIM",2.0,500.0],["105521","MANTECOL 64G",7.0,525.0],["101351","JUGO JAZZ 2.25L NAR/ZANH",11.0,275.0],["101432","BELDENT INFINIT X7",1.0,45.0],["114203","CARTAS ESPAÑOLAS",1.0,50.0],["108843","WAFER 30 GR CHOCOLATE/FRUTILLA",3.0,90.0],["118105","JUGO WATTS DURAZNO 400ML",1.0,90.0],["100190","MILKA LEGER ALMENDRAS 50G",4.0,560.0],["118413","FARM.WEB-C CALIENTE (30)",7.0,280.0],["103439","MENTOS YOGURT 29.5 GRS",2.0,70.0],["108330","DORITOS QUESO 28G",2.0,120.0],["108577","MARILAN FRUTILLA",4.0,100.0],["106436","GALL.MY BIT RELL. DDL 125G",1.0,25.0],["121502","HOJILLAS MOON SABOR - MANZANA",3.0,210.0],["101215","RAW ORGANIC 11/2",2.0,120.0],["6952689014622","HOJILLAS MOON SABOR- NARANJA",2.0,100.0],["116631","HOJILLA TRANSPARENTE",1.0,130.0],["108644","MARCADOR PIZARRA ARTESCO VERDE",3.0,150.0],["115312","WHISKY BLACK WHITE 200ML",3.0,630.0],["116953","MOON CORTAS",6.0,380.0],["117511","CHOCO CON MANI 35G",4.0,240.0],["105112","HOJILLAS ZEN",5.0,350.0],["107092","GATORADE NARANJA 500ML",2.0,150.0],["101414","GOMITAS",11.0,165.0],["116960","HOJILLAS MOON 1 1/4 C/TIPS",1.0,100.0],["115072","CANARITA COMPUESTA",3.0,654.0],["121410","CADBURY YOGURT FRUTILLA 162 GR",1.0,250.0],["116689","FILTROS DARK HORSE SLIM 120 UN",2.0,240.0],["107102","ENCENDEDOR DE COC. C/LINTERNA",1.0,95.0],["118865","VINO FAISAN MOSC.ROS.TETRA 1L",1.0,149.0],["104000","ALFAJOR MAROLA MEMBRILLO",2.0,80.0],["115487","GOMA EUCALIPTO 20 G",6.0,60.0],["102517","MILHONZITOS",2.0,110.0],["108858","COOKIES ROCKLETS JOAQUINA",1.0,108.0],["106642","AGUA SALUS FRUTTE FR/LI 1.65ML",1.0,120.0],["108986","GERMANI AGUA Y SAL",1.0,60.0],["122851","SALUS FRUTTE CERO FRUT TRO 600",1.0,70.0],["106018","141029 GALLETITAS COFLER 105G",0.0,0.0],["116015","MOON",2.0,240.0],["102506","GOMITAS DINO VIDAL",2.0,40.0],["118639","CERVEZA HEINEKEN 710ML LATA",2.0,300.0],["119160","BARRA CEREAL NUTRY 22G",2.0,50.0],["108739","MANIX JAPONES 90G UY",5.0,440.0],["102817","GAROTO BITES 24X82.5G",1.0,115.0],["101442","LAYS CHIMICHURRI 30GRS",3.0,195.0],["116957","MOON",1.0,140.0],["101426","OBLEA RELLENA SMACK 33GR",4.0,80.0],["101429","GELATINAS",1.0,8.0],["101495","8691720086317",1.0,35.0],["115197","GALLETITAS FOMITOS",1.0,25.0],["107590","PILA POWERCELL 23A",1.0,75.0],["108666","MARCADOR PERM.CONSULTOP",1.0,50.0],["114140","ALFAJOR SUPER 80G",1.0,50.0],["101381","LAYS CHIMICHURRI 86GRS",2.0,400.0],["107300","HAAS SEMI AMARGO 0 % 150 GRS",1.0,200.0],["103623","MARCADOR ARTESCO PERMANENTE",1.0,60.0],["103239","MONSTER",4.0,500.0],["101555","CELULOSA KING",3.0,300.0],["103261","KS MARRON CON ACHIQUE",2.0,240.0],["102608","OREO BTS 118G",1.0,115.0],["117173","MILKA.BOMBOM",0.0,0.0],["117320","HAAS LECHE 0 % 150 GRS",1.0,240.0],["121295","HELADO SANDWICHE DIET CRUFI",2.0,160.0],["118294","SALÑUS FRUTTE CERO MANZANA VER",1.0,75.0],["118046","HOJILLAS MOON CHOCOLATE",1.0,60.0],["106312","HELADO MOGUL OSO",1.0,45.0],["119886","TINTO DULCE FAISAN 1LT",1.0,160.0],["106944","141768 CARGADOR CARGA RAPIDA I",1.0,250.0],["118928","VINO FAISAN TE.BLANCO DUL. 1L",1.0,149.0],["114141","ALFAJOR SUPER PUNTA BALLENA 80",3.0,165.0],["108386","COCA COLA S/AZ 3LT",1.0,215.0],["113449","JUGO EN POLVO JAZZ LIGHT SIN AZUCAR 1 LT",2.0,50.0],["108338","COCA COLA ZERO 2.25 LT. ENV. D",1.0,175.0],["105070","MARCADOR PERMANENTE NEGRO",1.0,40.0],["107868","DORIXINA",3.0,45.0],["106020","141029 GALLETITAS COFLER 105G",1.0,145.0],["107107","USB TIPO C",1.0,250.0],["7898156610173","CHALA CELESTE",309.0,23174.99],["7730303011849","GALLETITAS",2.0,170.0],["7730241000172","7730241000172",2.0,60.0],["101037","ENCENDEDOR BIC",82.0,4920.0],["101018","CORONADO 20 / TARJETA",0.0,0.0],["101005","CORONADO 10 / TARJETA",0.0,0.0],["101019","MARLBORO 20 / TARJETA",1.0,120.0],["101424","ENVASE",7.0,210.0],["103322","TUCS PIZZA",2.0,75.0],["5065","HOJILLAS JOB LIBRO 231",20.0,1300.0],["101280","PERIFAR FLEX 1 U",12.0,324.0],["101089","PEGAMENTO LA GOTITA POXIPOL",15.0,1350.0],["101283","PERIFAR GRIP 1 U",7.0,189.0],["101341","PERIFAR MIGRA X1",15.0,495.0],["101278","PERIFAR 400 X 8 COMPRIMIDOS",3.0,45.0],["206249","PERIFAR FEM 8 X 400MG",3.0,75.0],["101277","CURITAS CAJA",2.0,14.0],["101281","ESPASMO PERIFAR X 8 COMPRIMID",1.0,45.0],["101282","PERIFAR 600",6.0,120.0],["101279","PERIFAR CAFEINA",2.0,40.0],["103099","HELADO CRUFI SANDWICHE",45.0,3015.0],["103393","HELADO CRUFI PALITO/AGUA 60 ML",6.0,140.0],["104396","PALITO DE AGUA CRUFI NAR/FRUTI",21.0,525.0],["103100","HELADO CRUFI BOMBON 70 ML",21.0,1155.0],["103102","HELADO CRUFI BLACK VAIN.70G",12.0,1260.0],["103330","HELADO CRUFI MAX ALMENDR.72G",4.0,360.0],["103111","HELADO CRUFI VASO FR/CRE.110ML",3.0,210.0],["103097","HELADO CRUFI PALITO NARANJA 60",4.0,100.0],["105190","ALFAJOR HELADO CRUFI 73G",4.0,475.0],["103093","HELADO CRUFFI BIG CUP 185 ML",5.0,625.0],["103101","HELADO CRUFI BOMBON",22.0,1296.0],["103242","HELADO CRUFI MAX CLASICO 90 ML",1.0,100.0],["103096","HELAD.CRUFI PALITO AGUA LIMON",8.0,120.0],["103112","HELADO CRUFI VASO CR/CHOCO 110",2.0,140.0],["107297","HELADO BIG CUP FRUTILLA 185 ML",4.0,500.0],["105180","PRESERVATIVOOS PRIME LUBRICADO",7.0,1245.0],["100918","AFEITADORA BIC SENSITIVE AMARI",7.0,175.0],["106189","CEPILLO DENTAL ORAL B 123",1.0,75.0],["103560","COLA MOSPAS BLANCA 100G C/TAPO",2.0,70.0]]}};
+    const INV_LOCALES=[['1','El Aguila 66','u66'],['2','El Aguila Parque','uPa']];
+    // Código interno de Scanntech -> código de barras, para los que ya se conocen
+    const INV_COD0={a101416:'7802225538480',a102801:'7730303012808',a101037:'070330909229',a5011:'77312891',a115429:'7730197006648',a22899:'7730197112967'};
+    // En la base se guarda solo lo que cambia: inventario/{proveedores, asignados, codigos, extra, ventas}
+    const inv={prov:{},mov:{},cod:{},extra:{},ven:INV_VENTAS,vista:'art',vq:'',vp:'',vo:'u',vmax:50,cur:'sin',q:'',sel:new Set(),max:150,items:[],on:false,pend:null};
+    const invEsc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+    const invNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const invBar=s=>String(s).replace(/\D/g,'').replace(/^0+/,'');
+    const invMoney=v=>'$ '+v.toLocaleString('es-UY',{maximumFractionDigits:2});
+    function invProvs(){return INV_BASE_PROV.concat(Object.entries(inv.prov).map(([id,p])=>[id,p.nombre]).sort((a,b)=>a[1].localeCompare(b[1])));}
+    function invBuild(){
+      const ids=new Set(invProvs().map(p=>p[0])),seen=new Set(),by=new Map(),out=[];
+      const put=o=>{
+        o.b=inv.cod[o.key]||o.b;
+        const to=inv.mov[o.key];if(to&&ids.has(to))o.p=to;
+        if(!ids.has(o.p))o.p='sin';
+        [o.b,o.d].forEach(b=>{if(b){b=invBar(b);seen.add(b);if(!by.has(b))by.set(b,o);}});o.ven={};
+        o.s=invNorm(o.n+' '+(o.b||'')+' '+(o.c||'')+' '+(o.d||''));out.push(o);
+      };
+      const base=INV_BASE.map(r=>({key:r[9]||r[2],p:INV_BASE_PROV[r[0]][0],n:r[1],b:r[2]||'',c:r[3]||'',u:r[4],k:r[5],v:r[6],cu:r[7],d:r[8]||''}));
+      base.filter(o=>o.p!=='sin').forEach(put);
+      base.filter(o=>o.p==='sin'&&!seen.has(invBar(o.b))).forEach(put);
+      Object.entries(inv.extra).forEach(([key,x])=>{if(!seen.has(invBar(x.b)))put({key,p:'sin',n:x.n,b:x.b,c:'',u:0,k:0,v:x.v||0,cu:1,d:''});});
+      INV_LOCALES.forEach(([l])=>((inv.ven[l]||{}).items||[]).forEach(([c,n,u,v])=>{
+        const bar=/^\d{8,14}$/.test(c),key=(bar?'s':'a')+c.replace(/[^\w-]/g,'_'),cod=bar?c:inv.cod[key]||INV_COD0[key]||'';
+        let o=cod&&by.get(invBar(cod))||by.get(key);
+        if(!o){o={key,p:'sin',n,b:bar?c:cod,c:bar?'':'Scanntech '+c,u:0,k:0,v:0,cu:1,d:''};put(o);by.set(key,o);}
+        else if(o.key!==key)o.s+=' '+invNorm(n);
+        const t=o.ven[l]||(o.ven[l]={u:0,v:0});t.u+=u;t.v+=v;
+      }));
+      inv.items=out.sort((a,b)=>a.n.localeCompare(b.n,'es'));
+    }
+    function invVisible(){
+      const w=invNorm(inv.q).split(/\s+/).filter(Boolean);
+      const r=inv.items.filter(o=>(w.length||inv.cur==='todos'||o.p===inv.cur)&&w.every(x=>o.s.includes(x)));
+      // En "Por asignar" va primero lo que más se vende
+      const t=o=>Object.values(o.ven).reduce((s,x)=>s+x.u,0);
+      return inv.cur==='sin'&&!w.length?r.sort((a,b)=>t(b)-t(a)):r;
+    }
+    const invN=v=>v.toLocaleString('es-UY',{maximumFractionDigits:2});
+    const invSold=o=>{const t=INV_LOCALES.filter(([l])=>o.ven[l]&&o.ven[l].u>0).map(([l,n])=>n.replace('El Aguila ','')+' '+invN(o.ven[l].u));return t.length?'Vendidos: '+t.join(' · '):'';};
+    function venRender(){
+      const w=invNorm(inv.vq).split(/\s+/).filter(Boolean),pn=Object.fromEntries(invProvs());
+      elById('venProv').innerHTML='<option value="">Todos los proveedores</option>'+invProvs().map(([id,n])=>`<option value="${invEsc(id)}"${id===inv.vp?' selected':''}>${invEsc(n)}</option>`).join('');
+      const d=INV_LOCALES.map(([l])=>inv.ven[l]).filter(Boolean),per=new Set(d.map(x=>x.desde+' al '+x.hasta));
+      const falta=d.some(x=>x.rubros);
+      elById('venInfo').innerHTML='Ventas '+(per.size===1?'del '+invEsc([...per][0]):INV_LOCALES.filter(([l])=>inv.ven[l]).map(([l,n])=>n+': '+invEsc(inv.ven[l].desde+' al '+inv.ven[l].hasta)).join(' · '))+'. Solo artículos; lo pasado por rubro no se cuenta.'+(falta?'<br><b class="venWarn">Lista incompleta: el Excel se bajó con algunos rubros elegidos y faltan los demás (por ejemplo, Comestibles). Bajalo con Rubros vacío y tocá “Actualizar ventas”.</b>':'');
+      elById('venCols').innerHTML=INV_LOCALES.map(([l,name])=>{
+        const all=inv.items.filter(o=>o.ven[l]&&o.ven[l].u>0&&(!inv.vp||o.p===inv.vp)).sort((a,b)=>b.ven[l][inv.vo]-a.ven[l][inv.vo]||b.ven[l].u-a.ven[l].u);
+        const max=all.length?all[0].ven[l][inv.vo]:1;
+        const vis=all.map((o,i)=>[o,i+1]).filter(([o])=>w.every(x=>o.s.includes(x)));
+        return `<section class="venCol"><h2>${name}</h2><p class="note">${invN(all.length)} artículos · ${invN(Math.round(all.reduce((s,o)=>s+o.ven[l].u,0)))} unidades</p><ol>`+vis.slice(0,inv.vmax).map(([o,i])=>{const t=o.ven[l];return `<li><span class="venPos">${i}</span><div class="venName">${invEsc(o.n)}<small>${invEsc(pn[o.p]||'')}</small><i style="width:${Math.max(1,t[inv.vo]/max*100).toFixed(1)}%"></i></div><div class="invNum">${invN(t.u)} un.<small>${invMoney(Math.round(t.v))}</small></div></li>`;}).join('')+`</ol>${vis.length?'':'<div class="invEmpty">No hay ventas para mostrar.</div>'}${vis.length>inv.vmax?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.vmax})</button></div>`:''}</section>`;
+      }).join('');
+    }
+    function invView(v){
+      inv.vista=v;const ven=v==='ven';
+      elById('invArt').hidden=ven;elById('invVen').hidden=!ven;elById('invImport').hidden=ven;elById('venImport').hidden=!ven;
+      elById('invVArt').setAttribute('aria-pressed',!ven);elById('invVVen').setAttribute('aria-pressed',ven);
+      inv.pend=inv.vpend=null;invSay('');if(ven)venRender();
+    }
+    function invOptions(cur){return invProvs().map(([id,n])=>`<option value="${invEsc(id)}"${id===cur?' selected':''}>${invEsc(n)}</option>`).join('');}
+    function invRender(){
+      const n={};inv.items.forEach(o=>n[o.p]=(n[o.p]||0)+1);
+      const chip=(id,name,c)=>`<button class="invChip${id==='sin'&&c?' warn':''}" data-p="${invEsc(id)}" aria-pressed="${!inv.q&&inv.cur===id}">${invEsc(name)} <b>${c}</b></button>`;
+      elById('invChips').innerHTML=invProvs().map(([id,name])=>chip(id,name,n[id]||0)).join('')+chip('todos','Todos',inv.items.length)+'<button class="invChip" data-new>+ Proveedor</button>';
+      const vis=invVisible();
+      const row=o=>{
+        const cost=o.k?`${invMoney(o.k/o.cu)}${o.cu>1?`<small>${invMoney(o.k)} x ${o.cu} un.</small>`:''}`:'—';
+        const code=o.b?invEsc(o.b):`<input data-code inputmode="numeric" placeholder="Escanear código" aria-label="Código de barras de ${invEsc(o.n)}">`;
+        const sub=[o.c?(o.c.startsWith('Scanntech')?'':'Cód. ')+invEsc(o.c):'',o.u>1?'Caja/pack x '+o.u:'',invSold(o)].filter(Boolean).join(' · ');
+        return `<div class="invRow${inv.sel.has(o.key)?' on':''}" data-k="${invEsc(o.key)}"><input type="checkbox" aria-label="Marcar ${invEsc(o.n)}"${inv.sel.has(o.key)?' checked':''}><div class="invName">${invEsc(o.n)}${sub?`<small>${sub}</small>`:''}</div><div class="invCode">${code}</div><div class="invNum invCost">${cost}</div><div class="invNum invPvp">${o.v?invMoney(o.v):'—'}</div><div class="invSel"><select aria-label="Proveedor de ${invEsc(o.n)}">${invOptions(o.p)}</select></div></div>`;
+      };
+      elById('invList').innerHTML=vis.length?'<div class="invRow invHead"><span></span><span>Artículo</span><span>Código de barras</span><span class="invNum">Costo c/u</span><span class="invNum">Público</span><span>Proveedor</span></div>'+vis.slice(0,inv.max).map(row).join('')+(vis.length>inv.max?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.max})</button></div>`:''):`<div class="invEmpty">${inv.q?'No hay artículos con esa búsqueda.':'No hay artículos en esta sección.'}</div>`;
+      invSelBar(vis);
+    }
+    function invSelBar(vis){
+      vis=vis||invVisible();
+      elById('invMove').hidden=!inv.sel.size;
+      elById('invCount').textContent=inv.sel.size+(inv.sel.size===1?' marcado':' marcados');
+      elById('invTo').innerHTML='<option value="">Mover a…</option>'+invOptions();
+      elById('invAll').checked=vis.length>0&&vis.every(o=>inv.sel.has(o.key));
+    }
+    function invSay(html,err){elById('invMsg').innerHTML=html?`<div class="invMsg${err?' err':''}">${html}</div>`:'';}
+    function invRefresh(){invBuild();invRender();if(inv.vista==='ven')venRender();}
+    async function invSave(updates){
+      try{await db.ref('inventario').update(updates);return true;}
+      catch(e){console.error('Inventario',e);invSay('No se pudo guardar. Revisá la conexión o los permisos de la base.',true);return false;}
+    }
+    async function invMoveTo(keys,to){
+      const u={};keys.forEach(k=>u['asignados/'+k]=to);
+      if(await invSave(u)){keys.forEach(k=>inv.sel.delete(k));invSay(`${keys.length===1?'1 artículo movido':keys.length+' artículos movidos'} a ${invEsc(invProvs().find(p=>p[0]===to)[1])}.`);}
+      invRefresh();
+    }
+    function loadInv(){
+      if(inv.on)return;inv.on=true;invRefresh();
+      db.ref('inventario').on('value',s=>{
+        const v=s.val()||{};inv.prov=v.proveedores||{};inv.mov=v.asignados||{};inv.cod=v.codigos||{};inv.extra=v.extra||{};inv.ven=Object.assign({},INV_VENTAS,v.ventas||{});
+        if(document.activeElement&&document.activeElement.matches('#invList [data-code]')&&document.activeElement.value)return invBuild();
+        invRefresh();
+      },e=>{console.error('Inventario',e);invSay('La base no dejó leer el inventario. Ves el catálogo, pero los cambios no se van a guardar.',true);});
+    }
+    elById('tabInv').addEventListener('click',()=>activateTab('inv'));
+    elById('invChips').addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if('new' in b.dataset){elById('invNew').hidden=false;elById('invNewName').focus();return;}
+      if(!inv.pend)invSay('');inv.cur=b.dataset.p;inv.q='';elById('invSearch').value='';inv.sel.clear();inv.max=150;invRender();
+    });
+    elById('invSearch').addEventListener('input',e=>{inv.q=e.target.value.trim();inv.sel.clear();inv.max=150;invRender();});
+    elById('invAll').addEventListener('change',e=>{inv.sel=new Set(e.target.checked?invVisible().map(o=>o.key):[]);invRender();});
+    elById('invTo').addEventListener('change',e=>{if(e.target.value)invMoveTo([...inv.sel],e.target.value);});
+    elById('invList').addEventListener('click',e=>{if(e.target.closest('[data-more]')){inv.max+=300;invRender();}});
+    elById('invList').addEventListener('change',async e=>{
+      const r=e.target.closest('[data-k]');if(!r)return;const k=r.dataset.k;
+      if(e.target.type==='checkbox'){inv.sel[e.target.checked?'add':'delete'](k);r.classList.toggle('on',e.target.checked);invSelBar();}
+      else if(e.target.matches('select'))invMoveTo([k],e.target.value);
+      else if(e.target.matches('[data-code]')){
+        const b=e.target.value.replace(/\D/g,'');
+        if(b.length<8||b.length>14){invSay('El código de barras tiene que tener entre 8 y 14 números.',true);return;}
+        const vta=/^a/.test(k)&&inv.items.find(o=>o.key===k&&o.c.startsWith('Scanntech'));
+        const dup=inv.items.find(o=>o.key!==k&&(vta||o.p!=='sin')&&(invBar(o.b)===invBar(b)||invBar(o.d)===invBar(b)));
+        if(dup&&vta){e.target.blur();if(await invSave({['codigos/'+k]:b}))invSay(`<span>Es el mismo que “${invEsc(dup.n)}”: quedaron unidos y sus ventas se suman ahí.</span><button class="btn btn-ghost" data-undo="${invEsc(k)}">Deshacer</button>`);invRefresh();return;}
+        if(dup){invSay('Ese código ya es de “'+invEsc(dup.n)+'”.',true);e.target.value='';return;}
+        e.target.blur();if(await invSave({['codigos/'+k]:b}))invSay('Código guardado.');invRefresh();
+      }
+    });
+    async function invCreate(){
+      const n=elById('invNewName').value.trim();if(!n)return;
+      if(invProvs().some(p=>invNorm(p[1])===invNorm(n))){invSay('Ese proveedor ya existe.',true);return;}
+      const id=(invNorm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'prov')+'-'+Date.now().toString(36);
+      if(await invSave({['proveedores/'+id]:{nombre:n}})){invSay('Proveedor “'+invEsc(n)+'” creado.');elById('invNewName').value='';elById('invNew').hidden=true;}
+    }
+    elById('invNewOk').addEventListener('click',invCreate);
+    elById('invNewName').addEventListener('keydown',e=>{if(e.key==='Enter')invCreate();});
+    elById('invNewNo').addEventListener('click',()=>{elById('invNew').hidden=true;});
+    // --- Excel de Scanntech: lo que ya tiene proveedor se saltea, el resto va a "Por asignar"
+    function invLoadXlsx(){
+      return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('sin lector'));document.head.appendChild(s);});
+    }
+    function invParse(rows){
+      const isCode=v=>/^\d{7,14}$/.test(String(v).trim())&&!/^0{6}/.test(String(v).trim());
+      const W=Math.max(0,...rows.map(r=>r.length));let hi=-1,cb=-1,cn=-1,cv=-1;
+      rows.slice(0,40).some((r,i)=>{
+        const h=Array.from(r,x=>invNorm(x??''));const b=h.findIndex(x=>/barra|\bean\b/.test(x)),n=h.findIndex(x=>/descrip|nombre|^articulo$/.test(x));
+        if(b<0||n<0)return false;hi=i;cb=b;cn=n;cv=h.findIndex(x=>/venta|p\/v|publico/.test(x)&&!/cant|unid|total/.test(x));return true;
+      });
+      if(hi<0){let best=0,bt=0;
+        for(let c=0;c<W;c++){const k=rows.filter(r=>isCode(r[c]??'')).length;if(k>best){best=k;cb=c;}}
+        for(let c=0;c<W;c++){if(c===cb)continue;const k=new Set(rows.map(r=>String(r[c]??'')).filter(x=>/[a-z]{3}/i.test(x))).size;if(k>bt){bt=k;cn=c;}}
+      }
+      if(cb<0||cn<0)return[];
+      const num=v=>typeof v==='number'?v:parseFloat(String(v??'').replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))||0;
+      const seen=new Set();
+      return rows.slice(hi+1).map(r=>({b:String(r[cb]??'').trim(),n:String(r[cn]??'').trim(),v:cv>=0?num(r[cv]):0})).filter(x=>isCode(x.b)&&x.n&&!seen.has(invBar(x.b))&&seen.add(invBar(x.b)));
+    }
+    elById('invImport').addEventListener('click',()=>elById('invFile').click());
+    elById('invFile').addEventListener('change',async e=>{
+      const f=e.target.files[0];e.target.value='';if(!f)return;invSay('Leyendo '+invEsc(f.name)+'…');
+      try{
+        await invLoadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+        let list=[];wb.SheetNames.forEach(s=>{const l=invParse(XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:''}));if(l.length>list.length)list=l;});
+        if(!list.length){invSay('No encontré una columna de código de barras y otra de descripción en ese archivo.',true);return;}
+        const have=new Set();inv.items.forEach(o=>{if(o.b)have.add(invBar(o.b));if(o.d)have.add(invBar(o.d));});
+        inv.pend=list.filter(x=>!have.has(invBar(x.b)));const ya=list.length-inv.pend.length;
+        invSay(`<span>${list.length} artículos con código: ${ya} ya están en el inventario y ${inv.pend.length} son nuevos.</span>${inv.pend.length?'<button class="btn btn-primary" id="invOk">Cargarlos en Por asignar</button>':''}<button class="btn btn-ghost" id="invNo">${inv.pend.length?'Cancelar':'Cerrar'}</button>`);
+      }catch(err){console.error(err);invSay('No pude leer ese archivo. Probá guardarlo como .xlsx o .csv.',true);}
+    });
+    elById('invMsg').addEventListener('click',async e=>{
+      if(e.target.dataset.undo){if(await invSave({['codigos/'+e.target.dataset.undo]:null}))invSay('Listo, quedaron separados.');return;}
+      if(e.target.id==='venOk'&&inv.vpend){const u={};Object.entries(inv.vpend).forEach(([l,x])=>u['ventas/'+l]=x);inv.vpend=null;if(await invSave(u))invSay('Ventas actualizadas.');return;}
+      if(e.target.id==='invNo'){inv.pend=inv.vpend=null;invSay('');}
+      if(e.target.id==='invOk'&&inv.pend){
+        const u={},c=inv.pend.length;inv.pend.forEach(x=>u['extra/s'+invBar(x.b)]={n:x.n,b:x.b,v:x.v||0});inv.pend=null;
+        if(await invSave(u)){inv.cur='sin';invSay(c+' artículos cargados en Por asignar.');}invRefresh();
+      }
+    });
+
+    // --- Más vendidos
+    elById('invVArt').addEventListener('click',()=>invView('art'));
+    elById('invVVen').addEventListener('click',()=>invView('ven'));
+    elById('venSearch').addEventListener('input',e=>{inv.vq=e.target.value.trim();venRender();});
+    elById('venProv').addEventListener('change',e=>{inv.vp=e.target.value;inv.vmax=50;venRender();});
+    elById('venOrd').addEventListener('change',e=>{inv.vo=e.target.value;venRender();});
+    elById('venCols').addEventListener('click',e=>{if(e.target.closest('[data-more]')){inv.vmax+=100;venRender();}});
+    // Excel "Venta de Artículos por Rubro Diario": el código de artículo viene con 15 lugares; rubros y subtotales, más corto
+    function venParse(rows){
+      const hi=rows.findIndex(r=>r.some(x=>invNorm(x)==='codigo')&&r.some(x=>invNorm(x)==='unidades'));if(hi<0)return null;
+      const h=Array.from(rows[hi],invNorm),at=n=>h.indexOf(n),L=at('cod.local'),C=at('codigo'),N=at('articulo'),U=at('unidades'),V=at('venta $');
+      if([L,C,N,U,V].includes(-1))return null;
+      const fecha=v=>v instanceof Date?[v.getDate(),v.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('/')+'/'+v.getFullYear():String(v||'');
+      const par=n=>(rows.slice(hi).find(r=>invNorm(r[0]??'')===n)||[]).slice(1).filter(x=>x!==''&&x!=null);
+      const base={desde:fecha(par('fecha desde')[0]),hasta:fecha(par('fecha hasta')[0]),rubros:par('rubros').length},out={};
+      rows.slice(hi+1).forEach(r=>{
+        const l=String(Number(r[L])),c=String(r[C]??'').trim();
+        if(!INV_LOCALES.some(x=>x[0]===l)||c.length<15||/^todos/i.test(c))return;
+        const cod=c.replace(/^0+/,''),n=String(r[N]??'').replace(/\s+/g,' ').replace(/[ .]+$/,'').trim()||cod;
+        (out[l]||(out[l]={...base,items:[]})).items.push([cod,n,Number(r[U])||0,Math.round((Number(r[V])||0)*100)/100]);
+      });
+      return Object.keys(out).length?out:null;
+    }
+    elById('venImport').addEventListener('click',()=>elById('venFile').click());
+    elById('venFile').addEventListener('change',async e=>{
+      const f=e.target.files[0];e.target.value='';if(!f)return;invSay('Leyendo '+invEsc(f.name)+'…');
+      try{
+        await invLoadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});let d=null;
+        wb.SheetNames.some(s=>d=venParse(XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:''})));
+        if(!d){invSay('Ese archivo no es el reporte “Venta de Artículos por Rubro Diario” de Scanntech, o vino sin artículos.',true);return;}
+        inv.vpend=d;const x=Object.values(d)[0];
+        invSay(`<span>${Object.entries(d).map(([l,y])=>invEsc(INV_LOCALES.find(q=>q[0]===l)[1])+': '+y.items.length+' artículos').join(' · ')}, del ${invEsc(x.desde)} al ${invEsc(x.hasta)}. Reemplaza las ventas que están ahora.${x.rubros?' <b>Ojo: vino con '+x.rubros+' rubros elegidos, no con todos.</b>':''}</span><button class="btn btn-primary" id="venOk">Actualizar</button><button class="btn btn-ghost" id="invNo">Cancelar</button>`);
+      }catch(err){console.error(err);invSay('No pude leer ese archivo.',true);}
+    });
 
     // ===== INIT =====
     async function init(){
