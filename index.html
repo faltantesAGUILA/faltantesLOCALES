@@ -312,6 +312,7 @@
     .invMsg{margin:12px 0;padding:12px 14px;border-radius:10px;background:#1e2131;border:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     .invMsg.err{border-color:#643644;background:#331f2c;color:#ffc2cb}
     .invEmpty,.invMore{padding:20px;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+    .invLink{border:0;background:none;color:#c3baff;text-decoration:underline;cursor:pointer;padding:8px 4px;font:inherit}
     .invTabs{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
     .invTabs button{min-height:40px;padding:8px 18px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:600;cursor:pointer}
     .invTabs button[aria-pressed=true]{background:#302b50;color:#c3baff}
@@ -346,7 +347,7 @@
 <header class="rail"><div class="brand"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Locales</div><nav class="tabs" aria-label="Secciones"><button id="tabCigarros" aria-current="page" class="tab-btn active" aria-label="Cigarros"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 6V3h3v3 M14 6V2h3v4 M10 15h4"/></svg><span>Cigarros</span><small>Cigarros</small></button><button id="tabRasp" class="tab-btn " aria-label="Raspaditas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v2m0 4v2m0 4v2"/></svg><span>Raspaditas</span><small>Raspaditas</small></button><button id="tabHistory" class="tab-btn " aria-label="Historial de ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18 M8 16v-5m5 5V5m5 11V8"/></svg><span>Historial de ganancias</span><small>Historial</small></button><button id="tabCash" class="tab-btn " aria-label="Gastos/Ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg><span>Gastos/Ganancias</span><small>Caja</small></button><button id="tabInv" class="tab-btn " aria-label="Inventario"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>Inventario</span><small>Inventario</small></button></nav><div class="today"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4 M8 15h2m4 0h2"/></svg><span id="today"></span></div></header><div class="container">
     <section class="card hidden" id="inv">
       <div class="invTop">
-        <div><h1>Inventario</h1><p class="note">Artículos por proveedor. Lo que todavía no tiene proveedor queda en “Por asignar”: elegí a dónde va y se mueve solo. Primero aparece lo que más se vende.</p></div>
+        <div><h1>Inventario</h1><p class="note">Artículos con ventas este año, por proveedor. Lo que todavía no tiene proveedor queda en “Por asignar”: elegí a dónde va y se mueve solo. Primero aparece lo que más se vende.</p></div>
         <button id="venImport" class="btn btn-ghost" hidden>Actualizar ventas (Excel)</button>
         <input id="venFile" type="file" accept=".xls,.xlsx" hidden>
         <button id="invImport" class="btn btn-ghost">Traer artículos de Scanntech (Excel)</button>
@@ -363,6 +364,7 @@
         <div id="invMove" class="invMove" hidden><span id="invCount"></span><select id="invTo" aria-label="Mover los marcados a"></select></div>
       </div>
       <div id="invList" class="invList"></div>
+      <p id="invFuera" class="note"></p>
       </div>
       <div id="invVen" hidden>
         <p id="venInfo" class="note"></p>
@@ -2759,20 +2761,22 @@
     const INV_LOCALES=[['1','El Aguila 66','u66'],['2','El Aguila Parque','uPa']];
     // Código interno de Scanntech -> código de barras, para los que ya se conocen
     const INV_COD0={a101416:'7802225538480',a102801:'7730303012808',a101037:'070330909229',a5011:'77312891',a115429:'7730197006648',a22899:'7730197112967'};
+    // Código interno de Scanntech -> artículo de la lista del proveedor (mismo producto)
+    const INV_MISMO={"a122399":"salus-18","a122552":"salus-19","a100830":"7790580346515","a112896":"7622300990152","a101524":"7790040152014","a100190":"7622201818975","a101525":"7790040152038","a100280":"77915481","a108011":"7790580152086","a105195":"7622201752330","a100883":"7622201802967","a122004":"7622201457334","a112895":"7622300990213","a113089":"77901095","a100859":"77946829","a104342":"7730110221028","a106170":"salus-2","a106169":"salus-1","a108831":"78939363","a117523":"77969095","a103076":"7790040669109","a117911":"77969071","a113497":"7790580109646","a114962":"7622210745224","a122062":"7790580127947","a103819":"78930650","a104164":"7622201759582","a102867":"7622201752231","a112898":"7622300990114","a26874":"7790580716806","a26928":"7790580716707","a107726":"7622202049057","a102362":"7622201698522","a117657":"75027971","a100890":"78930643","a102636":"7622201698560","a122007":"7622201457396","a100321":"7730110331932","a102285":"7790580697303","a102351":"7622201698546","a100274":"77903785","a117155":"77961815","a100322":"7730110332038","a106190":"7790580199913","a100320":"7730110000517","a108966":"7622210659026","a103582":"7895144208664","aUNI000008249655":"78024465","a102355":"7622201698508","a101371":"7622201753047","a104381":"7622300226633","a103439":"7895144298047","aUNI000000000095":"7790580327415","a121410":"7622201818692","a117177":"7622300424084","a101165":"7891008121193","a107562":"78030497","a107228":"7622201759612","a116206":"77958655","a102880":"78912366","a112999":"7622300835620","a106955":"7622210641632","a100898":"7802200133099","a100184":"salus-7","a104902":"salus-8","a101595":"7730110321520","a100904":"7622210658982","a100325":"7790040711105","a105972":"7891000464908","a100889":"78925281","a100324":"7790040274303","a100285":"7790040374607","a115916":"77965387","a100304":"7790040882102","a111334":"7790580033507","a118718":"7622201806552","a120514":"7790580129415","a105968":"7790407031013","a100262":"7790040613607","a117783":"7790040430716","a105970":"7891000460207","a100888":"78916418","a106897":"7622300990701","a122006":"7622201457457","a117482":"77986375","a100833":"7790580421007","a101465":"7895800002964","a115873":"77958631","a118144":"7790580129347","a115169":"arcor-1015406","a107917":"salus-10","a100821":"salus-10","a122851":"salus-13","a118294":"salus-13","a106642":"salus-11","a118860":"salus-14","a115343":"7622210745293"};
     // En la base se guarda solo lo que cambia: inventario/{proveedores, asignados, codigos, extra, ventas}
-    const inv={prov:{},mov:{},cod:{},extra:{},ven:INV_VENTAS,vista:'art',vq:'',vp:'',vo:'u',vmax:50,cur:'sin',q:'',sel:new Set(),max:150,items:[],on:false,pend:null};
+    const inv={prov:{},mov:{},cod:{},extra:{},ven:INV_VENTAS,vista:'art',vq:'',vp:'',vo:'u',vmax:50,todo:false,cur:'sin',q:'',sel:new Set(),max:150,items:[],on:false,pend:null};
     const invEsc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
     const invNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const invBar=s=>String(s).replace(/\D/g,'').replace(/^0+/,'');
     const invMoney=v=>'$ '+v.toLocaleString('es-UY',{maximumFractionDigits:2});
     function invProvs(){return INV_BASE_PROV.concat(Object.entries(inv.prov).map(([id,p])=>[id,p.nombre]).sort((a,b)=>a[1].localeCompare(b[1])));}
     function invBuild(){
-      const ids=new Set(invProvs().map(p=>p[0])),seen=new Set(),by=new Map(),out=[];
+      const ids=new Set(invProvs().map(p=>p[0])),seen=new Set(),by=new Map(),byKey=new Map(),out=[];
       const put=o=>{
         o.b=inv.cod[o.key]||o.b;
         const to=inv.mov[o.key];if(to&&ids.has(to))o.p=to;
         if(!ids.has(o.p))o.p='sin';
-        [o.b,o.d].forEach(b=>{if(b){b=invBar(b);seen.add(b);if(!by.has(b))by.set(b,o);}});o.ven={};
+        [o.b,o.d].forEach(b=>{if(b){b=invBar(b);seen.add(b);if(!by.has(b))by.set(b,o);}});o.ven={};byKey.set(o.key,o);
         o.s=invNorm(o.n+' '+(o.b||'')+' '+(o.c||'')+' '+(o.d||''));out.push(o);
       };
       const base=INV_BASE.map(r=>({key:r[9]||r[2],p:INV_BASE_PROV[r[0]][0],n:r[1],b:r[2]||'',c:r[3]||'',u:r[4],k:r[5],v:r[6],cu:r[7],d:r[8]||''}));
@@ -2781,16 +2785,18 @@
       Object.entries(inv.extra).forEach(([key,x])=>{if(!seen.has(invBar(x.b)))put({key,p:'sin',n:x.n,b:x.b,c:'',u:0,k:0,v:x.v||0,cu:1,d:''});});
       INV_LOCALES.forEach(([l])=>((inv.ven[l]||{}).items||[]).forEach(([c,n,u,v])=>{
         const bar=/^\d{8,14}$/.test(c),key=(bar?'s':'a')+c.replace(/[^\w-]/g,'_'),cod=bar?c:inv.cod[key]||INV_COD0[key]||'';
-        let o=cod&&by.get(invBar(cod))||by.get(key);
-        if(!o){o={key,p:'sin',n,b:bar?c:cod,c:bar?'':'Scanntech '+c,u:0,k:0,v:0,cu:1,d:''};put(o);by.set(key,o);}
+        let o=cod&&by.get(invBar(cod))||(!cod&&byKey.get(INV_MISMO[key]))||byKey.get(key);
+        if(!o){o={key,p:'sin',n,b:bar?c:cod,c:bar?'':'Scanntech '+c,u:0,k:0,v:0,cu:1,d:''};put(o);}
         else if(o.key!==key)o.s+=' '+invNorm(n);
         const t=o.ven[l]||(o.ven[l]={u:0,v:0});t.u+=u;t.v+=v;
       }));
+      // El inventario muestra solo lo que tuvo ventas; el resto queda aparte y vuelve solo si se vende
+      out.forEach(o=>o.vivo=Object.values(o.ven).some(t=>t.u>0));
       inv.items=out.sort((a,b)=>a.n.localeCompare(b.n,'es'));
     }
     function invVisible(){
       const w=invNorm(inv.q).split(/\s+/).filter(Boolean);
-      const r=inv.items.filter(o=>(w.length||inv.cur==='todos'||o.p===inv.cur)&&w.every(x=>o.s.includes(x)));
+      const r=inv.items.filter(o=>(o.vivo||inv.todo)&&(w.length||inv.cur==='todos'||o.p===inv.cur)&&w.every(x=>o.s.includes(x)));
       // En "Por asignar" va primero lo que más se vende
       const t=o=>Object.values(o.ven).reduce((s,x)=>s+x.u,0);
       return inv.cur==='sin'&&!w.length?r.sort((a,b)=>t(b)-t(a)):r;
@@ -2818,9 +2824,9 @@
     }
     function invOptions(cur){return invProvs().map(([id,n])=>`<option value="${invEsc(id)}"${id===cur?' selected':''}>${invEsc(n)}</option>`).join('');}
     function invRender(){
-      const n={};inv.items.forEach(o=>n[o.p]=(n[o.p]||0)+1);
+      const lista=inv.items.filter(o=>o.vivo||inv.todo),n={},fuera=inv.items.filter(o=>!o.vivo).length;lista.forEach(o=>n[o.p]=(n[o.p]||0)+1);
       const chip=(id,name,c)=>`<button class="invChip${id==='sin'&&c?' warn':''}" data-p="${invEsc(id)}" aria-pressed="${!inv.q&&inv.cur===id}">${invEsc(name)} <b>${c}</b></button>`;
-      elById('invChips').innerHTML=invProvs().map(([id,name])=>chip(id,name,n[id]||0)).join('')+chip('todos','Todos',inv.items.length)+'<button class="invChip" data-new>+ Proveedor</button>';
+      elById('invChips').innerHTML=invProvs().map(([id,name])=>chip(id,name,n[id]||0)).join('')+chip('todos','Todos',lista.length)+'<button class="invChip" data-new>+ Proveedor</button>';
       const vis=invVisible();
       const row=o=>{
         const cost=o.k?`${invMoney(o.k/o.cu)}${o.cu>1?`<small>${invMoney(o.k)} x ${o.cu} un.</small>`:''}`:'—';
@@ -2829,6 +2835,7 @@
         return `<div class="invRow${inv.sel.has(o.key)?' on':''}" data-k="${invEsc(o.key)}"><input type="checkbox" aria-label="Marcar ${invEsc(o.n)}"${inv.sel.has(o.key)?' checked':''}><div class="invName">${invEsc(o.n)}${sub?`<small>${sub}</small>`:''}</div><div class="invCode">${code}</div><div class="invNum invCost">${cost}</div><div class="invNum invPvp">${o.v?invMoney(o.v):'—'}</div><div class="invSel"><select aria-label="Proveedor de ${invEsc(o.n)}">${invOptions(o.p)}</select></div></div>`;
       };
       elById('invList').innerHTML=vis.length?'<div class="invRow invHead"><span></span><span>Artículo</span><span>Código de barras</span><span class="invNum">Costo c/u</span><span class="invNum">Público</span><span>Proveedor</span></div>'+vis.slice(0,inv.max).map(row).join('')+(vis.length>inv.max?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.max})</button></div>`:''):`<div class="invEmpty">${inv.q?'No hay artículos con esa búsqueda.':'No hay artículos en esta sección.'}</div>`;
+      elById('invFuera').innerHTML=fuera?`${invN(fuera)} artículos sin ventas este año están fuera del inventario. <button class="invLink" data-todo>${inv.todo?'Ocultarlos':'Verlos'}</button>`:'';
       invSelBar(vis);
     }
     function invSelBar(vis){
@@ -2863,6 +2870,7 @@
       if('new' in b.dataset){elById('invNew').hidden=false;elById('invNewName').focus();return;}
       if(!inv.pend)invSay('');inv.cur=b.dataset.p;inv.q='';elById('invSearch').value='';inv.sel.clear();inv.max=150;invRender();
     });
+    elById('invFuera').addEventListener('click',e=>{if(e.target.closest('[data-todo]')){inv.todo=!inv.todo;inv.sel.clear();inv.max=150;invRender();}});
     elById('invSearch').addEventListener('input',e=>{inv.q=e.target.value.trim();inv.sel.clear();inv.max=150;invRender();});
     elById('invAll').addEventListener('change',e=>{inv.sel=new Set(e.target.checked?invVisible().map(o=>o.key):[]);invRender();});
     elById('invTo').addEventListener('change',e=>{if(e.target.value)invMoveTo([...inv.sel],e.target.value);});
@@ -2919,7 +2927,7 @@
         if(!list.length){invSay('No encontré una columna de código de barras y otra de descripción en ese archivo.',true);return;}
         const have=new Set();inv.items.forEach(o=>{if(o.b)have.add(invBar(o.b));if(o.d)have.add(invBar(o.d));});
         inv.pend=list.filter(x=>!have.has(invBar(x.b)));const ya=list.length-inv.pend.length;
-        invSay(`<span>${list.length} artículos con código: ${ya} ya están en el inventario y ${inv.pend.length} son nuevos.</span>${inv.pend.length?'<button class="btn btn-primary" id="invOk">Cargarlos en Por asignar</button>':''}<button class="btn btn-ghost" id="invNo">${inv.pend.length?'Cancelar':'Cerrar'}</button>`);
+        invSay(`<span>${list.length} artículos con código: ${ya} ya están en el inventario y ${inv.pend.length} son nuevos.</span>${inv.pend.length?'<button class="btn btn-primary" id="invOk">Cargarlos</button>':''}<button class="btn btn-ghost" id="invNo">${inv.pend.length?'Cancelar':'Cerrar'}</button>`);
       }catch(err){console.error(err);invSay('No pude leer ese archivo. Probá guardarlo como .xlsx o .csv.',true);}
     });
     elById('invMsg').addEventListener('click',async e=>{
@@ -2928,7 +2936,7 @@
       if(e.target.id==='invNo'){inv.pend=inv.vpend=null;invSay('');}
       if(e.target.id==='invOk'&&inv.pend){
         const u={},c=inv.pend.length;inv.pend.forEach(x=>u['extra/s'+invBar(x.b)]={n:x.n,b:x.b,v:x.v||0});inv.pend=null;
-        if(await invSave(u)){inv.cur='sin';invSay(c+' artículos cargados en Por asignar.');}invRefresh();
+        if(await invSave(u)){inv.cur='sin';invSay(c+' artículos cargados. Los que no tuvieron ventas este año quedan fuera de la lista hasta que se vendan.');}invRefresh();
       }
     });
 
