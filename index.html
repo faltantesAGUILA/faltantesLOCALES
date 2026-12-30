@@ -2914,6 +2914,13 @@
           [[b.e[c],b.de],[b.p[c],b.d],x?[x.p,x.d]:[]].forEach(([p,d])=>{if(p>0&&(!o.pv[q]||d>=o.pv[q][1]))o.pv[q]=[p,d];});});
         const t=o.ven[l]||(o.ven[l]={u:0,v:0});t.u+=u;t.v+=v;
       }));
+      // Productos dados de alta desde una factura con su código de Scanntech (extra/{artículo}/sc): muestran precio y suman ventas aunque todavía no se hayan vendido
+      Object.entries(inv.extra).forEach(([key,x])=>{
+        const o=x.sc&&byKey.get(key),k=o&&stkCod(x.sc);if(!o||inv.cods.has(k))return;
+        inv.cods.set(k,o);(o.cs||(o.cs=new Set())).add(k);if(!o.c)o.c='Scanntech '+x.sc;o.s+=' '+k;
+        INV_LOCALES.forEach(([l])=>{const a=(inv.pre[l]||{})[k];if(a&&a.p>0&&(!o.pv[l]||a.d>=o.pv[l][1]))o.pv[l]=[a.p,a.d];
+          const u=Object.values(inv.dia[l]||{}).reduce((s,m)=>s+((m||{})[k]||0),0);if(u>0){const t=o.ven[l]||(o.ven[l]={u:0,v:0});t.u+=u;}});
+      });
       out.forEach(o=>{const n=INV_NOM[o.key];if(n&&n!==o.n){o.n=n;o.s+=' '+invNorm(n);}});
       // El inventario muestra lo que tuvo ventas y lo que entró nuevo en una factura; el resto queda aparte y vuelve solo si se vende
       out.forEach(o=>o.vivo=o.alta||Object.values(o.ven).some(t=>t.u>0));
