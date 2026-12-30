@@ -2889,7 +2889,7 @@
       const base=INV_BASE.map(r=>({key:r[9]||r[2],p:'sin',lista:r[0]>0,n:r[1],b:r[2]||'',c:r[3]||'',u:r[4],k:r[5],v:r[6],cu:r[7],d:r[8]||''}));
       base.filter(o=>o.lista).forEach(put);
       base.filter(o=>!o.lista&&!seen.has(invBar(o.b))).forEach(put);
-      Object.entries(inv.extra).forEach(([key,x])=>{if(!seen.has(invBar(x.b)))put({key,p:'sin',n:x.n,b:x.b,c:'',u:0,k:0,v:x.v||0,cu:1,d:''});});
+      Object.entries(inv.extra).forEach(([key,x])=>{if(!x.b||!seen.has(invBar(x.b)))put({key,p:'sin',n:x.n,b:x.b||'',c:x.c||'',u:0,k:0,v:x.v||0,cu:1,d:'',alta:!!x.f,nuevo:x.f||''});});
       // Productos que aparecieron en las ventas diarias y no estaban en la lista del año: entran solos
       const enAnio=new Set(INV_LOCALES.flatMap(([l])=>((inv.ven[l]||{}).items||[]).map(x=>stkCod(x[0]))));
       const nuevos=l=>Object.entries(inv.nue).filter(([k])=>!enAnio.has(k)).map(([k,x])=>[x.c,x.n,Object.values(inv.dia[l]||{}).reduce((s,m)=>s+((m||{})[k]||0),0),0]).filter(x=>x[2]>0);
@@ -2911,8 +2911,8 @@
           [[b.e[c],b.de],[b.p[c],b.d],x?[x.p,x.d]:[]].forEach(([p,d])=>{if(p>0&&(!o.pv[q]||d>=o.pv[q][1]))o.pv[q]=[p,d];});});
         const t=o.ven[l]||(o.ven[l]={u:0,v:0});t.u+=u;t.v+=v;
       }));
-      // El inventario muestra solo lo que tuvo ventas; el resto queda aparte y vuelve solo si se vende
-      out.forEach(o=>o.vivo=Object.values(o.ven).some(t=>t.u>0));
+      // El inventario muestra lo que tuvo ventas y lo que entró nuevo en una factura; el resto queda aparte y vuelve solo si se vende
+      out.forEach(o=>o.vivo=o.alta||Object.values(o.ven).some(t=>t.u>0));
       // El costo puesto a mano manda sobre boletas y sobre la sección Cigarros
       // Costo de la última factura cargada, si es más nueva que la boleta que ya estaba. Un costo a mano vale hasta que llega una factura posterior
       out.forEach(o=>{
@@ -3375,7 +3375,7 @@
       filas.forEach(f=>f.c.sort((a,b)=>a.x-b.x));filas.sort((a,b)=>a.p-b.p||b.y-a.y);
       const txt=filas.map(f=>f.c.map(c=>c.s).join(' ')).join('\n'),bajo=(t,re)=>{const f=filas.find(r=>r.c.some(c=>c.s===t));if(!f)return '';const k=f.c.find(c=>c.s===t),m=(k.x+k.r)/2;for(const r of filas)if(r.p===f.p&&r.y<f.y&&r.y>f.y-26){const c=r.c.find(c=>re.test(c.s)&&Math.abs((c.x+c.r)/2-m)<45);if(c)return c.s;}return '';};
       const rut=bajo('RUT EMISOR',/^\d{12}$/),fecha=bajo('FECHA',/^\d\d\/\d\d\/\d{4}$/),nro=bajo('NÚMERO',/^\d+$/);if(!rut||!fecha||!nro)return null;
-      const pago=bajo('FORMA DE PAGO',/./),serie=bajo('SERIE',/^[A-Z]{1,2}$/),tipo=(txt.match(/N(?:ota|C)\.? de Cr[ée]dito|Nota de D[ée]bito|e-(?:Factura|Ticket|Remito|Resguardo)(?: Cobranza)?/i)||['e-Factura'])[0],compra=bajo('RUT COMPRADOR',/^\d{12}$/),moneda=bajo('MONEDA',/^[A-Z]{3}$/)||'UYU';
+      const pago=bajo('FORMA DE PAGO',/./),serie=bajo('SERIE',/^[A-Z]{1,2}$/),tipo=(txt.match(/N(?:ota|C)\.? de Cr[ée]dito|NC de e-(?:Factura|Ticket)|Nota de D[ée]bito|e-(?:Factura|Ticket|Remito|Resguardo)(?: Cobranza)?/i)||['e-Factura'])[0],compra=bajo('RUT COMPRADOR',/^\d{12}$/),moneda=bajo('MONEDA',/^[A-Z]{3}$/)||'UYU';
       const ih=filas.findIndex(f=>f.c.some(c=>/^Raz[óo]n Social Receptor/.test(c.s))),rec=ih<0?'':filas.slice(ih,ih+3).map(f=>f.c.filter(c=>c.x>180).map(c=>c.s).join(' ')).join(' ').replace(/^Raz[óo]n Social Receptor:\s*/,'').split('Descripción')[0].trim(),R=rec.toUpperCase();
       const l=/ARTIGAS (6|8)\d\d|PALACIO/.test(R)?'3':/BLANDEN|PARAGUAY|AMORI|PARQUE|SOLARI/.test(R)?'2':/AGRACIADA|ARACIADA|ERRANDONEA|PLAZA DE DEP/.test(R)?'1':'';
       const top=filas[0]?Math.max(...filas.filter(f=>f.p===1).map(f=>f.y)):0,em=filas.filter(f=>f.p===1&&f.y>top-90).flatMap(f=>f.c.filter(c=>c.r<215)).map(c=>c.s)[0]||'';
@@ -3392,7 +3392,7 @@
       // Hay emisores que mandan los renglones ya con IVA: se nota porque la suma da el total y no el neto
       const con=ref!=null&&Math.abs(neto-ref)<2&&Math.abs(neto-decl)>1;
       it.forEach(x=>{const iva=con?1:({TB:1.22,TM:1.1})[x.i]||1;x.t=Math.round(x.v*iva*100)/100;});
-      return {rut,em,fecha:fecha.split('/').reverse().join('-'),serie,nro,tipo,nc:/cr[ée]dito/i.test(tipo),pago:/cobranza/i.test(tipo),compra,cred:/cr/i.test(pago),moneda,l,rec,total:pagar??total,ok:ref==null?false:Math.abs(neto-(con?ref:decl))<2,it};
+      return {rut,em,fecha:fecha.split('/').reverse().join('-'),serie,nro,tipo,nc:/cr[ée]dito|^NC\b/i.test(tipo),pago:/cobranza/i.test(tipo),compra,cred:/cr/i.test(pago),moneda,l,rec,total:pagar??total,ok:ref==null?false:Math.abs(neto-(con?ref:decl))<2,it};
     }
     const facK=s=>invNorm(s).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,90)||'x',facId=f=>(f.rut+'_'+(f.serie||'A')+'_'+f.nro).replace(/[^\w-]/g,'_'),facR=v=>Math.round(v*100)/100;
     const facDia=d=>d.split('-').reverse().slice(0,2).join('/');
@@ -3429,10 +3429,13 @@
         // Si el renglón cobra la caja o funda entera (1 Skol = 12), se nota porque el costo por unidad da el de siempre recién al dividir
         const oa=r.k&&r.k!=='-'&&facItem(r.k),ba=oa&&BU[oa.key];if(ba>1&&oa.k&&r.cu&&ba!==r.u){const c=oa.k/oa.cu;if(Math.abs(Math.log(r.cu/ba/c))+.3<Math.abs(Math.log(r.cu/r.u/c)))r.u=ba;}
         if(!r.k&&!her.length){r.ops=inv.items.map(o=>[facPunto(A,o)+(f.p&&o.p===f.p?.12:0)+(o.vivo?.03:0),o]).filter(x=>x[0]>.42).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1].key);}
+        // Un renglón que no se parece a nada del inventario es un producto nuevo: se agrega al cargar la factura
+        if(!r.k&&!r.ops.length&&!f.nc&&!f.pago&&r.q>0){r.k='+';r.st='alta';}
         return r;
       });
       return f;
     }
+    const facNom=d=>d.replace(/,?\s*\[[^\]]*\]\s*$/,'').trim().toUpperCase();
     const facItem=k=>inv.items.find(o=>o.key===k)||inv.borr.find(o=>o.key===k);
     const facCosto=r=>r.cu&&r.u>0?facR(r.cu/r.u):0;
     const facPrecioPara=(k,m)=>{const x=k*m,p=x<30?1:5;return Math.ceil(facR(x/p)-.02)*p;};
@@ -3448,17 +3451,17 @@
     }
     const facG=m=>{const g=Math.round((m-1)*100);return `<b class="invGan${g<0?' mal':''}">${g}%</b>`;};
     function facOps(r){
-      const ks=[...new Set([r.k&&r.k!=='-'?r.k:'',...r.ops].filter(Boolean))].map(facItem).filter(Boolean);
-      return `<option value="">Elegir artículo…</option>${ks.map(o=>`<option value="${invEsc(o.key)}"${o.key===r.k?' selected':''}>${invEsc(o.n)}</option>`).join('')}<option value="?">Buscar otro…</option><option value="-"${r.k==='-'?' selected':''}>No cargar este renglón</option>`;
+      const ks=[...new Set([r.k&&r.k!=='-'&&r.k!=='+'?r.k:'',...r.ops].filter(Boolean))].map(facItem).filter(Boolean);
+      return `<option value="">Elegir artículo…</option>${ks.map(o=>`<option value="${invEsc(o.key)}"${o.key===r.k?' selected':''}>${invEsc(o.n)}</option>`).join('')}<option value="?">Buscar otro…</option><option value="+"${r.k==='+'?' selected':''}>+ Agregar como nuevo</option><option value="-"${r.k==='-'?' selected':''}>No cargar este renglón</option>`;
     }
     function facCard(f,i){
       const ya=inv.bols[f.id],si=f.lin.filter(r=>r.k&&r.k!=='-').length,falta=f.lin.filter(r=>!r.k).length,van=f.lin.filter(r=>r.k!=='-').length,uy=f.moneda==='UYU';
       const cab=`<div class="facCab"><div><h3>${invEsc(f.em||'Factura')}</h3><small>${invEsc(f.pago?'Recibo de pago':f.nc?'Nota de crédito':'Factura')} ${invEsc(f.serie)} ${invEsc(f.nro)} · ${salDia(f.fecha)} · ${f.cred?'Crédito':'Contado'} · <b>${uy?invMoney(f.total||0):f.moneda+' '+invN(f.total||0)}</b></small></div><button class="invLink" data-fx>${ya?'Cerrar':'Descartar'}</button></div>`;
       if(ya)return `<section class="facCard" data-i="${i}">${cab}<p class="note">Esta factura ya se cargó el ${new Date(ya.t).toLocaleDateString('es-UY')}. No se vuelve a sumar.</p></section>`;
       const row=(r,j)=>{
-        const o=r.k&&r.k!=='-'?facItem(r.k):null,c=facCosto(r),an=o&&o.k?o.k/o.cu:0,dif=an&&c?c/an-1:0,raro=an&&c&&Math.abs(Math.log(c/an))>.55,b=o&&f.loc>'0'?(inv.stk[f.loc]||{})[o.key]:null;
-        const av=[r.st==='sug'?'Sugerido: fijate que sea este.':'',raro?'El costo cambió mucho: revisá las unidades.':'',b&&b.d>f.fecha&&f.stk?'Lo contaste después de la factura: no se suma al stock.':''].filter(Boolean).join(' ');
-        return `<div class="facLin${r.k?r.k==='-'?' off':'':' falta'}" data-j="${j}"><div class="invName">${invEsc(r.d)}<small>${invN(r.q)} × ${invMoney(facR(r.q?r.t/r.q:0))} con IVA</small>${av?`<small class="facAv">${av}</small>`:''}</div><div class="facArt">${r.bus?`<input data-fbus list="facDl" placeholder="Nombre o código de barras" aria-label="Buscar artículo para ${invEsc(r.d)}">`:`<select data-fk aria-label="Artículo de ${invEsc(r.d)}">${facOps(r)}</select>`}</div><label class="facU">Trae<input data-fu type="number" inputmode="numeric" min="1" step="1" value="${r.u}" aria-label="Unidades que trae cada uno"${o?'':' disabled'}></label><div class="facC">${o?`<b>${invN(facR(r.q*r.u))} un.</b><small>${c?invMoney(c)+' c/u':'sin costo'}${an&&c&&!f.nc?` · antes ${invMoney(facR(an))}${Math.abs(dif)>=.005?` <b class="${dif>0?'facSube':'facBaja'}">${dif>0?'▲':'▼'} ${Math.round(Math.abs(dif)*100)||'<1'}%</b>`:''}`:''}</small>`:''}</div></div>`;};
+        const o=r.k&&r.k!=='-'?facItem(r.k):null,al=r.k==='+',c=facCosto(r),an=o&&o.k?o.k/o.cu:0,dif=an&&c?c/an-1:0,raro=an&&c&&Math.abs(Math.log(c/an))>.55,b=o&&f.loc>'0'?(inv.stk[f.loc]||{})[o.key]:null;
+        const av=[al?'Producto nuevo: se agrega al inventario.':'',an&&c&&!f.nc&&dif<-.005?'Bajó: te aviso, pero queda el costo de antes.':'',r.st==='sug'?'Sugerido: fijate que sea este.':'',raro?'El costo cambió mucho: revisá las unidades.':'',b&&b.d>f.fecha&&f.stk?'Lo contaste después de la factura: no se suma al stock.':''].filter(Boolean).join(' ');
+        return `<div class="facLin${r.k?r.k==='-'?' off':'':' falta'}" data-j="${j}"><div class="invName">${invEsc(r.d)}<small>${invN(r.q)} × ${invMoney(facR(r.q?r.t/r.q:0))} con IVA</small>${av?`<small class="facAv">${av}</small>`:''}</div><div class="facArt">${r.bus?`<input data-fbus list="facDl" placeholder="Nombre o código de barras" aria-label="Buscar artículo para ${invEsc(r.d)}">`:`<select data-fk aria-label="Artículo de ${invEsc(r.d)}">${facOps(r)}</select>`}</div><label class="facU">Trae<input data-fu type="number" inputmode="numeric" min="1" step="1" value="${r.u}" aria-label="Unidades que trae cada uno"${o||al?'':' disabled'}></label><div class="facC">${o||al?`<b>${invN(facR(r.q*r.u))} un.</b><small>${c?invMoney(c)+' c/u':'sin costo'}${an&&c&&!f.nc?` · antes ${invMoney(facR(an))}${Math.abs(dif)>=.005?` <b class="${dif>0?'facSube':'facBaja'}">${dif>0?'▲':'▼'} ${Math.round(Math.abs(dif)*100)||'<1'}%</b>`:''}`:''}</small>`:''}</div></div>`;};
       return `<section class="facCard" data-i="${i}">${cab}
         ${f.ot?'<p class="facAv">Esta factura es de otra empresa: por defecto solo actualiza costos.</p>':f.l==='3'?'<p class="facAv">Es de Palacio: por defecto solo actualiza costos.</p>':''}${f.ok?'':'<p class="facAv">Los renglones no suman el total de la factura: revisala antes de cargar.</p>'}
         <div class="facOpt"><label>Proveedor<select data-fp><option value="">Elegir…</option>${invProvs().filter(p=>p[0]!=='sin').map(([id,n])=>`<option value="${invEsc(id)}"${id===f.p?' selected':''}>${invEsc(n)}</option>`).join('')}</select></label><label>Local<select data-fl><option value="">Elegir…</option>${INV_LOCALES.map(([l,n])=>`<option value="${l}"${l===f.loc?' selected':''}>${n}</option>`).join('')}<option value="0"${f.loc==='0'?' selected':''}>Ninguno: solo costos</option></select></label>
@@ -3498,32 +3501,37 @@
     }
     async function facCargar(f){
       if(!f.p){invSay('Elegí el proveedor de la factura.',true);return;}if(!f.loc){invSay('Elegí a qué local entró la mercadería.',true);return;}
-      const u={},ahora=Date.now(),id=f.id,loc=f.loc>'0',it=[],e=[],cp={},J=new Map();if(inv.bols[id]){invSay('Esa factura ya está cargada.',true);return;}
+      const u={},ahora=Date.now(),id=f.id,loc=f.loc>'0',it=[],e=[],cp={},J=new Map(),nv=[],baj=[];if(inv.bols[id]){invSay('Esa factura ya está cargada.',true);return;}
+      f.lin.forEach(r=>{if(r.k!=='+')return;const k='f'+f.rut+'_'+r.dk,c=facCosto(r);r.k=k;if(facItem(k))return;nv.push(k);u['extra/'+k]={n:facNom(r.d),b:'',f:f.fecha};u['asig/'+k]=f.p;if(c)u['costof/'+k]={k:c,d:f.fecha,f:id};it.push([k,facR(r.q*r.u),c,0]);});
       f.lin.forEach(r=>{if(!r.k)return;u['mapa/'+f.rut+'/'+r.dk]=r.k==='-'?{k:'-'}:{k:r.k,u:r.u};if(r.k==='-')return;const x=J.get(r.k)||J.set(r.k,{n:0,c:0,cn:0,her:new Set()}).get(r.k),n=r.q*r.u,c=facCosto(r);x.n+=n;if(c){x.c+=c*n;x.cn+=n;}r.her.forEach(h=>x.her.add(h));});
       let sum=0,noc=0,sub=0;const S0=new Set(facSubir().map(x=>x.o.key));
       const poner=(o,c)=>{if(inv.cof[o.key]&&inv.cof[o.key].d>f.fecha||o.cd&&o.cd>f.fecha||o.cig)return false;const a=o.k?o.k/o.cu:0,v=inv.cof[o.key],x={k:c,d:f.fecha,f:id};
+        // Si el costo bajó solo se avisa: queda el de antes
+        if(a&&c<facR(a))return false;
         if(S0.has(o.key)){x.ra=v.ra;x.rp=v.rp;}else if(a>0){x.ra=facR(a);x.rp=Object.fromEntries(Object.entries(o.pv).map(([l,p])=>[l,p[0]]));}
         cp[o.key]=v||0;u['costof/'+o.key]=x;return true;};
       J.forEach((x,k)=>{
         const o=facItem(k);if(!o)return;const c=x.cn?facR(x.c/x.cn):0,a=o.k?facR(o.k/o.cu):0,n=facR(x.n);it.push([k,n,c,a]);
-        if(!f.nc&&c){poner(o,c);if(a&&c>a*1.005)sub++;
+        if(!f.nc&&c){poner(o,c);if(a&&c>a*1.005)sub++;else if(a&&c<a*.995)baj.push(`${invEsc(o.n)} (${invMoney(a)} → ${invMoney(c)})`);
           // Los gustos del mismo renglón que venían con el mismo costo también se actualizan
           x.her.forEach(h=>{const q=facItem(h);if(q&&h!==k&&!J.has(h)&&a&&q.k&&Math.abs(q.k/q.cu-a)<.01)poner(q,c);});}
         if(loc&&f.stk&&n){const b=(inv.stk[f.loc]||{})[k];if(!b)noc++;else if(b.d<=f.fecha){const q=id+'_'+e.length;e.push(q);u['entradas/'+f.loc+'/'+q]={k,q:f.nc?-n:n,t:ahora};sum++;}}
       });
-      const reg={em:f.em||'',p:f.p,n:f.serie+' '+f.nro,d:f.fecha,l:f.loc,tot:f.total||0,mo:f.moneda,t:ahora,it,e,cp};if(f.nc)reg.nc=1;if(f.pago)reg.pg=1;
+      const reg={em:f.em||'',p:f.p,n:f.serie+' '+f.nro,d:f.fecha,l:f.loc,tot:f.total||0,mo:f.moneda,t:ahora,it,e,cp};if(f.nc)reg.nc=1;if(f.pago)reg.pg=1;if(nv.length)reg.nv=nv;
       if(loc&&f.cr&&f.moneda==='UYU'&&f.total){const m=f.nc||f.pago?-f.total:f.total;reg.cr=f.pago?0:1;reg.sm=id;u['saldos/'+f.p+'/'+id]={q:f.pago?'pago':f.nc?'nota':'boleta',m,d:f.fecha,t:ahora,l:f.loc,n:reg.n};}
       u['boletas/'+id]=reg;if(INV_FAC.r[f.rut]!==f.p)u['ruts/'+f.rut]=f.p;if(f.db)u['fpend/'+id]=null;
       const i=inv.fac.indexOf(f);inv.fac.splice(i,1);
-      if(!await invSave(u)){inv.fac.splice(i,0,f);facRender();return;}
+      if(!await invSave(u)){f.lin.forEach(r=>{if(nv.includes(r.k))r.k='+';});inv.fac.splice(i,0,f);facRender();return;}
       const s=loc?salDe(f.p,f.loc):0;
-      invSay(`<span>${f.pago?'Pago cargado':f.nc?'Nota de crédito cargada':'Factura cargada'}: ${invEsc(salNom(f.p))} ${invEsc(reg.n)}. ${[f.pago?'':it.length+(it.length===1?' artículo':' artículos'),sum?sum+(f.nc?(sum===1?' restado':' restados')+' del stock':(sum===1?' sumado':' sumados')+' al stock'):'',noc?noc+(noc===1?' sin contar todavía, no suma stock':' sin contar todavía, no suman stock'):'',sub?`<b>${sub===1?'1 subió':sub+' subieron'} de costo</b>`:'',reg.sm?`saldo en ${INV_LOCALES.find(x=>x[0]===f.loc)[1]}: ${invMoney(s)}`:''].filter(Boolean).join(' · ')}.</span><button class="btn btn-ghost" data-fdes="${invEsc(id)}">Deshacer</button>`);
+      invSay(`<span>${f.pago?'Pago cargado':f.nc?'Nota de crédito cargada':'Factura cargada'}: ${invEsc(salNom(f.p))} ${invEsc(reg.n)}. ${[f.pago?'':it.length+(it.length===1?' artículo':' artículos'),sum?sum+(f.nc?(sum===1?' restado':' restados')+' del stock':(sum===1?' sumado':' sumados')+' al stock'):'',noc?noc+(noc===1?' sin contar todavía, no suma stock':' sin contar todavía, no suman stock'):'',sub?`<b>${sub===1?'1 subió':sub+' subieron'} de costo</b>`:'',nv.length?nv.length+(nv.length===1?' producto nuevo agregado':' productos nuevos agregados')+' al inventario':'',baj.length?`<b>Bajó el costo, sin cambiarlo:</b> ${baj.join(', ')}`:'',reg.sm?`saldo en ${INV_LOCALES.find(x=>x[0]===f.loc)[1]}: ${invMoney(s)}`:''].filter(Boolean).join(' · ')}.</span><button class="btn btn-ghost" data-fdes="${invEsc(id)}">Deshacer</button>`);
       facRender();
     }
     async function facAnular(id){
       const b=inv.bols[id];if(!b)return;const u={['boletas/'+id]:null};
       Object.values(b.e||{}).forEach(q=>u['entradas/'+b.l+'/'+q]=null);if(b.sm)u['saldos/'+b.p+'/'+b.sm]=null;
       Object.entries(b.cp||{}).forEach(([k,v])=>{if(inv.cof[k]&&inv.cof[k].f===id)u['costof/'+k]=v||null;});
+      // Los productos que entraron con esta factura se van con ella, salvo que otra factura también los traiga
+      Object.values(b.nv||{}).forEach(k=>{if(!Object.entries(inv.bols).some(([q,x])=>q!==id&&x&&Object.values(x.it||{}).some(y=>y[0]===k)))['extra/','asig/','costof/'].forEach(q=>u[q+k]=null);});
       if(await invSave(u)){invSay('Factura anulada: se sacó del stock, del saldo y de los costos.');if(inv.vista==='fac')facRender();}
     }
     elById('invVFac').addEventListener('click',()=>invView('fac'));
