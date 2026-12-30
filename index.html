@@ -297,7 +297,7 @@
     .invBar label input{width:20px;height:20px;padding:0;margin:0;accent-color:#a698ff}
     .invMove{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .invList{border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;background:var(--card);overflow:hidden}
-    .invRow{display:grid;grid-template-columns:34px minmax(0,1fr) 190px 120px 90px 180px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--border)}
+    .invRow{display:grid;grid-template-columns:34px minmax(0,1fr) 145px 105px 185px 165px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--border)}
     .invRow:first-child{border-top:none}
     .invRow.on{background:#25233d}
     .invHead{background:#222635;color:#c5cbe0;font-size:13px;font-weight:600}
@@ -333,6 +333,7 @@
     .stkRow:first-child{border-top:none}
     .stkNow{text-align:right;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
     .stkNow.no{color:var(--muted);font-size:14px;font-weight:400}.stkNow.bajo{color:#ff9aa8}.stkNow small{display:block;font-size:13px;font-weight:600}
+    .invGan{display:inline-block;margin-left:7px;color:#6fd6a8;font-size:13px;font-weight:600}.invGan.mal{color:#ff9aa8}
     .invPv2{display:block;white-space:nowrap}.invPv2 small{display:inline;color:var(--muted)}
     .stkRow.falta{background:rgba(255,80,105,.12);box-shadow:inset 3px 0 #ff5c74}.invFalta{color:#ff9aa8!important;font-weight:600}
     .stkFaltan{background:none;border:0;padding:0;color:#ff9aa8;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -2851,9 +2852,11 @@
       return inv.cur==='sin'&&!w.length?r.sort((a,b)=>t(b)-t(a)):r;
     }
     const invN=v=>v.toLocaleString('es-UY',{maximumFractionDigits:2});
+    // % de ganancia sobre el costo (los dos con IVA)
+    const invGan=(o,p)=>{const c=o.k/o.cu;if(!(c>0&&p>0))return '';const g=Math.round((p/c-1)*100);return `<b class="invGan${p<c?' mal':''}" title="Ganancia sobre el costo">${g>0?'+':p<c&&!g?'-':''}${g}%</b>`;};
     // Precio de venta actual en Scanntech; si cambia de un local a otro se ven los dos
     const invPrecio=o=>{const x=INV_LOCALES.filter(([l])=>o.pv[l]).map(([l,n])=>[n.replace('El Aguila ',''),o.pv[l][0]]);
-      return !x.length?'—':x.length<2||x[0][1]===x[1][1]?invMoney(x[0][1]):x.map(([n,p])=>`<span class="invPv2"><small>${invEsc(n)}</small> ${invMoney(p)}</span>`).join('');};
+      return !x.length?'—':x.length<2||x[0][1]===x[1][1]?invMoney(x[0][1])+invGan(o,x[0][1]):x.map(([n,p])=>`<span class="invPv2"><small>${invEsc(n)}</small> ${invMoney(p)}${invGan(o,p)}</span>`).join('');};
     const invSold=o=>{const t=INV_LOCALES.filter(([l])=>o.ven[l]&&o.ven[l].u>0).map(([l,n])=>n.replace('El Aguila ','')+' '+invN(o.ven[l].u));return t.length?'Vendidos: '+t.join(' · '):'';};
     function venRender(){
       const w=invNorm(inv.vq).split(/\s+/).filter(Boolean),pn=Object.fromEntries(invProvs());
@@ -2888,7 +2891,7 @@
         const sub=[o.nuevo?'Nuevo, desde el '+o.nuevo.split('-').reverse().join('/'):'',o.c?(o.c.startsWith('Scanntech')?'':'Cód. ')+invEsc(o.c):'',o.u>1?'Caja/pack x '+o.u:'',invSold(o),o.bol?'Costo de boleta '+o.bol+' (con IVA)':''].filter(Boolean).join(' · ');
         return `<div class="invRow${inv.sel.has(o.key)?' on':''}" data-k="${invEsc(o.key)}"><input type="checkbox" aria-label="Marcar ${invEsc(o.n)}"${inv.sel.has(o.key)?' checked':''}><div class="invName">${invEsc(o.n)}${sub?`<small>${sub}</small>`:''}${(c=>c.length?`<small class="invFalta">Comprar: ${c.join(' · ')}</small>`:'')(comp.filter(([,c])=>c[o.key]).map(([a,c])=>invEsc(a)+' '+invN(c[o.key])))}</div><div class="invCode">${code}</div><div class="invNum invCost">${cost}</div><div class="invNum invPvp">${invPrecio(o)}</div><div class="invSel"><select aria-label="Proveedor de ${invEsc(o.n)}">${invOptions(o.p)}</select></div></div>`;
       };
-      elById('invList').innerHTML=vis.length?'<div class="invRow invHead"><span></span><span>Artículo</span><span>Código de barras</span><span class="invNum">Costo c/u</span><span class="invNum">Venta</span><span>Proveedor</span></div>'+vis.slice(0,inv.max).map(row).join('')+(vis.length>inv.max?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.max})</button></div>`:''):`<div class="invEmpty">${inv.q?'No hay artículos con esa búsqueda.':'No hay artículos en esta sección.'}</div>`;
+      elById('invList').innerHTML=vis.length?'<div class="invRow invHead"><span></span><span>Artículo</span><span>Código de barras</span><span class="invNum">Costo c/u</span><span class="invNum">Venta y ganancia</span><span>Proveedor</span></div>'+vis.slice(0,inv.max).map(row).join('')+(vis.length>inv.max?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.max})</button></div>`:''):`<div class="invEmpty">${inv.q?'No hay artículos con esa búsqueda.':'No hay artículos en esta sección.'}</div>`;
       elById('invFuera').innerHTML=fuera?`${invN(fuera)} artículos sin ventas este año están fuera del inventario. <button class="invLink" data-todo>${inv.todo?'Ocultarlos':'Verlos'}</button>`:'';
       invSelBar(vis);
     }
@@ -3063,7 +3066,7 @@
       const vis=inv.items.filter(o=>(w.length?o.vivo||suyo(o):suyo(o))&&(!inv.sp||o.p===inv.sp)&&w.every(x=>o.s.includes(x))&&(inv.sv==='falta'?!(o.key in now):inv.sv==='comprar'?!!falta[o.key]:true))
         .sort((a,b)=>((b.ven[l]||{}).u||0)-((a.ven[l]||{}).u||0));
       const row=o=>{const si=o.key in now,q=si?Math.round(now[o.key]*100)/100:0,f=falta[o.key]||0,m=Math.ceil(Math.round((sem[o.key]||0)*100)/100),b=(inv.stk[l]||{})[o.key];
-        const sub=[pn[o.p],m?'Mínimo por semana: '+invN(m):'',o.k?'Costo '+invMoney(o.k/o.cu):'',o.pv[l]?'Venta '+invMoney(o.pv[l][0]):'',si?'Contado el '+b.d.split('-').reverse().slice(0,2).join('/')+': '+invN(b.q):''].filter(Boolean).map(invEsc).join(' · ');
+        const sub=[pn[o.p],m?'Mínimo por semana: '+invN(m):'',o.k?'Costo '+invMoney(o.k/o.cu):'',o.pv[l]?'Venta '+invMoney(o.pv[l][0]):'',si?'Contado el '+b.d.split('-').reverse().slice(0,2).join('/')+': '+invN(b.q):''].filter(Boolean).map(invEsc).map(t=>t.startsWith('Venta ')?t+invGan(o,o.pv[l][0]):t).join(' · ');
         return `<div class="stkRow${f?' falta':''}" data-k="${invEsc(o.key)}"><div class="invName">${invEsc(o.n)}<small>${sub}</small></div><div class="stkNow${f||si&&q<0?' bajo':si?'':' no'}">${si?invN(q):'sin contar'}${f?`<small>Comprar ${invN(f)}</small>`:''}</div><input data-q type="number" inputmode="decimal" min="0" step="any" placeholder="Contar" aria-label="Contar ${invEsc(o.n)}"><div class="stkAdd"><input data-e type="number" inputmode="decimal" step="any" placeholder="Entró" aria-label="Entró de ${invEsc(o.n)}"${si?'':' disabled'}><button data-add aria-label="Sumar lo que entró de ${invEsc(o.n)}"${si?'':' disabled'}>+</button></div></div>`;};
       elById('stkList').innerHTML=vis.length?'<div class="stkRow invHead"><span>Artículo</span><span class="invNum">Hay</span><span>Contar</span><span>Entró mercadería</span></div>'+vis.slice(0,inv.smax).map(row).join('')+(vis.length>inv.smax?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.smax})</button></div>`:''):'<div class="invEmpty">No hay artículos para mostrar.</div>';
     }
