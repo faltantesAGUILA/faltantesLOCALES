@@ -3462,8 +3462,8 @@
         // Si el renglón cobra la caja o funda entera (1 Skol = 12), se nota porque el costo por unidad da el de siempre recién al dividir
         const oa=r.k&&r.k!=='-'&&facItem(r.k),ba=oa&&BU[oa.key];if(ba>1&&oa.k&&r.cu&&ba!==r.u){const c=oa.k/oa.cu;if(Math.abs(Math.log(r.cu/ba/c))+.3<Math.abs(Math.log(r.cu/r.u/c)))r.u=ba;}
         if(!r.k&&!her.length){r.ops=inv.items.map(o=>[facPunto(A,o)+(f.p&&o.p===f.p?.12:0)+(o.vivo?.03:0),o]).filter(x=>x[0]>.42).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>x[1].key);}
-        // Un renglón que no se parece a nada del inventario es un producto nuevo: se agrega al cargar la factura
-        if(!r.k&&!r.ops.length&&!f.nc&&!f.pago&&r.q>0){r.k='+';r.st='alta';}
+        // Un renglón que no se parece a nada del inventario es un producto nuevo: se agrega al cargar la factura. Las de Palacio y otras empresas solo actualizan costos: no suman productos
+        if(!r.k&&!r.ops.length&&!f.nc&&!f.pago&&f.loc!=='0'&&r.q>0){r.k='+';r.st='alta';}
         return r;
       });
       return f;
@@ -3535,7 +3535,7 @@
     async function facCargar(f){
       if(!f.p){invSay('Elegí el proveedor de la factura.',true);return;}if(!f.loc){invSay('Elegí a qué local entró la mercadería.',true);return;}
       const u={},ahora=Date.now(),id=f.id,loc=f.loc>'0',it=[],e=[],cp={},J=new Map(),nv=[],baj=[];if(inv.bols[id]){invSay('Esa factura ya está cargada.',true);return;}
-      f.lin.forEach(r=>{if(r.k!=='+')return;const k='f'+f.rut+'_'+r.dk,c=facCosto(r);r.k=k;if(facItem(k))return;nv.push(k);u['extra/'+k]={n:facNom(r.d),b:'',f:f.fecha};u['asig/'+k]=f.p;if(c)u['costof/'+k]={k:c,d:f.fecha,f:id};it.push([k,facR(r.q*r.u),c,0]);});
+      f.lin.forEach(r=>{if(r.k!=='+')return;const k='f'+f.rut+'_'+r.dk,c=facCosto(r);r.k=k;if(facItem(k)){if(inv.bor[k])u['borrados/'+k]=null;return;}nv.push(k);u['extra/'+k]={n:facNom(r.d),b:'',f:f.fecha};u['asig/'+k]=f.p;if(c)u['costof/'+k]={k:c,d:f.fecha,f:id};it.push([k,facR(r.q*r.u),c,0]);});
       f.lin.forEach(r=>{if(!r.k)return;u['mapa/'+f.rut+'/'+r.dk]=r.k==='-'?{k:'-'}:{k:r.k,u:r.u};if(r.k==='-')return;const x=J.get(r.k)||J.set(r.k,{n:0,c:0,cn:0,her:new Set()}).get(r.k),n=r.q*r.u,c=facCosto(r);x.n+=n;if(c){x.c+=c*n;x.cn+=n;}r.her.forEach(h=>x.her.add(h));});
       let sum=0,noc=0,sub=0;const S0=new Set(facSubir().map(x=>x.o.key));
       const poner=(o,c)=>{if(inv.cof[o.key]&&inv.cof[o.key].d>f.fecha||o.cd&&o.cd>f.fecha||o.cig)return false;const a=o.k?o.k/o.cu:0,v=inv.cof[o.key],x={k:c,d:f.fecha,f:id};
