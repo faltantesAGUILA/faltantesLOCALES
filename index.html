@@ -2807,6 +2807,8 @@
     const invMoney=v=>'$ '+v.toLocaleString('es-UY',{maximumFractionDigits:2});
     const invPropios=()=>Object.entries(inv.prov).filter(([,p])=>p&&p.nombre).map(([id,p])=>[id,p.nombre]);
     function invProvs(){return INV_BASE_PROV.concat(INV_BOLETAS.provs.filter(p=>!(inv.prov[p[0]]||{}).oculto).concat(invPropios()).sort((a,b)=>a[1].localeCompare(b[1])));}
+    // Cigarros: el costo sale de los precios de la sección Cigarros (cartón de 10), así se actualiza solo cuando se cambia ahí
+    const invCig=n=>{const k=invNorm(n).replace(/\/.*$/,'').trim().replace(/^coronado\b/,'coro').replace(/^california\b/,'calif').replace(/^marlboro\b/,'malboro').replace(/\s+/g,'_'),x=(inv.cig||{})[k];return x&&x.costo>0?x.costo:0;};
     function invBuild(){
       inv.cods=new Map();const ids=new Set(invProvs().map(p=>p[0])),seen=new Set(),by=new Map(),byKey=new Map(),out=[];
       const put=o=>{
@@ -2834,6 +2836,7 @@
           if(!ids.has(inv.mov[o.key])&&ids.has(bo[0]))o.p=bo[0];
           if(bo[1]){o.k=bo[1];o.cu=1;o.bol=bo[2];}
         }
+        const ct=invCig(n);if(ct){o.k=ct;o.cu=10;o.cig=true;o.bol='';}
         const bs=[].concat(INV_BAR[c]||[]);if(bs.length&&!inv.cod[o.key]&&!bs.includes(o.b))o.b=bs[0];bs.forEach(x=>{if(!o.s.includes(x))o.s+=' '+x;});
         // Precio de venta: la lista de Scanntech o lo cobrado en las ventas diarias, lo que sea más nuevo
         INV_LOCALES.forEach(([q])=>{const b=INV_PV[q]||{p:{},e:{}},x=(inv.pre[q]||{})[stkCod(c)];
@@ -2888,7 +2891,7 @@
       const row=o=>{
         const cost=o.k?`${invMoney(o.k/o.cu)}${o.cu>1?`<small>${invMoney(o.k)} x ${o.cu} un.</small>`:''}`:'—';
         const code=o.b?invEsc(o.b):`<input data-code inputmode="numeric" placeholder="Escanear código" aria-label="Código de barras de ${invEsc(o.n)}">`;
-        const sub=[o.nuevo?'Nuevo, desde el '+o.nuevo.split('-').reverse().join('/'):'',o.c?(o.c.startsWith('Scanntech')?'':'Cód. ')+invEsc(o.c):'',o.u>1?'Caja/pack x '+o.u:'',invSold(o),o.bol?(o.bol[0]==='Á'?'Costo de Águila '+o.bol.slice(1):'Costo de boleta '+o.bol)+' (con IVA)':''].filter(Boolean).join(' · ');
+        const sub=[o.nuevo?'Nuevo, desde el '+o.nuevo.split('-').reverse().join('/'):'',o.c?(o.c.startsWith('Scanntech')?'':'Cód. ')+invEsc(o.c):'',o.u>1?'Caja/pack x '+o.u:'',invSold(o),o.bol?(o.bol[0]==='Á'?'Costo de Águila '+o.bol.slice(1):'Costo de boleta '+o.bol)+' (con IVA)':'',o.cig?'Costo de la sección Cigarros':''].filter(Boolean).join(' · ');
         return `<div class="invRow${inv.sel.has(o.key)?' on':''}" data-k="${invEsc(o.key)}"><input type="checkbox" aria-label="Marcar ${invEsc(o.n)}"${inv.sel.has(o.key)?' checked':''}><div class="invName">${invEsc(o.n)}${sub?`<small>${sub}</small>`:''}${(c=>c.length?`<small class="invFalta">Comprar: ${c.join(' · ')}</small>`:'')(comp.filter(([,c])=>c[o.key]).map(([a,c])=>invEsc(a)+' '+invN(c[o.key])))}</div><div class="invCode">${code}</div><div class="invNum invCost">${cost}</div><div class="invNum invPvp">${invPrecio(o)}</div><div class="invSel"><select aria-label="Proveedor de ${invEsc(o.n)}">${invOptions(o.p)}</select></div></div>`;
       };
       elById('invList').innerHTML=vis.length?'<div class="invRow invHead"><span></span><span>Artículo</span><span>Código de barras</span><span class="invNum">Costo c/u</span><span class="invNum">Venta y ganancia</span><span>Proveedor</span></div>'+vis.slice(0,inv.max).map(row).join('')+(vis.length>inv.max?`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.max})</button></div>`:''):`<div class="invEmpty">${inv.q?'No hay artículos con esa búsqueda.':'No hay artículos en esta sección.'}</div>`;
@@ -2915,6 +2918,7 @@
     }
     function loadInv(){
       if(inv.on)return;inv.on=true;invRefresh();
+      db.ref('cigarrosPrecios').on('value',s=>{inv.cig=s.val()||{};const a=document.activeElement;if(a&&a.matches('#invList [data-code],#stkList input')&&a.value)return invBuild();invRefresh();});
       db.ref('inventario').on('value',s=>{
         const v=s.val()||{};inv.prov=v.provs||{};inv.mov=v.asig||{};inv.cod=v.codigos||{};inv.extra=v.extra||{};inv.stk=v.stock||{};inv.ent=v.entradas||{};inv.dia=v.dia||{};inv.nue=v.nuevos||{};inv.pre=v.precios||{};inv.ven=Object.assign({},INV_VENTAS,v.ventas||{});
         if(document.activeElement&&document.activeElement.matches('#invList [data-code]')&&document.activeElement.value)return invBuild();
