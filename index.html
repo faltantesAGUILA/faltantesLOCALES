@@ -436,7 +436,7 @@
     .stkDudD{margin:0 0 12px;border:1px solid #5b4a2a;border-radius:11px}.stkDudD summary{padding:11px 14px;color:#f3c777;font-weight:600;cursor:pointer}#stkDud{padding:0 10px}
     .stkStick{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 0 0}
     .stkStick>input{flex:1 1 220px;min-width:0;min-height:44px;background:#10121a}.stkStick select{min-width:0;min-height:44px;background-color:#202432}
-    .stkStick .stkModo{margin:0;gap:8px;flex-wrap:nowrap;white-space:nowrap;font-weight:400;color:var(--muted)}.stkModo select{font-weight:600}.stkModo select.elegi{border-color:#f3c777;color:#f3c777}
+    .stkStick .stkModo{margin:0;gap:8px;flex-wrap:nowrap;white-space:nowrap;font-weight:400;color:var(--muted)}.stkModo select{font-weight:600}
     .stkRow{grid-template-columns:minmax(0,1fr) 76px 88px 130px 104px 104px 158px;gap:12px;padding:8px 16px}
     .stkRow.invHead{padding:11px 16px}.stkRow:not(.invHead):hover,.stkRow:focus-within{background:#222639}
     .stkNom{display:block;width:100%;min-width:0;padding:0;border:0;background:none;color:var(--text);font:inherit;font-weight:600;text-align:left;overflow-wrap:anywhere;cursor:default}.stkNom small{display:block;margin-top:2px;color:var(--muted);font-weight:400;font-size:13px}.conCore>.stkNom{flex:1}
@@ -458,7 +458,7 @@
       .stkRow{grid-template-columns:minmax(0,1fr) 92px;gap:2px 12px;padding:10px 12px}.stkRow .invName{grid-column:1;padding-right:0}.stkNom{min-height:44px;cursor:pointer}
       .stkRow input[data-q]{grid-column:2;grid-row:1;order:0;min-height:48px;font-size:20px;scroll-margin-block:190px 100px}.stkCom{grid-column:1/-1;order:0;padding-left:42px;text-align:left;font-size:13px}.stkCom:empty{display:none}
       .stkDet{display:none}.stkRow.ab .stkDet{display:grid;grid-column:1/-1;grid-row:3;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;padding:12px;border-radius:10px;background:#10121a}.stkD{text-align:left}.stkD small{display:block;color:var(--muted)}.stkDet .stkAdd{grid-column:1/-1;order:0}
-      #inv[data-v=stk] #invMsg{bottom:calc(76px + env(safe-area-inset-bottom))}
+      #inv[data-v=stk] #invMsg{top:calc(8px + env(safe-area-inset-top));bottom:auto}
       .salCards{gap:6px}.salCards>*{padding:10px;border-radius:11px;font-size:12px}#salLoc b{font-size:18px}
       .salRow{grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;padding:8px 12px}.salAn{min-width:0;min-height:44px;padding:8px 11px}.salSaldo{font-size:17px}
     }
@@ -527,7 +527,7 @@
           <input id="stkSearch" type="search" placeholder="Buscar o escanear código…" aria-label="Buscar en el stock por nombre o código de barras">
           <select id="stkProv" aria-label="Proveedor"></select>
           <select id="stkVer" aria-label="Mostrar"><option value="">Todos</option><option value="core">★ Core</option><option value="falta">Sin contar</option><option value="comprar">Hay que comprar</option></select>
-          <label class="stkModo"><span>Contando</span><select id="stkModo"><option value="">Elegí cuándo contás…</option><option value="a">Antes de abrir</option><option value="c">Después de cerrar</option><option value="o">Con el local abierto</option></select></label>
+          <label class="stkModo"><span>Contando</span><select id="stkModo"><option value="o">Con el local abierto</option><option value="a">Antes de abrir</option><option value="c">Con el local ya cerrado por hoy</option></select></label>
         </div>
         <div id="stkList" class="invList"></div>
         <p id="stkPie" class="note"></p>
@@ -3609,7 +3609,7 @@ invIr(b.dataset.p);
       elById('stkLoc').innerHTML=(invPC()?`<button data-l="" aria-pressed="${dos}">Los dos</button>`:'')+INV_LOCALES.map(([id,n])=>`<button data-l="${id}" aria-pressed="${!dos&&id===ls[0]}">${n}</button>`).join('');
       invPoner('stkProv','<option value="">Todos los proveedores</option>'+invProvs().map(([id,n])=>`<option value="${invEsc(id)}">${invEsc(n)}</option>`).join(''));elById('stkProv').value=inv.sp;
       const du=ls.map(l=>{const h=stkDudas(l);return h?`<div data-l="${l}">${dos?'<h3>'+INV_LOCALES.find(x=>x[0]===l)[1]+'</h3>':''}${h}</div>`:'';}).join(''),nd=(du.match(/class="stkDu"/g)||[]).length;
-      invPoner('stkDud',du);elById('stkDudD').hidden=!nd;elById('stkDudN').textContent=nd===1?'1 cosa para revisar de las boletas y ventas':nd+' cosas para revisar de las boletas y ventas';elById('stkModo').value=inv.cm||'';elById('stkModo').classList.toggle('elegi',!inv.cm);
+      invPoner('stkDud',du);elById('stkDudD').hidden=!nd;elById('stkDudN').textContent=nd===1?'1 cosa para revisar de las boletas y ventas':nd+' cosas para revisar de las boletas y ventas';elById('stkModo').value=inv.cm||'o';
     }
     // Los dos locales en el mismo renglón
     function stkRender2(){
@@ -3661,15 +3661,15 @@ invIr(b.dataset.p);
     async function stkSave(u,ok){const f=document.activeElement,k=f&&f.closest&&f.closest('.stkRow[data-k]'),id=k&&k.dataset.k,en=f&&f.closest&&f.closest('#stkList [data-l]'),t=f&&('q' in f.dataset?'[data-q]':'e' in f.dataset?'[data-e]':'')&&(en?`[data-l="${en.dataset.l}"] `:'')+('q' in f.dataset?'[data-q]':'[data-e]');if(await invSave(u))invSay(ok);
       const r=id&&[...document.querySelectorAll('.stkRow[data-k]')].find(x=>x.dataset.k===id),n=r&&t&&r.querySelector(t);if(n&&!n.disabled)n.focus();}
     function stkNum(i){const v=parseFloat(i.value);return i.value.trim()!==''&&isFinite(v)?v:null;}
+    // Sin elegir nada se cuenta como con el local abierto: y = lo vendido ese día antes de contar, que la carga de la noche corrige con la hora de cada ticket
     // El día se toma según cuándo se contó: después de cerrar y pasada la medianoche vale el día anterior
-    function stkContar(i){const k=i.closest('[data-k]').dataset.k,q=stkNum(i),l=stkL(i),c=inv.cm;if(q===null)return;if(q<0){invSay('El stock contado no puede ser menor que cero.',true);return;}
-      if(!c){invSay('Antes de contar, elegí en “Contando” si contás antes de abrir, después de cerrar o con el local abierto. Lo que escribiste no se guardó.',true);elById('stkModo').focus();return;}
-      const f=c==='c'&&new Date().getHours()<6?stkMas(stkHoy(),-1):stkHoy(),hay=!!(inv.dia[l]||{})[f];i.value='';
-      return stkSave({['stock/'+l+'/'+k]:{q,t:Date.now(),d:f,y:c==='o'?stkDelDia(l,k,f):0,c}},`Guardado: ${invEsc(inv.items.find(o=>o.key===k).n)}, ${invN(q)} en ${INV_LOCALES.find(x=>x[0]===l)[1]}.${c==='o'&&!hay?' <b>Ojo:</b> todavía no están cargadas las ventas de hoy. Lo que se vendió antes de contar se va a descontar igual.':''}`);}
+    function stkContar(i){const k=i.closest('[data-k]').dataset.k,q=stkNum(i),l=stkL(i),c=inv.cm||'o';if(q===null)return;if(q<0){invSay('El stock contado no puede ser menor que cero.',true);return;}
+      const f=c==='c'&&new Date().getHours()<6?stkMas(stkHoy(),-1):stkHoy();i.value='';
+      return stkSave({['stock/'+l+'/'+k]:{q,t:Date.now(),d:f,y:c==='o'?stkDelDia(l,k,f):0,c}},`Guardado: ${invEsc(inv.items.find(o=>o.key===k).n)}, ${invN(q)} en ${INV_LOCALES.find(x=>x[0]===l)[1]}.`);}
     function stkEntro(i){const k=i.closest('[data-k]').dataset.k,q=stkNum(i),l=stkL(i);if(!q)return;i.value='';
       const ya=q>0&&stkBol(l).find(x=>x.k===k&&x.q>0&&x.e!=='no'&&x.b.d>=stkMas(stkHoy(),-4));
       return stkSave({['entradas/'+l+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)]:{k,q,t:Date.now()}},`${q>0?'Sumado':'Restado'}: ${invN(Math.abs(q))} de ${invEsc(inv.items.find(o=>o.key===k).n)}.${ya?` <b>Ojo:</b> la boleta ${invEsc(ya.b.n)} del ${facDia(ya.b.d)} ya trae ${invN(ya.q)} de este artículo. Fijate arriba si es la misma mercadería.`:''}`);}
-    elById('stkModo').addEventListener('change',e=>{inv.cm=e.target.value;invSay(inv.cm==='o'?'Con el local abierto: cargá primero las ventas de hoy hasta este momento, así no se descuentan dos veces.':'');});
+    elById('stkModo').addEventListener('change',e=>{inv.cm=e.target.value;});
     elById('stkDud').addEventListener('click',e=>{const rb=e.target.closest('[data-rubok],[data-rubpre]');if(rb)return rubGuarda(rb.closest('[data-rub]'),'rubpre' in rb.dataset);const b=e.target.closest('[data-lle]'),c=e.target.closest('[data-fcor]');if(b)stkLlego(b.closest('[data-du]').dataset.du,b.dataset.lle,stkL(b));else if(c)facAnular(c.dataset.fcor,true);});
     elById('invVStk').addEventListener('click',()=>invView('stk'));
     elById('stkLoc').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){inv.dos=!b.dataset.l;if(b.dataset.l)inv.sl=b.dataset.l;inv.smax=100;invSay('');stkRender();}});
@@ -3686,7 +3686,6 @@ invIr(b.dataset.p);
       if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&'q' in e.target.dataset&&!e.target.value){const o=[...e.target.closest('.stkRow').querySelectorAll('[data-q]')][e.key==='ArrowRight'?1:0];if(o){e.preventDefault();o.focus();}return;}
       const d=e.key==='Enter'||e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d||!('q' in e.target.dataset))return;
       e.preventDefault();const lo=stkL(e.target),Q=()=>[...document.querySelectorAll('#stkList [data-q]')].filter(x=>stkL(x)===lo),i=Q().indexOf(e.target),k=(Q()[i+d]||e.target).closest('[data-k]').dataset.k;
-      if(e.target.value.trim()!==''&&!inv.cm){stkContar(e.target);return;}
       // Al mover el foco el navegador avisa el cambio y se guarda
       const r=[...document.querySelectorAll('.stkRow[data-k]')].find(x=>x.dataset.k===k);const q=r&&[...r.querySelectorAll('[data-q]')].find(x=>stkL(x)===lo);if(q===e.target){if(q.value.trim()!=='')stkContar(q);}else if(q)q.focus();
     });
