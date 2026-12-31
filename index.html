@@ -443,7 +443,7 @@
     .stkDet{display:contents}.stkD{text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.stkD small{display:none}.stkDet .stkAdd{order:3}
     .stkCom{order:1;text-align:right;color:#ff9aa8;font-size:14px;font-weight:600;white-space:nowrap}
     .stkRow input[data-q]{order:2;min-height:44px;padding:4px 6px;text-align:center;font-size:19px;font-weight:700;appearance:textfield}.stkRow input::-webkit-inner-spin-button{appearance:none}
-    .stkRow input[data-q]::placeholder{color:#8a92ab;font-size:14px;font-weight:400;opacity:1}.stkRow input[data-q].si{background:#302e50;border-color:#675da0}.stkRow input[data-q].si::placeholder{color:#ded9ff;font-size:19px;font-weight:700}.stkRow input[data-q].neg::placeholder{color:#ff9aa8}.stkRow input[data-q]:focus::placeholder{opacity:.5}
+    .stkRow input[data-q]::placeholder{color:#8a92ab;font-size:14px;font-weight:400;opacity:1}.stkRow input[data-q].si{background:#302e50;border-color:#675da0}.stkRow input[data-q].si::placeholder{color:#ded9ff;font-size:19px;font-weight:700}.stkRow input[data-q].neg::placeholder{color:#ff9aa8}.stkRow input[data-q]:not(.si):focus::placeholder{opacity:.5}.stkNom .stkOk{display:block;margin-top:2px;color:#7ee2a8;font-size:14px;font-weight:600}
     .stkRow input[data-q]{scroll-margin-block:130px 80px}#stkPie{margin-top:14px}
     #inv[data-v=stk] #invMsg{position:fixed;top:auto;bottom:20px;left:50%;z-index:20;width:min(720px,calc(100vw - 24px));transform:translateX(-50%)}#inv[data-v=stk] .invMsg{max-height:50dvh;margin:0;overflow:auto;border-color:#4d447d}#inv[data-v=stk] .invMsg.err{border-color:#a34a5c}
     .salCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.salCards>*{padding:16px 20px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(110deg,#1e2131,#191c28);color:#b6bdd2;font:inherit;font-size:14px;text-align:left}
@@ -3358,7 +3358,7 @@
         setTimeout(preAnotar,0);
         if(document.querySelector('#invList [data-costoin],[data-minin]:focus'))return invBuild();
         if(document.activeElement&&document.activeElement.matches('#invList [data-code]')&&document.activeElement.value)return invBuild();
-        if([...document.querySelectorAll('#stkList input')].some(i=>i.value))return invBuild();
+        if([...document.querySelectorAll('#stkList input')].some(i=>i.value)){invBuild();if(inv.vista==='stk')stkRender();return;}
         invRefresh();
       },e=>{console.error('Inventario',e);invSay('La base no dejó leer el inventario. Ves el catálogo, pero los cambios no se van a guardar.',true);});
     }
@@ -3618,7 +3618,7 @@ invIr(b.dataset.p);
       const X=INV_LOCALES.map(([l,n])=>{const now=stkCalc(l),s=stkSemana(l),fa=stkComprar(l),su=o=>(o.ven[l]&&o.ven[l].u>0)||o.key in now||esCore(o.key,l),T=inv.items.filter(su),C=T.filter(o=>o.key in now);return {l,n,now,s,fa,su,T,C,nf:C.filter(o=>fa[o.key]).length,plata:C.reduce((a,o)=>a+(o.k?Math.max(0,now[o.key])*o.k/o.cu:0),0),dia:Object.keys(inv.dia[l]||{}).sort().at(-1)};});
       elById('stkInfo').innerHTML='<div class="stkDosP">'+X.map(x=>`<div><div class="stkPro"><span>${ab2(x.n)}: <b>${invN(x.C.length)}</b> de ${invN(x.T.length)} contados</span>${x.nf?`<button class="stkFaltan" data-faltan>${invN(x.nf)} para comprar</button>`:''}</div><div class="stkBarra"><i style="width:${x.T.length?x.C.length/x.T.length*100:0}%"></i></div></div>`).join('')+'</div>';
       elById('stkPie').innerHTML=X.map(x=>`${x.n}: ${x.plata?'<b>'+invMoney(Math.round(x.plata))+'</b> en mercadería contada, a costo. ':''}${x.dia?'Ventas descontadas hasta el '+x.dia.split('-').reverse().join('/')+'.':'Todavía no hay ventas diarias cargadas para descontar.'}`).join('<br>')+`<br>Mínimo: lo que se vende en una semana, según ${X[0].s.de}. Tocalo para cambiarlo. Tocá el nombre para ver el costo o sumar lo que entró.`;
-      const u=o=>INV_LOCALES.reduce((a,[l])=>a+((o.ven[l]||{}).u||0),0),vis=inv.items.filter(o=>{const su=X.some(x=>x.su(o));return (w.length?o.vivo||su:su)&&(!inv.sp||o.p===inv.sp)&&w.every(t=>o.s.includes(t))&&(inv.sv==='falta'?X.some(x=>x.su(o)&&!(o.key in x.now)):inv.sv==='comprar'?X.some(x=>x.fa[o.key]):inv.sv==='core'?esCore(o.key):true);})
+      const u=o=>INV_LOCALES.reduce((a,[l])=>a+((o.ven[l]||{}).u||0),0),vis=inv.items.filter(o=>{const su=X.some(x=>x.su(o));return (w.length?o.vivo||su:su)&&(!inv.sp||o.p===inv.sp)&&w.every(t=>o.s.includes(t))&&(inv.sv==='falta'?X.some(x=>x.su(o)&&(!(o.key in x.now)||inv.rec.has(x.l+o.key))):inv.sv==='comprar'?X.some(x=>x.fa[o.key]):inv.sv==='core'?esCore(o.key):true);})
         .sort((a,b)=>esCore(b.key)-esCore(a.key)||u(b)-u(a));
       const row=o=>{
         const md=INV_MED[o.key],bu=BU[o.key]||0,ab=inv.sab===o.key,sub=[pn[o.p],md?'Se cuenta por unidad suelta'+(md[0]?': 1 blister = '+md[0]:''):bu>1?(pedFunda(o)?'Funda':'Caja')+' x'+bu:''].filter(Boolean).map(invEsc).join(' · ');
@@ -3641,10 +3641,10 @@ invIr(b.dataset.p);
       elById('stkInfo').innerHTML=`<div class="stkPro"><span><b>${invN(cont.length)}</b> de ${invN(todos.length)} contados</span>${nf?`<button class="stkFaltan" data-faltan>${invN(nf)} para comprar${nc?`, ${nc} core`:''}</button>`:''}</div><div class="stkBarra"><i style="width:${todos.length?cont.length/todos.length*100:0}%"></i></div>`;
       elById('stkPie').innerHTML=`${plata?'Mercadería contada: <b>'+invMoney(Math.round(plata))+'</b> a costo.<br>':''}Mínimo: lo que se vende en una semana, según ${de}. Tocalo para cambiarlo.<br>${dias.length?'Ventas descontadas hasta el '+dias.at(-1).split('-').reverse().join('/')+'.':'Todavía no hay ventas diarias cargadas para descontar.'}`;
       // Al buscar aparecen todos los artículos, también los que este local no vendió
-      const vis=inv.items.filter(o=>(w.length?o.vivo||suyo(o):suyo(o))&&(!inv.sp||o.p===inv.sp)&&w.every(x=>o.s.includes(x))&&(inv.sv==='falta'?!(o.key in now):inv.sv==='comprar'?!!falta[o.key]:inv.sv==='core'?esCore(o.key,l):true))
+      const vis=inv.items.filter(o=>(w.length?o.vivo||suyo(o):suyo(o))&&(!inv.sp||o.p===inv.sp)&&w.every(x=>o.s.includes(x))&&(inv.sv==='falta'?!(o.key in now)||inv.rec.has(l+o.key):inv.sv==='comprar'?!!falta[o.key]:inv.sv==='core'?esCore(o.key,l):true))
         .sort((a,b)=>esCore(b.key,l)-esCore(a.key,l)||((b.ven[l]||{}).u||0)-((a.ven[l]||{}).u||0));
       const BU=pedBultos(),row=o=>{const si=o.key in now,q=si?Math.round(now[o.key]*100)/100:0,f=falta[o.key]||0,m=stkMin(l,o.key,sem),ma=(inv.min[l]||{})[o.key]!=null,b=(inv.stk[l]||{})[o.key],md=INV_MED[o.key],bu=BU[o.key]||0;
-        const sub=[pn[o.p],md?'Se cuenta por unidad suelta'+(md[0]?': 1 blister = '+md[0]:''):bu>1?(pedFunda(o)?'Funda':'Caja')+' x'+bu:'',si?'Contado el '+b.d.split('-').reverse().slice(0,2).join('/')+': '+invN(b.q):''].filter(Boolean).map(invEsc).join(' · '),ab=inv.sab===o.key;
+        const sub=[pn[o.p],md?'Se cuenta por unidad suelta'+(md[0]?': 1 blister = '+md[0]:''):bu>1?(pedFunda(o)?'Funda':'Caja')+' x'+bu:'',].filter(Boolean).map(invEsc).join(' · ')+(si?`<b class="stkOk">✓ Contado el ${b.d.split('-').reverse().slice(0,2).join('/')}: ${invN(b.q)}</b>`:''),ab=inv.sab===o.key;
         // El número del casillero es lo que hay ahora; va de fondo para que contar de nuevo lo mismo también se guarde
         return `<div class="stkRow${ab?' ab':''}" data-k="${invEsc(o.key)}"><div class="invName conCore">${coreBtn(o,l)}<button class="stkNom" data-ab aria-expanded="${ab}">${invEsc(o.n)}<small>${sub}</small></button></div><div class="stkDet"><div class="stkD"><small>Mínimo</small><button class="stkMin" data-min="${l}" title="${ma?'Puesto a mano':mes[o.key]?'Según '+mes[o.key]:'Sin ventas'}. Tocá para cambiarlo">${invN(m)}${ma?' ✎':''}</button></div><div class="stkD"><small>Costo</small><span>${o.k?invMoney(o.k/o.cu):'—'}</span></div><div class="stkD"><small>Venta</small><span>${o.pv[l]?invMoney(o.pv[l][0])+invGan(o,o.pv[l][0]):'—'}</span></div><div class="stkAdd"><input data-e type="number" inputmode="decimal" step="any" placeholder="${si?'Entró':'—'}" aria-label="Entró de ${invEsc(o.n)}"${si?'':' disabled title="Contalo primero"'}><button data-add aria-label="Sumar lo que entró de ${invEsc(o.n)}"${si?'':' disabled'}>+</button></div></div><div class="stkCom">${f?`Comprar ${invN(f)}`:''}</div><input data-q class="${si?q<0?'si neg':'si':''}" type="number" inputmode="decimal" enterkeyhint="next" min="0" step="any" placeholder="${si?invN(q):'Contar'}" aria-label="Contar ${invEsc(o.n)}${si?', hay '+invN(q):', sin contar'}"></div>`;};
       stkLista(vis.length?['<div class="stkRow invHead"><span>Artículo</span><span class="invNum">Mínimo</span><span class="invNum">Costo</span><span class="invNum">Venta</span><span></span><span style="text-align:center">Hay / contar</span><span>Entró</span></div>',...vis.slice(0,inv.smax).map(row),...(vis.length>inv.smax?[`<div class="invMore"><button class="btn btn-ghost" data-more>Mostrar más (${vis.length-inv.smax})</button></div>`]:[])]:['<div class="invEmpty">No hay artículos para mostrar.</div>']);
@@ -3658,13 +3658,15 @@ invIr(b.dataset.p);
         a.forEach((c,j)=>{if(!c.isEqualNode(b[j]))c.replaceWith(b[j]);});v.className=n.className;v._h=H[i];A.delete(de(n));return v;});
       A.forEach(n=>n.remove());N.forEach((n,i)=>{if(L.children[i]!==n)L.insertBefore(n,L.children[i]||null);});
     }
+    // Lo contado recién sigue a la vista en “Sin contar” hasta cambiar el filtro
+    inv.rec=new Set();
     async function stkSave(u,ok){const f=document.activeElement,k=f&&f.closest&&f.closest('.stkRow[data-k]'),id=k&&k.dataset.k,en=f&&f.closest&&f.closest('#stkList [data-l]'),t=f&&('q' in f.dataset?'[data-q]':'e' in f.dataset?'[data-e]':'')&&(en?`[data-l="${en.dataset.l}"] `:'')+('q' in f.dataset?'[data-q]':'[data-e]');if(await invSave(u))invSay(ok);
       const r=id&&[...document.querySelectorAll('.stkRow[data-k]')].find(x=>x.dataset.k===id),n=r&&t&&r.querySelector(t);if(n&&!n.disabled)n.focus();}
     function stkNum(i){const v=parseFloat(i.value);return i.value.trim()!==''&&isFinite(v)?v:null;}
     // Sin elegir nada se cuenta como con el local abierto: y = lo vendido ese día antes de contar, que la carga de la noche corrige con la hora de cada ticket
     // El día se toma según cuándo se contó: después de cerrar y pasada la medianoche vale el día anterior
     function stkContar(i){const k=i.closest('[data-k]').dataset.k,q=stkNum(i),l=stkL(i),c=inv.cm||'o';if(q===null)return;if(q<0){invSay('El stock contado no puede ser menor que cero.',true);return;}
-      const f=c==='c'&&new Date().getHours()<6?stkMas(stkHoy(),-1):stkHoy();i.value='';
+      const f=c==='c'&&new Date().getHours()<6?stkMas(stkHoy(),-1):stkHoy();i.value='';inv.rec.add(l+k);
       return stkSave({['stock/'+l+'/'+k]:{q,t:Date.now(),d:f,y:c==='o'?stkDelDia(l,k,f):0,c}},`Guardado: ${invEsc(inv.items.find(o=>o.key===k).n)}, ${invN(q)} en ${INV_LOCALES.find(x=>x[0]===l)[1]}.`);}
     function stkEntro(i){const k=i.closest('[data-k]').dataset.k,q=stkNum(i),l=stkL(i);if(!q)return;i.value='';
       const ya=q>0&&stkBol(l).find(x=>x.k===k&&x.q>0&&x.e!=='no'&&x.b.d>=stkMas(stkHoy(),-4));
@@ -3676,7 +3678,7 @@ invIr(b.dataset.p);
     elById('stkInfo').addEventListener('click',e=>{if(e.target.closest('[data-faltan]')){inv.sv=elById('stkVer').value='comprar';inv.smax=100;stkRender();}});
     elById('stkSearch').addEventListener('input',e=>{inv.sq=e.target.value.trim();inv.smax=100;stkRender();});
     elById('stkProv').addEventListener('change',e=>{inv.sp=e.target.value;inv.smax=100;stkRender();});
-    elById('stkVer').addEventListener('change',e=>{inv.sv=e.target.value;inv.smax=100;stkRender();});
+    elById('stkVer').addEventListener('change',e=>{inv.sv=e.target.value;inv.rec.clear();inv.smax=100;stkRender();});
     elById('stkList').addEventListener('click',e=>{const ab=e.target.closest('[data-ab]');if(ab){const k=ab.closest('[data-k]').dataset.k;inv.sab=inv.sab===k?'':k;stkRender();}else if(e.target.closest('[data-more]')){inv.smax+=200;stkRender();}else if(e.target.closest('[data-add]'))stkEntro(e.target.closest('.stkAdd').querySelector('[data-e]'));});
     elById('stkList').addEventListener('change',e=>{if('q' in e.target.dataset)stkContar(e.target);});
     // Enter guarda y pasa al siguiente; las flechas suben y bajan sin cambiar el número
