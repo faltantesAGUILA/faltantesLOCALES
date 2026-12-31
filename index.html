@@ -60,22 +60,22 @@
     #raspModelBody section{padding:10px;border-bottom:1px solid var(--border)}
     #raspModelBody header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
     #raspModelBody textarea{box-sizing:border-box;width:100%;background:#26272b;color:inherit;border:1px solid var(--border);border-radius:6px;padding:8px;font:inherit}
-      #history{max-width:1280px;margin:auto;font-variant-numeric:tabular-nums;color-scheme:dark}
-    #history h2{margin:0 auto 0 0;font-size:1.25rem}
+      :is(#history,#ventas){max-width:1280px;margin:auto;font-variant-numeric:tabular-nums;color-scheme:dark}
+    :is(#history,#ventas) h2{margin:0 auto 0 0;font-size:1.25rem}
     .hbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
     .hbar label{display:grid;gap:5px;font-size:.85rem;color:#cdd3df}
     .hbar select,.hbar input{background:var(--row);min-width:0}
-    #charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-    #charts article,#daily details{border:1px solid #46494d;background:#242629;border-radius:12px;padding:14px}
-    #charts strong{display:block;font-size:1.4rem;margin:5px 0}
-    #charts svg{width:100%;max-height:190px;display:block;margin:10px auto}
-    #daily details{margin-top:8px;overflow:auto}
-    #daily summary{cursor:pointer;font-weight:600;line-height:1.6}
-    #daily table{font-size:.9rem;white-space:nowrap}
-    #hStatus{font-size:1.05rem;color:#99e9ce}
-    #history .note{color:#bdc4ce;line-height:1.5}
+    :is(#charts,#vCharts){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+    :is(#charts,#vCharts) article,:is(#daily,#vDaily) details{border:1px solid #46494d;background:#242629;border-radius:12px;padding:14px}
+    :is(#charts,#vCharts) strong{display:block;font-size:1.4rem;margin:5px 0}
+    :is(#charts,#vCharts) svg{width:100%;max-height:190px;display:block;margin:10px auto}
+    :is(#daily,#vDaily) details{margin-top:8px;overflow:auto}
+    :is(#daily,#vDaily) summary{cursor:pointer;font-weight:600;line-height:1.6}
+    :is(#daily,#vDaily) table{font-size:.9rem;white-space:nowrap}
+    :is(#hStatus,#vStatus){font-size:1.05rem;color:#99e9ce}
+    :is(#history,#ventas) .note{color:#bdc4ce;line-height:1.5}
     button:disabled{opacity:.55;cursor:wait}
-    @media(max-width:600px){#history{padding:12px}.hbar>*{flex:1 1 100%}}
+    @media(max-width:600px){:is(#history,#ventas){padding:12px}.hbar>*{flex:1 1 100%}}
     #cash{max-width:1140px;margin:auto;color-scheme:dark;font-variant-numeric:tabular-nums}
     #cash h2,#cash h3{margin:0 auto 12px 0}
     #cash .note{color:#bdc4ce;line-height:1.5}
@@ -118,9 +118,9 @@
     .tab-btn small{display:none}
     .tab-btn.active,.tab-btn.active:hover,#toggleAdd[aria-expanded=true]{color:#c3baff;background:#302b50;border-color:#4d447d}
     .tab-btn:hover,.btn-ghost:hover,.btn-warn:hover{background:#292e40;color:white}
-    .card,#cash,#history{padding:0;max-width:none;border:none;background:none;box-shadow:none}
-    h2,#history h2,#cash h2{font-size:clamp(24px,2.2vw,32px);font-weight:680;letter-spacing:-.9px;line-height:1.22;margin:0 0 5px}
-    .note,.muted,#history .note,#cash .note{color:var(--muted);font-size:14px}
+    .card,#cash,:is(#history,#ventas){padding:0;max-width:none;border:none;background:none;box-shadow:none}
+    h2,:is(#history,#ventas) h2,#cash h2{font-size:clamp(24px,2.2vw,32px);font-weight:680;letter-spacing:-.9px;line-height:1.22;margin:0 0 5px}
+    .note,.muted,:is(#history,#ventas) .note,#cash .note{color:var(--muted);font-size:14px}
     .orderHead,.bar{justify-content:space-between;flex-wrap:wrap}
     .tools,.bar,.actions{gap:10px;flex-wrap:wrap}
     .btn-primary{background:#b5abff;color:#191637}
@@ -147,7 +147,7 @@
     .gridWrap table{table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:15px!important}
     .gridWrap th:first-child{width:26%}
     .gridWrap th:last-child{width:9%}
-    .gridWrap th, .dialog th,#daily th{background:#222635;color:#c5cbe0;font-weight:600;padding:13px 6px;font-size:14px}
+    .gridWrap th, .dialog th,:is(#daily,#vDaily) th{background:#222635;color:#c5cbe0;font-weight:600;padding:13px 6px;font-size:14px}
     .gridWrap td{padding:6px 10px;overflow-wrap:anywhere}
     .gridWrap :is(th,td):first-child{padding-left:22px}
     .gridWrap .item td:last-child{font-weight:700;color:#c3bbff}
@@ -163,21 +163,21 @@
     .gridWrap tfoot tr:nth-child(2){color:var(--green)}
     .actions{margin:16px 0 0}
     .actions .btn-danger{margin-right:auto}
-    .add-product-form,#cashFields,#cashTotals article,#charts article,#daily details,.dialog .scroll{background:var(--card);border:1px solid var(--border);border-radius:14px}
+    .add-product-form,#cashFields,#cashTotals article,:is(#charts,#vCharts) article,:is(#daily,#vDaily) details,.dialog .scroll{background:var(--card);border:1px solid var(--border);border-radius:14px}
     .add-product-form{padding:16px;margin:16px 0}
-    #cashFields,#cashTotals article,#charts article{padding:22px}
+    #cashFields,#cashTotals article,:is(#charts,#vCharts) article{padding:22px}
     #cashFields legend{color:#c5baff;padding:0 12px}
     #cashFields button{width:100%}
-    #cash .hbar,#history .hbar:nth-of-type(2){margin:24px 0 18px;align-items:end}
+    #cash .hbar,:is(#history,#ventas) .hbar:nth-of-type(2){margin:24px 0 18px;align-items:end}
     #cashTotals article:last-child{border-color:#625a9b;background:linear-gradient(135deg,#282644,#1d2032)}
     #cashTotals p:last-child{border-color:#41465c}
     .cashEntry{border-color:var(--border);padding:16px;background:var(--card);border-radius:12px;margin:8px 0}
-    #cashList,#hStatus{color:#c2c8da}
-    #history .hbar:first-child h2{margin-right:auto}
-    #hStatus{font-weight:600;font-size:20px;color:var(--green)}
-    #charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-    #daily summary{color:#dcd6ff}
-    #daily details[open] summary{margin-bottom:16px}
+    #cashList,:is(#hStatus,#vStatus){color:#c2c8da}
+    :is(#history,#ventas) .hbar:first-child h2{margin-right:auto}
+    :is(#hStatus,#vStatus){font-weight:600;font-size:20px;color:var(--green)}
+    :is(#charts,#vCharts){grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+    :is(#daily,#vDaily) summary{color:#dcd6ff}
+    :is(#daily,#vDaily) details[open] summary{margin-bottom:16px}
     .modal{backdrop-filter:blur(6px)}
     .modal .dialog,#raspModelModal .dialog{display:flex;flex-direction:column;min-width:0;max-height:93dvh;padding:22px;gap:8px;border-radius:18px}
     .dialog .scroll{min-height:0;overscroll-behavior:contain}
@@ -185,6 +185,7 @@
     .dialog input[type=number]{min-width:80px}
     .dialog td{overflow-wrap:anywhere}
     body:has(.modal[style*="flex"]){overflow:hidden}
+    @media(max-width:1439px){.rail{gap:18px}.tabs{gap:2px}.tab-btn{padding:10px 9px}}
     @media(max-width:1140px){
       .rail{gap:18px}.rail .today{display:none}.tabs{margin-left:auto}.tab-btn{padding:10px}
       .gridWrap td{padding:6px}.metrics>div{padding:14px}
@@ -192,15 +193,15 @@
     }
     @media(max-width:940px){
       .rail{min-height:60px;justify-content:space-between}.rail .today{display:flex}
-      .tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#151822;border-top:1px solid #353a4e;z-index:15}
+      .tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#151822;border-top:1px solid #353a4e;z-index:15}
       .tab-btn{flex-direction:column;padding:6px 0;gap:3px;min-height:54px}.tab-btn svg{width:20px;height:20px}.tab-btn span{display:none}.tab-btn small{display:block;font-size:12px}
       .container{padding:22px 3vw calc(100px + env(safe-area-inset-bottom))}
       .metrics{gap:10px}.metrics span{width:34px;height:34px}.metrics>div{gap:10px}
       .orderHead{gap:12px}.gridWrap .item input{height:43px;font-size:16px}
       .gridWrap :is(th,td):first-child{padding-left:12px}
       .bar label{flex:1;min-width:160px}
-      #history .hbar h2{flex-basis:100%}
-      #history .hbar>*{flex:1 1 150px}
+      :is(#history,#ventas) .hbar h2{flex-basis:100%}
+      :is(#history,#ventas) .hbar>*{flex:1 1 150px}
       .hbar label{min-width:0}
       input,select,textarea,input[type=number]{font-size:16px}
       .gridWrap{max-height:62dvh}
@@ -247,14 +248,14 @@
       #addPanel>*{flex:1 1 100%;max-width:none!important;width:100%}
       #cashFields{grid-template-columns:1fr;padding:14px}
       #cash .hbar>*{flex:1 1 100%}
-      #history .hbar .btn{font-size:13px;padding:8px}
-      #history .hbar label:first-child{flex-basis:100%}
-      #daily details{padding:12px}
-      #daily table,#daily tbody,#daily td{display:block;white-space:normal}
-      #daily thead{display:none}
-      #daily tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--border);padding:12px 0}
-      #daily td{border:0;text-align:left;padding:0;overflow-wrap:anywhere}
-      #daily td:nth-child(1){font-weight:bold}#daily td:nth-child(2):before{content:'Cant. '}#daily td:nth-child(3):before{content:'Precio '}#daily td:nth-child(4):before{content:'Importe '}#daily td:nth-child(5):before{content:'Costo '}#daily td:nth-child(6):before{content:'Ganancia '}
+      :is(#history,#ventas) .hbar .btn{font-size:13px;padding:8px}
+      :is(#history,#ventas) .hbar label:first-child{flex-basis:100%}
+      :is(#daily,#vDaily) details{padding:12px}
+      :is(#daily,#vDaily) table,:is(#daily,#vDaily) tbody,:is(#daily,#vDaily) td{display:block;white-space:normal}
+      :is(#daily,#vDaily) thead{display:none}
+      :is(#daily,#vDaily) tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--border);padding:12px 0}
+      :is(#daily,#vDaily) td{border:0;text-align:left;padding:0;overflow-wrap:anywhere}
+      :is(#daily,#vDaily) td:nth-child(1){font-weight:bold}:is(#daily,#vDaily) td:nth-child(2):before{content:'Cant. '}:is(#daily,#vDaily) td:nth-child(3):before{content:'Precio '}:is(#daily,#vDaily) td:nth-child(4):before{content:'Importe '}:is(#daily,#vDaily) td:nth-child(5):before{content:'Costo '}:is(#daily,#vDaily) td:nth-child(6):before{content:'Ganancia '}#vDaily .venRub td:nth-child(2):before{content:'Cobros '}#vDaily .venRub td:nth-child(3):before{content:'Importe '}
     }
     @media(max-width:370px){.bar button svg,.tools svg,.actions svg{display:none}.tab-btn small{font-size:11px}.metrics>div{padding:8px 5px}.bar select,.bar button{font-size:12px}}
     .jump{display:none}
@@ -271,8 +272,8 @@
       .actions .jump{grid-column:1/-1}
       .metrics>div{display:flex;align-items:stretch}
       .metrics strong{overflow-wrap:anywhere}
-      #history .hbar:first-child{align-items:stretch}
-      #history .hbar:first-child .btn{flex:1 1 40%}
+      :is(#history,#ventas) .hbar:first-child{align-items:stretch}
+      :is(#history,#ventas) .hbar:first-child .btn{flex:1 1 40%}
       .gridWrap tfoot td{overflow-wrap:anywhere}
     }
     @media(max-width:370px){.bar button:not(.jump){padding:7px 4px}.bar .jump{padding:5px}}
@@ -485,12 +486,12 @@
       .salTb .salAn{min-height:36px;padding:5px 10px}.salPan{padding:4px 16px 14px}.salPan .invTabs{margin:0}.salPan .invTabs button{min-height:34px;padding:5px 14px}
     }
     @media(min-width:1101px) and (max-width:1280px){.conLado:not([hidden]){grid-template-columns:186px minmax(0,1fr);gap:12px}.invList.mezcla .invRow{grid-template-columns:22px minmax(0,1fr) 74px 122px 34px 54px 112px 34px;gap:4px 8px}.invList:not(.mezcla) .invRow{grid-template-columns:22px minmax(0,1fr) 116px 76px 126px 34px 54px 34px;gap:4px 8px}.invHead button+button{margin-left:6px}}
-  </style>
+    .vMesT{margin:28px 0 12px}#vMeses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}#vMeses article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}#vMeses svg{width:100%;max-height:190px;display:block;margin:10px auto 0}</style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
 <body>
-<header class="rail"><div class="brand"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Locales</div><nav class="tabs" aria-label="Secciones"><button id="tabCigarros" aria-current="page" class="tab-btn active" aria-label="Cigarros"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 6V3h3v3 M14 6V2h3v4 M10 15h4"/></svg><span>Cigarros</span><small>Cigarros</small></button><button id="tabRasp" class="tab-btn " aria-label="Raspaditas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v2m0 4v2m0 4v2"/></svg><span>Raspaditas</span><small>Raspaditas</small></button><button id="tabHistory" class="tab-btn " aria-label="Historial de ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18 M8 16v-5m5 5V5m5 11V8"/></svg><span>Historial de ganancias</span><small>Historial</small></button><button id="tabCash" class="tab-btn " aria-label="Gastos/Ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg><span>Gastos/Ganancias</span><small>Caja</small></button><button id="tabInv" class="tab-btn " aria-label="Inventario"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>Inventario</span><small>Inventario</small></button></nav><div class="today"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4 M8 15h2m4 0h2"/></svg><span id="today"></span></div></header><div class="container">
+<header class="rail"><div class="brand"><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>Locales</div><nav class="tabs" aria-label="Secciones"><button id="tabCigarros" aria-current="page" class="tab-btn active" aria-label="Cigarros"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 6V3h3v3 M14 6V2h3v4 M10 15h4"/></svg><span>Cigarros</span><small>Cigarros</small></button><button id="tabRasp" class="tab-btn " aria-label="Raspaditas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v2m0 4v2m0 4v2"/></svg><span>Raspaditas</span><small>Raspaditas</small></button><button id="tabHistory" class="tab-btn " aria-label="Historial de Ganancias Cigarros/Raspaditas" title="Historial de Ganancias Cigarros/Raspaditas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18 M8 16v-5m5 5V5m5 11V8"/></svg><span>Historial ganancias</span><small>Historial</small></button><button id="tabVentas" class="tab-btn " aria-label="Historial CAJAS"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9m-7 0h7v7"/></svg><span>Historial CAJAS</span><small>CAJAS</small></button><button id="tabCash" class="tab-btn " aria-label="Gastos/Ganancias"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16V8H3 M21 12h-6v5h6"/></svg><span>Gastos/Ganancias</span><small>Caja</small></button><button id="tabInv" class="tab-btn " aria-label="Inventario"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>Inventario</span><small>Inventario</small></button></nav><div class="today"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4 M8 15h2m4 0h2"/></svg><span id="today"></span></div></header><div class="container">
     <section class="card hidden" id="inv">
       <div class="invTop">
         <h1 id="invH1">Artículos</h1>
@@ -576,7 +577,7 @@
     </section>
     <section id="history" class="card hidden">
       <div class="hbar">
-        <h2>Historial de ganancias</h2>
+        <h2>Historial de Ganancias Cigarros/Raspaditas</h2>
         <button id="saveC" class="btn btn-primary">Guardar cigarros de hoy</button>
         <button id="saveR" class="btn btn-primary">Guardar raspaditas de hoy</button>
       </div>
@@ -589,6 +590,24 @@
       <p id="hStatus" role="status"></p>
       <div id="charts"></div>
       <div id="daily"></div>
+    </section>
+    <section id="ventas" class="card hidden">
+      <div class="hbar">
+        <h2>Historial CAJAS</h2>
+        <button id="vLoad" class="btn btn-primary">Cargar ventas (Excel)</button>
+        <input id="vFile" type="file" accept=".xls,.xlsx" multiple hidden>
+      </div>
+      <p class="note">Todo lo vendido cada día en el 66 y en Parque, según Scanntech. Cargar un día de nuevo lo reemplaza. Este historial no mueve el stock.</p>
+      <div class="hbar">
+        <label>Mes <input type="month" id="vPeriod"></label>
+        <label>Local <select id="vLocal"><option value="">Los dos locales</option><option value="1">66</option><option value="2">Parque</option></select></label>
+      </div>
+      <p id="vStatus" role="status"></p>
+      <p id="vMsg" class="note" role="status"></p>
+      <div id="vCharts"></div>
+      <div id="vDaily"></div>
+      <h3 class="vMesT">Ventas por mes</h3>
+      <div id="vMeses"></div>
     </section>
     <!-- Pedido Cigarros -->
     <div id="cigarrosSection" class="card">
@@ -812,6 +831,9 @@
       elById('tabHistory').classList.toggle('active',id==='history');
       elById('history').classList.toggle('hidden',id!=='history');
       if(id==='history')loadHistory();else stopHistory();
+      elById('tabVentas').classList.toggle('active',id==='ventas');
+      elById('ventas').classList.toggle('hidden',id!=='ventas');
+      if(id==='ventas')loadVentas();else stopVentas();
       document.getElementById('tabCigarros').classList.toggle('active', id==='cigarros');
       document.getElementById('tabRasp').classList.toggle('active', id==='rasp');
       document.getElementById('cigarrosSection').classList.toggle('hidden', id!=='cigarros');
@@ -1399,11 +1421,11 @@
         ref.on('value',receive,()=>{failed=true;charts.replaceChildren();daily.replaceChildren();status.textContent='No se pudo leer el historial. Revisá los permisos de Firebase para ganancias.';});
       }
     }
-    function drawStore(parent,id,points,max,i){
+    function drawStore(parent,id,points,max,i,mes=period.value){
       const card=node(parent,'article'), color=['#5ee0b7','#84baff','#ffbf76','#c9a1ff','#ff92ae'][i];
       node(card,'b',storeLabels[id]).style.color=color;
       node(card,'strong',money(points.reduce((n,p)=>n+p[1],0)));
-      const [year,month]=period.value.split('-').map(Number), end=new Date(year,month,0).getDate();
+      const [year,month]=mes.split('-').map(Number), end=new Date(year,month,0).getDate();
       const x=d=>12+276*(d-1)/(end-1), y=v=>95-84*v/max;
       const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
       svg.setAttribute('viewBox','0 0 300 120');svg.setAttribute('role','img');
@@ -1441,6 +1463,140 @@
         const tr=body.insertRow();
         for(const v of [item.name,item.qty,money(item.price),money(item.importe),money(item.importe-item.ganancia),money(item.ganancia)])node(tr,'td',v);
       }
+    }
+
+    // --- Historial CAJAS: ventas de cada día por local
+    // ventasDia/{AAAA-MM}/{DD}/{local} = {t: cuándo se cargó, v: total del día, a: [[código, artículo, unidades, importe]], r: lo cobrado por rubro, igual, p: 1 si falta una parte}
+    // ventasMes/{AAAA-MM}/{local} = {v: total hasta el día h, h}. Lo de después de h sale de ventasDia. Va aparte de inventario/: no mueve el stock
+    const VH_LOC={'1':'store2','2':'store3'};
+    const vPeriod=elById('vPeriod'), vLocal=elById('vLocal'), vMsg=elById('vMsg');
+    let stopVentas=()=>{};
+    vPeriod.value=todayParts().key;
+    elById('tabVentas').onclick=()=>activateTab('ventas');
+    vPeriod.onchange=vLocal.onchange=loadVentas;
+    // d sale de venParse: ya trae sumadas las dos partes y los dos turnos de cada local
+    function ventasReg(d,ts){
+      const out={};
+      for(const [l,y] of Object.entries(d)){
+        const lim=L=>(L||[]).map(([c,n,u,v])=>[c,n,u,v]).filter(x=>x[2]||x[3]), a=lim(y.items), r=lim(y.rub);
+        out[l]={t:ts,v:roundMoney([...a,...r].reduce((s,x)=>s+x[3],0)),a,r};
+      }
+      return out;
+    }
+    async function ventasGuardar(d,dia){
+      const u={};
+      for(const [l,x] of Object.entries(ventasReg(d,Date.now())))u[dia.slice(0,7)+'/'+dia.slice(8)+'/'+l]=x;
+      await db.ref('ventasDia').update(u);
+    }
+    elById('vLoad').onclick=()=>elById('vFile').click();
+    elById('vFile').onchange=async e=>{
+      const files=[...e.target.files], ok=[], mal=[];e.target.value='';
+      if(!files.length)return;
+      const button=elById('vLoad');button.disabled=true;
+      try{
+        for(const f of files){
+          vMsg.textContent='Leyendo '+f.name+'…';
+          try{
+            await invLoadXlsx();
+            const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});let d=null;
+            wb.SheetNames.some(s=>d=venParse(XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:''})));
+            if(!d)throw Error('no es el reporte “Venta de Artículos por Rubro Diario”.');
+            if(venFalta(d))throw Error(venFalta(d));
+            const x=Object.values(d)[0], p=x.desde.split('/');
+            if(x.desde!==x.hasta||p.length!==3)throw Error('tiene que ser de un solo día.');
+            if(x.rubros)throw Error('vino con rubros elegidos. Bajalo con Rubros vacío.');
+            const dia=p.reverse().join('-'), [m,dd]=[dia.slice(0,7),dia.slice(8)];
+            const before=(await db.ref('ventasDia/'+m+'/'+dd).once('value')).val()||{}, nuevo=ventasReg(d,0);
+            const baja=Object.keys(nuevo).filter(l=>before[l]&&nuevo[l].v<before[l].v);
+            if(baja.length&&!confirm('El '+x.desde+' ya tenía más ventas cargadas:\n'+baja.map(l=>storeLabels[VH_LOC[l]]+': antes '+money(before[l].v)+', ahora '+money(nuevo[l].v)).join('\n')+'\n¿Reemplazar igual?'))continue;
+            await ventasGuardar(d,dia);ok.push(x.desde);vPeriod.value=m;
+          }catch(err){console.error(err);mal.push(f.name+': '+err.message);}
+        }
+        vMsg.textContent=[ok.length?'Ventas cargadas: '+ok.join(', ')+'.':'',mal.length?'No se cargó '+mal.join(' · '):''].filter(Boolean).join(' ');
+        if(!elById('ventas').classList.contains('hidden'))loadVentas();
+      }finally{button.disabled=false;}
+    };
+    // Costo de hoy de lo vendido; null si no se sabe
+    function ventasCosto(c,n,q){
+      const b=invBli(c,n), o=inv.cods&&inv.cods.get(b?b.k:stkCod(c));
+      return o&&o.k>0&&o.cu>0?o.k/o.cu*q*(b?b.u:1):null;
+    }
+    function loadVentas(){
+      stopVentas();
+      const status=elById('vStatus'), charts=elById('vCharts'), daily=elById('vDaily'), meses=elById('vMeses'), mes=vPeriod.value;
+      for(const x of [charts,daily,meses])x.replaceChildren();
+      if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)){status.textContent='Elegí un mes.';return;}
+      status.textContent='Cargando ventas…';
+      // Los costos y los nombres salen del inventario
+      loadInv();
+      let dias=null, tot=null, costos=false, vivo=true;
+      const refs=[], locales=Object.keys(VH_LOC).filter(l=>!vLocal.value||l===vLocal.value);
+      const oir=(ruta,f)=>{const r=db.ref(ruta),g=s=>{if(vivo){f(s.val()||{});pintar();}};refs.push([r,g]);
+        r.on('value',g,()=>{vivo=false;for(const x of [charts,daily,meses])x.replaceChildren();status.textContent='No se pudo leer Historial CAJAS. Revisá los permisos de Firebase.';});};
+      stopVentas=()=>{vivo=false;refs.forEach(([r,g])=>r.off('value',g));};
+      function pintar(){
+        if(!dias||!tot)return;
+        const abiertos=new Set([...daily.querySelectorAll('details[open]')].map(x=>x.dataset.id));
+        for(const x of [charts,daily,meses])x.replaceChildren();
+        const rows=[], delMes=dias[mes]||{};
+        for(const [day,y] of Object.entries(delMes))for(const l of locales)if(y&&y[l])rows.push({day:pad(Number(day)),l,id:VH_LOC[l],...y[l]});
+        rows.sort((a,b)=>b.day.localeCompare(a.day)||a.l.localeCompare(b.l));
+        if(!rows.length)status.textContent='Sin ventas día por día para este mes.';
+        else{
+          status.textContent='Ventas de los días cargados · '+money(totalOf(rows,'v'));
+          const sets=locales.map(l=>({l,points:rows.filter(r=>r.l===l).map(r=>[r.day,r.v]).reverse()}));
+          const max=Math.max(1,...rows.map(r=>r.v));
+          for(const {l,points} of sets)if(points.length)drawStore(charts,VH_LOC[l],points,max,Number(l),mes);
+          node(daily,'p','Venta diaria por local, con la misma escala. Tocá un día para ver qué se vendió.','note');
+          for(const r of rows)showVenta(daily,r,mes,costos,abiertos.has(r.day+r.l));
+        }
+        const claves=[...new Set([...Object.keys(tot),...Object.keys(dias)])].sort().slice(-12), suma={};
+        for(const l of locales)suma[l]=claves.map(k=>{
+          const b=(tot[k]||{})[l], h=b?b.h:'';
+          return (b?b.v:0)+Object.entries(dias[k]||{}).reduce((s,[d,y])=>s+(k+'-'+pad(Number(d))>h&&y&&y[l]?y[l].v:0),0);
+        });
+        const top=Math.max(1,...Object.values(suma).flat());
+        for(const l of locales)drawMeses(meses,VH_LOC[l],claves,suma[l],top,Number(l));
+      }
+      oir('ventasDia',v=>dias=v);
+      oir('ventasMes',v=>tot=v);
+      db.ref('inventario').once('value').then(()=>setTimeout(()=>{costos=true;if(vivo)pintar();},0)).catch(console.error);
+    }
+    function drawMeses(parent,id,claves,vals,top,i){
+      const card=node(parent,'article'), color=['#5ee0b7','#84baff','#ffbf76'][i], ns='http://www.w3.org/2000/svg';
+      node(card,'b',storeLabels[id]).style.color=color;
+      const svg=document.createElementNS(ns,'svg'), nom=k=>new Date(k+'-15T12:00:00').toLocaleDateString('es-UY',{month:'short'}).replace('.','');
+      svg.setAttribute('viewBox','0 0 300 120');svg.setAttribute('role','img');
+      svg.setAttribute('aria-label',claves.map((k,j)=>nom(k)+' '+money(vals[j])).join(', '));card.append(svg);
+      const paso=276/claves.length, w=Math.min(26,paso*.7);
+      const shape=(tag,at,txt)=>{const s=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(at))s.setAttribute(k,v);if(txt)s.textContent=txt;svg.append(s);return s;};
+      claves.forEach((k,j)=>{
+        const x=12+paso*(j+.5), h=78*vals[j]/top;
+        const bar=shape('rect',{x:x-w/2,y:98-h,width:w,height:h,rx:3,fill:color});
+        const t=document.createElementNS(ns,'title');t.textContent=nom(k)+' '+k.slice(0,4)+' · '+money(vals[j]);bar.append(t);
+        if(vals[j])shape('text',{x,y:93-h,'text-anchor':'middle',fill:'#dfe3ee','font-size':claves.length>8?8:10},Math.round(vals[j]/1000)+' mil');
+        shape('text',{x,y:114,'text-anchor':'middle',fill:'#bdc4ce','font-size':11},nom(k));
+      });
+    }
+    function showVenta(parent,r,mes,costos,abierto){
+      const box=node(parent,'details'), t=new Date(r.t), z={timeZone:'America/Montevideo'};
+      box.dataset.id=r.day+r.l;
+      const hora=t.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',...z}), mismo=t.toLocaleDateString('en-CA',z)===mes+'-'+r.day;
+      node(box,'summary',r.day+'/'+mes.slice(-2)+' · '+storeLabels[r.id]+' · '+money(r.v)+(r.p?' · incompleto':mismo?' · hasta las '+hora:''));
+      // El detalle se arma recién al abrir el día
+      const armar=()=>{
+        if(box.childElementCount>1)return;
+        const a=Object.values(r.a||{}).map(([c,n,q,v])=>{const k=costos?ventasCosto(c,n,q):null,o=inv.cods&&inv.cods.get(stkCod(c));return {n:o&&o.n||n,q,v,k};}).sort((x,y)=>y.v-x.v);
+        const ru=Object.values(r.r||{}).sort((x,y)=>y[3]-x[3]), con=a.filter(x=>x.k!==null);
+        const va=totalOf(a,'v'), vc=totalOf(con,'v'), g=roundMoney(vc-con.reduce((s,x)=>s+x.k,0));
+        node(box,'p','Por producto '+money(va)+' · Por rubro '+money(roundMoney(r.v-va))+(con.length?' · Ganancia estimada '+money(g)+', con el costo de hoy, sobre '+money(vc)+' que tienen costo cargado':''),'note');
+        if(r.p)node(box,'p','Faltan ventas de este día: todavía no estaban en Scanntech cuando se cargó.','note');
+        const tabla=(cols,filas,cls)=>{const T=node(box,'table',null,cls),h=T.createTHead().insertRow();cols.forEach(c=>node(h,'th',c));const b=T.createTBody();filas.forEach(f=>{const tr=b.insertRow();f.forEach(v=>node(tr,'td',v));});};
+        if(a.length)tabla(['Producto','Cant.','Precio unit.','Importe','Costo','Ganancia'],a.map(x=>[x.n,x.q.toLocaleString('es-UY'),x.q?money(roundMoney(x.v/x.q)):'—',money(x.v),x.k===null?'—':money(roundMoney(x.k)),x.k===null?'—':money(roundMoney(x.v-x.k))]));
+        if(ru.length)tabla(['Cobrado por rubro','Cobros','Importe'],ru.map(([,n,q,v])=>[n,q?q.toLocaleString('es-UY'):'—',money(v)]),'venRub');
+      };
+      box.ontoggle=()=>{if(box.open)armar();};
+      if(abierto){box.open=true;armar();}
     }
 
     // La caja se guarda por mes en una rama independiente de los pedidos.
@@ -3328,7 +3484,7 @@ invIr(b.dataset.p);
       }
       if(e.target.id==='preOk'&&inv.ppend){const u=inv.ppend;inv.ppend=null;if(await invSave(u))invSay('Precios actualizados.');return;}
       if(e.target.id==='invNo'){inv.ppend=null;inv.pend=inv.vpend=inv.spend=null;invSay('');}
-      if(e.target.id==='stkOk'&&inv.spend){const u=inv.spend;inv.spend=null;if(await invSave(u))invSay('Ventas del día cargadas: ya se descontaron del stock.');return;}
+      if(e.target.id==='stkOk'&&inv.spend){const u=inv.spend,h=inv.spendH;inv.spend=null;if(await invSave(u)){invSay('Ventas del día cargadas: ya se descontaron del stock.');ventasGuardar(...h).catch(err=>{console.error(err);invSay('Se descontó del stock, pero no se guardó en Historial CAJAS. Cargalo desde esa sección.',true);});}return;}
       if(e.target.id==='invOk'&&inv.pend){
         const u={},c=inv.pend.length;inv.pend.forEach(x=>u['extra/s'+invBar(x.b)]={n:x.n,b:x.b,v:x.v||0});inv.pend=null;
         if(await invSave(u)){inv.cur='sin';invSay(c+' artículos cargados. Los que no tuvieron ventas este año quedan fuera de la lista hasta que se vendan.');}invRefresh();
@@ -3512,7 +3668,7 @@ invIr(b.dataset.p);
         if(venFalta(d)){invSay(venFalta(d),true);return;}
         const x=Object.values(d)[0],p=x.desde.split('/');
         if(x.desde!==x.hasta||p.length!==3){invSay(`Ese Excel va del ${invEsc(x.desde)} al ${invEsc(x.hasta)}. Bajalo con un solo día en las dos fechas.`,true);return;}
-        const dia=p[2]+'-'+p[1]+'-'+p[0],r=stkDia(d,dia);inv.spend=r.u;
+        const dia=p[2]+'-'+p[1]+'-'+p[0],r=stkDia(d,dia);inv.spend=r.u;inv.spendH=[d,dia];
         invSay(`<span>Ventas del ${invEsc(x.desde)}. ${Object.entries(d).map(([l,y])=>invEsc(INV_LOCALES.find(q=>q[0]===l)[1])+': '+y.items.length+' artículos').join(' · ')}.${x.rubros?' <b>Ojo: vino con '+x.rubros+' rubros elegidos, no con todos.</b>':''}${r.nuevos.length?'<br>Productos nuevos que se agregan solos: '+r.nuevos.map(([n,p])=>invEsc(n)+' ('+invEsc(p)+')').join(', ')+'.':''}${r.rub.length?'<br>Blisters por rubro: '+r.rub.map(([l,n,v,q,m])=>invEsc(n)+' '+invMoney(v)+(m?' <b>queda para revisar</b>':' = '+invN(q)+' pastillas')).join(', ')+'.':''}</span><button class="btn btn-primary" id="stkOk">Descontar del stock</button><button class="btn btn-ghost" id="invNo">Cancelar</button>`);
       }catch(err){console.error(err);invSay('No pude leer ese archivo.',true);}
     });
