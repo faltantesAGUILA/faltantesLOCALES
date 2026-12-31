@@ -486,7 +486,7 @@
       .salTb .salAn{min-height:36px;padding:5px 10px}.salPan{padding:4px 16px 14px}.salPan .invTabs{margin:0}.salPan .invTabs button{min-height:34px;padding:5px 14px}
     }
     @media(min-width:1101px) and (max-width:1280px){.conLado:not([hidden]){grid-template-columns:186px minmax(0,1fr);gap:12px}.invList.mezcla .invRow{grid-template-columns:22px minmax(0,1fr) 74px 122px 34px 54px 112px 34px;gap:4px 8px}.invList:not(.mezcla) .invRow{grid-template-columns:22px minmax(0,1fr) 116px 76px 126px 34px 54px 34px;gap:4px 8px}.invHead button+button{margin-left:6px}}
-    .vMesT{margin:28px 0 12px}#vMeses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}#vMeses article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}#vMeses svg{width:100%;max-height:260px;display:block;margin:10px auto 0}#vMeses strong{display:block;font-size:1.4rem;margin:5px 0}#ventas #vCharts svg{max-height:260px}.vGan{border-top:1px solid var(--border);margin-top:18px;padding-top:16px}.vGan p{margin:8px 0 0}</style>
+    .vMesT{margin:28px 0 12px}#vMeses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}#vMeses article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}#vMeses svg{width:100%;max-height:260px;display:block;margin:10px auto 0}#vMeses strong{display:block;font-size:1.4rem;margin:5px 0}#ventas #vCharts svg{max-height:260px}</style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
@@ -606,7 +606,7 @@
       <p id="vMsg" class="note" role="status"></p>
       <div id="vCharts"></div>
       <div id="vDaily"></div>
-      <h3 class="vMesT">Por mes</h3>
+      <h3 class="vMesT">Ventas por mes</h3>
       <div id="vMeses"></div>
     </section>
     <!-- Pedido Cigarros -->
@@ -1467,7 +1467,7 @@
 
     // --- Historial CAJAS: ventas de cada día por local
     // ventasDia/{AAAA-MM}/{DD}/{local} = {t: cuándo se cargó, v: total del día, a: [[código, artículo, unidades, importe]], r: lo cobrado por rubro, igual, p: 1 si falta una parte}
-    // ventasMes/{AAAA-MM}/{local} = {v: total hasta el día h, h}. Lo de después de h sale de ventasDia. ventasMesArt/{AAAA-MM}/{local} = los artículos de ese total, para la ganancia. Va aparte de inventario/: no mueve el stock
+    // ventasMes/{AAAA-MM}/{local} = {v: total hasta el día h, h}. Lo de después de h sale de ventasDia. Va aparte de inventario/: no mueve el stock
     const VH_LOC={'1':'store2','2':'store3'};
     const vPeriod=elById('vPeriod'), vLocal=elById('vLocal'), vMsg=elById('vMsg');
     let stopVentas=()=>{};
@@ -1529,10 +1529,7 @@
       status.textContent='Cargando ventas…';
       // Los costos y los nombres salen del inventario
       loadInv();
-      let dias=null, tot=null, arts=null, costos=false, vivo=true;
-      const uni=new Map();
-      // Ganancia de una lista de artículos: g ganancia, c importe de lo que tiene costo
-      const ganar=a=>{let g=0,c=0;for(const [cod,n,q,v] of Object.values(a||{})){const k=cod+'|'+n;if(!uni.has(k))uni.set(k,ventasCosto(cod,n,1));const x=uni.get(k);if(x!==null){c+=v;g+=v-x*q;}}return {g:roundMoney(g),c:roundMoney(c)};};
+      let dias=null, tot=null, costos=false, vivo=true;
       const refs=[], locales=Object.keys(VH_LOC).filter(l=>!vLocal.value||l===vLocal.value);
       const oir=(ruta,f)=>{const r=db.ref(ruta),g=s=>{if(vivo){f(s.val()||{});pintar();}};refs.push([r,g]);
         r.on('value',g,()=>{vivo=false;for(const x of [charts,daily,meses])x.replaceChildren();status.textContent='No se pudo leer Historial CAJAS. Revisá los permisos de Firebase.';});};
@@ -1548,82 +1545,61 @@
         else{
           status.textContent='Ventas de los días cargados · '+money(totalOf(rows,'v'));
           const col={'1':'#84baff','2':'#ffbf76'}, fin=new Date(...mes.split('-').map(Number),0).getDate();
-          const gan=costos?rows.map(r=>ganar(r.a)):null;
-          const topV=Math.max(1,...rows.map(r=>r.v)), topG=gan?Math.max(1,...gan.map(x=>x.g)):1, minG=gan?Math.min(0,...gan.map(x=>x.g)):0;
+          const topV=Math.max(1,...rows.map(r=>r.v));
           for(const l of locales){
-            const mias=rows.map((r,i)=>({...r,x:gan&&gan[i]})).filter(r=>r.l===l).reverse();
+            const mias=rows.filter(r=>r.l===l).reverse();
             if(!mias.length)continue;
-            const card=node(charts,'article'), pts=f=>mias.map(r=>({d:Number(r.day),v:f(r),p:!!r.p}));
-            const pie=(caja,P)=>{const a=P.at(-1),b=P.at(-2),d=b?roundMoney(a.v-b.v):0;node(caja,'div','Día '+pad(a.d)+' · '+money(a.v)+(a.p?' · incompleto':''));if(b)node(caja,'div',(d>0?'+':'')+money(d)+' frente al día '+pad(b.d),'note');};
-            node(card,'b',storeLabels[VH_LOC[l]]+' · Ventas').style.color=col[l];
+            const card=node(charts,'article'), P=mias.map(r=>({d:Number(r.day),v:r.v,p:!!r.p}));
+            node(card,'b',storeLabels[VH_LOC[l]]).style.color=col[l];
             node(card,'strong',money(totalOf(mias,'v')));
-            const V=pts(r=>r.v);cajaLinea(card,V,0,topV,fin,mes,col[l]);pie(card,V);
-            if(!gan)continue;
-            const caja=node(card,'div',null,'vGan'), G=pts(r=>r.x.g);
-            node(caja,'b',storeLabels[VH_LOC[l]]+' · Ganancia estimada').style.color=col[l];
-            node(caja,'strong',money(roundMoney(G.reduce((s,p)=>s+p.v,0))));
-            cajaLinea(caja,G,minG,topG,fin,mes,col[l]);pie(caja,G);
-            ventasFuera(caja,mias.reduce((s,r)=>s+r.v,0),mias.reduce((s,r)=>s+r.x.c,0),mias.reduce((s,r)=>s+Object.values(r.r||{}).reduce((a,x)=>a+x[3],0),0));
+            cajaLinea(card,P,topV,fin,mes,col[l]);
+            const a=P.at(-1), b=P.at(-2), dif=b?roundMoney(a.v-b.v):0;
+            node(card,'div','Día '+pad(a.d)+' · '+money(a.v)+(a.p?' · incompleto':''));
+            if(b)node(card,'div',(dif>0?'+':'')+money(dif)+' frente al día '+pad(b.d),'note');
           }
           node(daily,'p','Los dos locales van con la misma escala. Tocá un día para ver qué se vendió.','note');
           for(const r of rows)showVenta(daily,r,mes,costos,abiertos.has(r.day+r.l));
         }
-        const claves=[...new Set([...Object.keys(tot),...Object.keys(dias)])].sort().slice(-12), M={};
-        for(const l of locales)M[l]=claves.map(k=>{
-          const b=(tot[k]||{})[l], h=b?b.h:'', m={v:b?b.v:0,g:0,c:0,r:0,ok:costos&&!!arts}, mas=(a,r)=>{const x=ganar(a);m.g+=x.g;m.c+=x.c;m.r+=r;};
-          const A=arts&&(arts[k]||{})[l];
-          if(b&&m.ok){if(A)mas(A,b.v-Object.values(A).reduce((s,x)=>s+x[3],0));else m.ok=false;}
-          for(const [d,y] of Object.entries(dias[k]||{}))if(k+'-'+pad(Number(d))>h&&y&&y[l]){m.v+=y[l].v;if(m.ok)mas(y[l].a,Object.values(y[l].r||{}).reduce((s,x)=>s+x[3],0));}
-          return m;
+        const claves=[...new Set([...Object.keys(tot),...Object.keys(dias)])].sort().slice(-12), suma={};
+        for(const l of locales)suma[l]=claves.map(k=>{
+          const b=(tot[k]||{})[l], h=b?b.h:'';
+          return (b?b.v:0)+Object.entries(dias[k]||{}).reduce((s,[d,y])=>s+(k+'-'+pad(Number(d))>h&&y&&y[l]?y[l].v:0),0);
         });
-        const todos=Object.values(M).flat(), listo=todos.some(m=>m.ok);
-        const topMV=Math.max(1,...todos.map(m=>m.v)), topMG=Math.max(1,...todos.filter(m=>m.ok).map(m=>m.g));
+        const top=Math.max(1,...Object.values(suma).flat());
         for(const l of locales){
           const card=node(meses,'article'), color={'1':'#84baff','2':'#ffbf76'}[l];
-          node(card,'b',storeLabels[VH_LOC[l]]+' · Ventas').style.color=color;
-          cajaBarras(card,claves,M[l].map(m=>m.v),topMV,color);
-          if(!listo)continue;
-          const caja=node(card,'div',null,'vGan'), con=M[l].filter(m=>m.ok), suma=f=>con.reduce((s,m)=>s+m[f],0);
-          node(caja,'b',storeLabels[VH_LOC[l]]+' · Ganancia estimada').style.color=color;
-          cajaBarras(caja,claves,M[l].map(m=>m.ok?m.g:null),topMG,color,M[l].map(m=>m.ok&&m.v?Math.round(m.c/m.v*100)+'%':''));
-          node(caja,'p','El % debajo de cada mes es la parte de la venta que entra en la cuenta.','note');
-          ventasFuera(caja,suma('v'),suma('c'),suma('r'));
+          node(card,'b',storeLabels[VH_LOC[l]]).style.color=color;
+          cajaBarras(card,claves,suma[l],top,color);
         }
       }
       oir('ventasDia',v=>dias=v);
       oir('ventasMes',v=>tot=v);
-      db.ref('ventasMesArt').once('value').then(s=>{arts=s.val()||{};if(vivo)pintar();}).catch(console.error);
       db.ref('inventario').once('value').then(()=>setTimeout(()=>{costos=true;if(vivo)pintar();},0)).catch(console.error);
     }
-    // Qué parte de la venta no entra en la ganancia estimada
-    function ventasFuera(parent,v,c,r){
-      const p=x=>Math.round(x/(v||1)*100)+'%', sin=Math.max(0,v-c-r);
-      node(parent,'p','Calculada sobre '+money(roundMoney(c))+' ('+p(c)+' de la venta), con el costo de hoy. No entran '+money(roundMoney(r))+' cobrados por rubro ('+p(r)+') ni '+money(roundMoney(sin))+' de productos sin costo cargado ('+p(sin)+'): por eso la real seguramente es mayor.','note');
-    }
-    // Escala del costado: montos redondos que abarcan de lo a hi
-    function cajaEscala(lo,hi){
-      const b=(hi-lo)/4, e=10**Math.floor(Math.log10(b)), paso=[1,2,2.5,5,10].map(x=>x*e).find(x=>x>=b-1e-9), t=[];
-      for(let i=Math.floor(lo/paso);i<=Math.ceil(hi/paso-1e-9);i++)t.push(i*paso);
+    // Escala del costado: montos redondos de cero hasta cubrir hi
+    function cajaEscala(hi){
+      const b=hi/4, e=10**Math.floor(Math.log10(b)), paso=[1,2,2.5,5,10].map(x=>x*e).find(x=>x>=b-1e-9), t=[];
+      for(let i=0;i<=Math.ceil(hi/paso-1e-9);i++)t.push(i*paso);
       return t;
     }
-    function cajaMarco(parent,lo,hi,label){
-      const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), T=cajaEscala(lo,hi), a=T[0], z=T.at(-1);
-      svg.setAttribute('viewBox','0 0 320 150');svg.setAttribute('role','img');svg.setAttribute('aria-label',label);parent.append(svg);
+    function cajaMarco(parent,hi,label){
+      const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), T=cajaEscala(hi), z=T.at(-1);
+      svg.setAttribute('viewBox','-8 0 328 144');svg.setAttribute('role','img');svg.setAttribute('aria-label',label);parent.append(svg);
       const shape=(tag,at,txt,tip)=>{const s=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(at))s.setAttribute(k,v);if(txt!=null)s.textContent=txt;if(tip){const t=document.createElementNS(ns,'title');t.textContent=tip;s.append(t);}svg.append(s);return s;};
-      const y=v=>122-110*(v-a)/(z-a);
+      const y=v=>122-110*v/z;
       for(const t of T){shape('line',{x1:44,x2:312,y1:y(t),y2:y(t),stroke:'#41484f','stroke-width':t?.6:1.1});shape('text',{x:40,y:y(t)+3,'text-anchor':'end',fill:'#bdc4ce','font-size':9},'$ '+t.toLocaleString('es-UY',{maximumFractionDigits:2}));}
       return {shape,y};
     }
-    function cajaLinea(parent,P,lo,hi,fin,mes,color){
-      const {shape,y}=cajaMarco(parent,lo,hi,P.map(p=>'Día '+p.d+' '+money(p.v)).join(', ')), x=d=>50+256*(d-1)/(fin-1);
+    function cajaLinea(parent,P,hi,fin,mes,color){
+      const {shape,y}=cajaMarco(parent,hi,P.map(p=>'Día '+p.d+' '+money(p.v)).join(', ')), x=d=>50+256*(d-1)/(fin-1);
       for(const d of [1,5,10,15,20,25,fin])shape('text',{x:x(d),y:138,'text-anchor':'middle',fill:'#bdc4ce','font-size':9},d);
       shape('polyline',{points:P.map(p=>x(p.d)+','+y(p.v)).join(' '),fill:'none',stroke:color,'stroke-width':1.8});
       // Un día incompleto va con el punto vacío
       for(const p of P)shape('circle',{cx:x(p.d),cy:y(p.v),r:3,fill:p.p?'#1a1c28':color,stroke:color,'stroke-width':1.2},null,pad(p.d)+'/'+mes.slice(-2)+' · '+money(p.v)+(p.p?' · incompleto':''));
     }
-    function cajaBarras(parent,claves,vals,hi,color,pct){
+    function cajaBarras(parent,claves,vals,hi,color){
       const nom=k=>new Date(k+'-15T12:00:00').toLocaleDateString('es-UY',{month:'short'}).replace('.','');
-      const {shape,y}=cajaMarco(parent,0,hi,claves.map((k,j)=>nom(k)+' '+(vals[j]===null?'sin datos':money(roundMoney(vals[j])))).join(', '));
+      const {shape,y}=cajaMarco(parent,hi,claves.map((k,j)=>nom(k)+' '+money(roundMoney(vals[j]))).join(', '));
       const paso=262/claves.length, w=Math.min(26,paso*.7);
       claves.forEach((k,j)=>{
         const x=48+paso*(j+.5), v=vals[j];
@@ -1632,7 +1608,6 @@
           shape('text',{x,y:y(v)-3,'text-anchor':'middle',fill:'#dfe3ee','font-size':claves.length>8?7:8},Math.round(v/1000)+' mil');
         }
         shape('text',{x,y:135,'text-anchor':'middle',fill:'#bdc4ce','font-size':9},nom(k));
-        if(pct)shape('text',{x,y:146,'text-anchor':'middle',fill:'#9aa1b3','font-size':8},pct[j]||'—');
       });
     }
     function showVenta(parent,r,mes,costos,abierto){
