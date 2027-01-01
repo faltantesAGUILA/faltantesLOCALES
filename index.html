@@ -3173,6 +3173,8 @@
     const invEsc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
     const invNorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const invBar=s=>String(s).replace(/\D/g,'').replace(/^0+/,'');
+    // Palabras de una búsqueda. A los códigos se les sacan los ceros de adelante: el lector del celular a veces agrega uno
+    const invTok=q=>invNorm(q).split(/\s+/).filter(Boolean).map(t=>/^0+[1-9]\d{6,}$/.test(t)?t.replace(/^0+/,''):t);
     const invMoney=v=>'$ '+v.toLocaleString('es-UY',{maximumFractionDigits:2});
     const invPropios=()=>Object.entries(inv.prov).filter(([,p])=>p&&p.nombre).map(([id,p])=>[id,p.nombre]);
     function invProvs(){return INV_BASE_PROV.concat(INV_BOLETAS.provs.filter(p=>!(inv.prov[p[0]]||{}).oculto).concat(invPropios()).sort((a,b)=>a[1].localeCompare(b[1])));}
@@ -3257,7 +3259,7 @@
     }
     function invVisible(){return invOrdenar(invElegidos());}
     function invElegidos(){
-      const w=invNorm(inv.q).split(/\s+/).filter(Boolean);if(inv.cur==='borrados'&&!w.length)return inv.borr;if(inv.cur==='pocos'&&!w.length)return invPocos();if(coreVer()&&!w.length)return inv.items.filter(o=>esCore(o.key,coreVer()));
+      const w=invTok(inv.q);if(inv.cur==='borrados'&&!w.length)return inv.borr;if(inv.cur==='pocos'&&!w.length)return invPocos();if(coreVer()&&!w.length)return inv.items.filter(o=>esCore(o.key,coreVer()));
       const r=inv.items.filter(o=>(o.vivo||inv.todo)&&(w.length||inv.cur==='todos'||o.p===inv.cur)&&w.every(x=>o.s.includes(x)));
       // En "Por asignar" va primero lo que más se vende
       const t=o=>Object.values(o.ven).reduce((s,x)=>s+x.u,0);
@@ -3273,7 +3275,7 @@
       return !x.length?'—':x.length<2||x[0][1]===x[1][1]?invMoney(x[0][1])+invGan(o,x[0][1]):x.map(([n,p])=>`<span class="invPv2"><small>${invEsc(n)}</small> ${invMoney(p)}${invGan(o,p)}</span>`).join('');};
     const invSold=o=>{const t=INV_LOCALES.filter(([l])=>o.ven[l]&&o.ven[l].u>0).map(([l,n])=>n.replace('El Aguila ','')+' '+invN(o.ven[l].u));return t.length?'Vendidos: '+t.join(' · '):'';};
     function venRender(){
-      const w=invNorm(inv.vq).split(/\s+/).filter(Boolean),pn=Object.fromEntries(invProvs());
+      const w=invTok(inv.vq),pn=Object.fromEntries(invProvs());
       elById('venProv').innerHTML='<option value="">Todos los proveedores</option>'+invProvs().map(([id,n])=>`<option value="${invEsc(id)}"${id===inv.vp?' selected':''}>${invEsc(n)}</option>`).join('');
       const d=INV_LOCALES.map(([l])=>inv.ven[l]).filter(Boolean),per=new Set(d.map(x=>x.desde+' al '+x.hasta));
       const falta=d.some(x=>x.rubros);
@@ -3685,7 +3687,7 @@ invIr(b.dataset.p);
     // Los dos locales en el mismo renglón
     function stkRender2(){
       stkCabeza(INV_LOCALES.map(x=>x[0]));
-      const pn=Object.fromEntries(invProvs()),w=invNorm(inv.sq).split(/\s+/).filter(Boolean),BU=pedB(),ab2=n=>n.replace('El Aguila ','');
+      const pn=Object.fromEntries(invProvs()),w=invTok(inv.sq),BU=pedB(),ab2=n=>n.replace('El Aguila ','');
       const X=INV_LOCALES.map(([l,n])=>{const now=stkCalc(l),s=stkSemana(l),fa=stkComprar(l),su=o=>(o.ven[l]&&o.ven[l].u>0)||o.key in now||esCore(o.key,l),T=inv.items.filter(su),C=T.filter(o=>o.key in now);return {l,n,now,s,fa,su,T,C,nf:C.filter(o=>fa[o.key]).length,plata:C.reduce((a,o)=>a+(o.k?Math.max(0,now[o.key])*o.k/o.cu:0),0),dia:Object.keys(inv.dia[l]||{}).sort().at(-1)};});
       elById('stkInfo').innerHTML='<div class="stkDosP">'+X.map(x=>`<div><div class="stkPro"><span>${ab2(x.n)}: <b>${invN(x.C.length)}</b> de ${invN(x.T.length)} contados</span>${x.nf?`<button class="stkFaltan" data-faltan>${invN(x.nf)} para comprar</button>`:''}</div><div class="stkBarra"><i style="width:${x.T.length?x.C.length/x.T.length*100:0}%"></i></div></div>`).join('')+'</div>';
       elById('stkPie').innerHTML=X.map(x=>`${x.n}: ${x.plata?'<b>'+invMoney(Math.round(x.plata))+'</b> en mercadería contada, a costo. ':''}${x.dia?'Ventas descontadas hasta el '+x.dia.split('-').reverse().join('/')+'.':'Todavía no hay ventas diarias cargadas para descontar.'}`).join('<br>')+`<br>Mínimo: lo que se vende en una semana, según ${X[0].s.de}. Tocalo para cambiarlo. Tocá el nombre para ver el costo o sumar lo que entró.`;
@@ -3705,7 +3707,7 @@ invIr(b.dataset.p);
     }
     function stkRender(){
       if(stkDos())return stkRender2();
-      const l=inv.sl,now=stkCalc(l),{r:sem,mes,de}=stkSemana(l),falta=stkComprar(l),pn=Object.fromEntries(invProvs()),w=invNorm(inv.sq).split(/\s+/).filter(Boolean);
+      const l=inv.sl,now=stkCalc(l),{r:sem,mes,de}=stkSemana(l),falta=stkComprar(l),pn=Object.fromEntries(invProvs()),w=invTok(inv.sq);
       stkCabeza([l]);
       const suyo=o=>(o.ven[l]&&o.ven[l].u>0)||o.key in now||esCore(o.key,l),todos=inv.items.filter(suyo),cont=todos.filter(o=>o.key in now),nf=cont.filter(o=>falta[o.key]).length,nc=cont.filter(o=>falta[o.key]&&esCore(o.key,l)).length;
       const plata=cont.reduce((s,o)=>s+(o.k?Math.max(0,now[o.key])*o.k/o.cu:0),0),dias=Object.keys(inv.dia[l]||{}).sort();
@@ -3904,7 +3906,7 @@ invIr(b.dataset.p);
       invPoner('pedLado',pe.concat(pn).map(p=>ladoB(p.id,p.n,p.t.a+p.t.x||'',p.id===inv.pp,p.t.a+p.t.x?'av':'',p.t.c?' <i class="coreI">★</i>':'')).join(''));
       const p=P.find(x=>x.id===inv.pp);if(!p){elById('pedLoc').innerHTML=elById('pedBody').innerHTML='';return;}
       elById('pedLoc').innerHTML=INV_LOCALES.map(([x,n])=>{const t=pedTotal(p.id,X,x),c=x===l?pe.length:P.filter(q=>{const z=pedTotal(q.id,X,x);return z.a+z.x;}).length;return `<button data-l="${x}" aria-pressed="${x===l}">${n}<b>${t.a+t.x?`${t.a+t.x} para pedir`:'Nada para pedir'}</b><small>de ${invEsc(p.n)}${c?` · ${c} ${c===1?'proveedor':'proveedores'} con pedido`:''}</small></button>`;}).join('');
-      const w=invNorm(inv.pq).split(/\s+/).filter(Boolean),todo=inv.items.filter(o=>o.p===p.id),us=o=>X.D[l].r[o.key]||0,cont=todo.filter(o=>o.key in X.D[l].now).length;
+      const w=invTok(inv.pq),todo=inv.items.filter(o=>o.p===p.id),us=o=>X.D[l].r[o.key]||0,cont=todo.filter(o=>o.key in X.D[l].now).length;
       const pide=o=>pedQ(o,l,X)>0||pedSug(o,l,X)>0||pedFal(o,l,X)>0,ver=inv.pt||!cont;
       const vis=todo.filter(o=>w.length?w.every(x=>o.s.includes(x)):(o.vivo||esCore(o.key,l))&&(ver||pide(o)||esCore(o.key,l))).sort((a,b)=>esCore(b.key,l)-esCore(a.key,l)||pide(b)-pide(a)||us(b)-us(a));
       const cel=(o,l,n)=>{const d=X.D[l],si=o.key in d.now,m=stkMin(l,o.key,d.r),q=pedQ(o,l,X),b=X.B[o.key]||0,c=d.cam[o.key];return `<div class="pedL"><label><small>${n.replace('El Aguila ','')} · ${pedNom(o,b,2)}</small><input data-pc="${l}" type="number" inputmode="numeric" min="0" step="1" value="${q||''}" placeholder="0" aria-label="Pedir ${invEsc(o.n)} para ${n}"></label><div class="pedI${si&&d.now[o.key]<m?' bajo':''}">${si?'Hay '+invN(Math.round(d.now[o.key]*100)/100)+' un.':'Sin contar'}<br><button class="stkMin" data-min="${l}">mín. ${invN(m)} un.</button>${c?`<br><span class="pedV">vienen ${c.u?invN(c.u)+' un.':''}${c.u&&c.x?' y ':''}${c.x?pedCan(c.x,0,o):''}</span>`:''}${q&&b>1?`<br><b>= ${invN(q*b)} un.</b>`:''}${pedFal(o,l,X)?`<br><b class="pedNb">Faltan ${invN(pedFal(o,l,X))} un.</b>`:''}</div></div>`;};
